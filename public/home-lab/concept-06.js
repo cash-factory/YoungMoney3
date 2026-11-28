@@ -61,6 +61,7 @@
       '<section class="living-hero" id="top">',
         '<div class="living-ambient" aria-hidden="true"><i></i><i></i><i></i></div>',
         '<div class="living-hero-copy">',
+        '<img class="living-bull-backdrop" src="/home-lab/arts/bull-scarlet-silver.webp" alt="" aria-hidden="true" decoding="async" fetchpriority="low"/>',
           '<div class="living-topline"><span class="living-pulse" aria-hidden="true"></span><span>THE TRADING WORKSPACE / REIMAGINED</span><span class="living-version">06 / ORIGIN EVOLVED</span></div>',
           '<h1 class="living-headline"><span class="living-line">Make every</span><span class="living-line living-line-outline">trade teach</span><span class="living-line"><em>you something.</em></span></h1>',
           '<p class="living-deck">Your setup. Your execution. Your decisions. One connected space to plan the trade, capture what happened, and understand what comes next.</p>',
