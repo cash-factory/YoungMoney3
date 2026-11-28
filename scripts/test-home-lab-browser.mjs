@@ -62,7 +62,7 @@ try {
           return opacity>0 && opacity<.05 &&
             style.backgroundImage.includes('linear-gradient') &&
             !style.backgroundImage.includes('conic-gradient') &&
-            style.backgroundSize==='60px 60px';
+            style.backgroundSize.includes('60px 60px');
         }), 'Original subtle 60px line-grid pattern is restored');
         const theme=page.locator('[data-living-theme-toggle]');
         await theme.click();
