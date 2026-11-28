@@ -170,6 +170,9 @@ try {
         await page.locator('[data-explorer-area="11"]').click();
         assert.match(await page.locator('.living-explorer-detail-image').getAttribute('src'),
           /detail-copy-studio\.svg$/,'Switching categories updates the large artwork');
+        // On mobile the category selector is above the artwork; reveal the detail
+        // again so the replacement SVG can complete its lazy-load lifecycle.
+        await page.locator('.living-explorer-detail').scrollIntoViewIfNeeded();
         await page.waitForFunction(()=>{
           const img=document.querySelector('.living-explorer-detail-image');
           return img && img.complete && img.naturalWidth>=600;
