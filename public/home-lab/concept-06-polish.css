@@ -1,0 +1,183 @@
+/* Living Desk — scarlet/silver bull, single ribbon, full-panel feature artwork.
+   Scope strictly to Concept 06 in the Home Lab. */
+.concept-living .living-hero>.living-hero-copy{
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+}
+.concept-living .living-hero-copy>.living-bull-backdrop{
+  position:absolute;
+  z-index:0;
+  width:112%;
+  height:107%;
+  left:-3%;
+  top:-5%;
+  object-fit:contain;
+  object-position:94% 50%;
+  opacity:.34;
+  filter:saturate(.84) contrast(1.07);
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-drag:none;
+  -webkit-mask-image:radial-gradient(ellipse at 78% 48%,#000 15%,#000b 42%,transparent 81%);
+  mask-image:radial-gradient(ellipse at 78% 48%,#000 15%,#000b 42%,transparent 81%);
+  transform:translateZ(0);
+}
+.concept-living .living-hero-copy>:not(.living-bull-backdrop){
+  position:relative;
+  z-index:2;
+}
+.concept-living .living-hero-copy .living-headline{
+  text-shadow:0 2px 20px rgba(0,0,0,.19);
+}
+.concept-living[data-living-theme="light"] .living-hero-copy>.living-bull-backdrop{
+  opacity:.19;
+  mix-blend-mode:multiply;
+  filter:grayscale(.1) saturate(.8);
+}
+.concept-living[data-living-theme="light"] .living-hero-copy .living-headline{
+  text-shadow:0 2px 24px rgba(255,255,255,.75);
+}
+/* The slanted scarlet ribbon IS the separator. No second straight rule
+   and no empty gutter above/below the band. */
+.concept-living .living-hero{
+  border-bottom:0;
+}
+.concept-living .living-slanted-divider{
+  border:0;
+  height:68px;
+  padding:0;
+  margin:0;
+  background:transparent;
+  box-shadow:none;
+  transform:skewY(-1.15deg) scale(1.008);
+}
+.concept-living .living-slanted-ribbon{
+  height:68px;
+  border:0;
+  box-shadow:0 10px 28px rgba(0,0,0,.17);
+}
+.concept-living .living-slanted-divider + .living-manifesto{
+  border:0;
+  border-top:0;
+  border-bottom:0;
+}
+/* Replace the old cropped mini illustration with one full-height contextual
+   image. Actual SVG asset changes with the selected category. */
+.concept-living .living-explorer-detail{
+  isolation:isolate;
+  position:relative;
+  overflow:hidden;
+  background:var(--panel);
+  min-height:550px;
+}
+.concept-living .living-explorer-detail>.living-explorer-detail-art{
+  display:none!important;
+}
+.concept-living .living-explorer-detail>.living-explorer-detail-image{
+  position:absolute;
+  display:block;
+  inset:0;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:cover;
+  object-position:center 50%;
+  z-index:0;
+  opacity:.87;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.concept-living .living-explorer-detail>.living-explorer-detail-veil{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb,var(--panel) 95%,transparent) 0%,
+      color-mix(in srgb,var(--panel) 86%,transparent) 34%,
+      color-mix(in srgb,var(--panel) 65%,transparent) 67%,
+      color-mix(in srgb,var(--panel) 35%,transparent) 100%),
+    linear-gradient(90deg,
+      color-mix(in srgb,var(--panel) 45%,transparent),
+      transparent 90%);
+}
+.concept-living .living-explorer-detail>:not(.living-explorer-detail-image):not(.living-explorer-detail-veil){
+  position:relative;
+  z-index:2;
+}
+.concept-living .living-explorer-detail .living-explorer-detail-kicker{
+  align-self:flex-start;
+}
+.concept-living .living-explorer-detail .living-explorer-description{
+  border-top-color:color-mix(in srgb,var(--line) 86%,transparent);
+}
+.concept-living[data-living-theme="light"] .living-explorer-detail>.living-explorer-detail-image{
+  opacity:.62;
+  mix-blend-mode:multiply;
+}
+.concept-living[data-living-theme="light"] .living-explorer-detail>.living-explorer-detail-veil{
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--panel) 94%,transparent),
+    color-mix(in srgb,var(--panel) 81%,transparent) 39%,
+    color-mix(in srgb,var(--panel) 56%,transparent) 74%,
+    color-mix(in srgb,var(--panel) 38%,transparent));
+}
+@media (prefers-reduced-motion:no-preference){
+  .concept-living .living-explorer-detail>.living-explorer-detail-image{
+    animation:living-detail-reveal .65s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .concept-living .living-bull-backdrop{
+    animation:living-bull-arrival 1.2s cubic-bezier(.2,.8,.2,1) both;
+  }
+}
+@keyframes living-detail-reveal{
+  from{opacity:.34;transform:scale(1.035)}
+  to{opacity:.87;transform:scale(1)}
+}
+@keyframes living-bull-arrival{
+  from{opacity:0;transform:translateY(12px) scale(.98)}
+  to{opacity:.34;transform:translateY(0) scale(1)}
+}
+@media(max-width:1080px){
+  .concept-living .living-hero-copy>.living-bull-backdrop{
+    right:0;
+    left:auto;
+    top:-1%;
+    width:85%;
+    height:100%;
+    object-position:right center;
+    opacity:.25;
+  }
+}
+@media(max-width:650px){
+  .concept-living .living-hero-copy>.living-bull-backdrop{
+    width:95%;
+    height:82%;
+    top:3%;
+    right:-8%;
+    opacity:.19;
+    -webkit-mask-image:radial-gradient(ellipse at 80% 42%,#000 11%,transparent 78%);
+    mask-image:radial-gradient(ellipse at 80% 42%,#000 11%,transparent 78%);
+  }
+  .concept-living .living-slanted-divider,
+  .concept-living .living-slanted-ribbon{height:60px}
+  .concept-living .living-explorer-detail{min-height:480px}
+}
+@media(prefers-reduced-motion:reduce){
+  .concept-living .living-explorer-detail-image,
+  .concept-living .living-bull-backdrop{
+    animation:none!important;
+    transition:none!important;
+  }
+}
+@media(forced-colors:active){
+  .concept-living .living-bull-backdrop,
+  .concept-living .living-explorer-detail-image,
+  .concept-living .living-explorer-detail-veil{display:none!important}
+}
