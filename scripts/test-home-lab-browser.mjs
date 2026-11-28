@@ -142,6 +142,10 @@ try {
           'Removed requested bottom detail disclaimer');
         assert.equal(await page.locator('.living-area-icon').count(),18,
           'All 18 actual dashboard areas have relevant vector icons');
+        assert.equal(await page.locator('.living-area-icon path').count(),18,
+          'The icons must contain rendered SVG geometry, not just empty containers');
+        assert.ok(await page.locator('.living-area-icon path').first().evaluate(el=>el.getTotalLength()>6),
+          'The rendered icon path must have visible length');
         assert.equal(await page.locator('.living-explorer-area .living-option-arrow').count(),18,
           'Every area has a right-pointing directional arrow');
         assert.equal(await page.locator('.living-explorer-feature .living-option-arrow').count(),4,
