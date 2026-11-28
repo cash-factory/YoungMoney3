@@ -71,8 +71,20 @@
     return `<svg class="market-svg living-line-svg" viewBox="0 0 940 380" role="img" aria-label="Illustrative ${esc(t.symbol)} ${esc(t.side)} line chart. Entry ${price(t.entry)}, initial stop ${price(t.sl)}, target ${price(t.tp)}. No live prices."><title>Sample ${esc(t.symbol)} trade with entry, stop and target</title><desc>Synthetic line-chart movement, not a real market feed or broker result.</desc><defs><linearGradient id="livingLineFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e81738" stop-opacity=".22"/><stop offset="1" stop-color="#e81738" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${trace} L${right} ${bottom} L${left} ${bottom}Z" fill="url(#livingLineFill)"/><path d="${trace}" class="living-chart-trace" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>${level(t.tp,'TARGET','take')}${level(t.entry,'ENTRY','entry')}${level(t.sl,'STOP','stop')}<circle cx="${x(n-1)}" cy="${y(series[n-1])}" r="5" fill="var(--accent)"/><g class="axis-days"><text x="${left}" y="${bottom+30}">PLAN</text><text x="${(left+right)/2}" y="${bottom+30}">EXECUTE</text><text x="${right}" y="${bottom+30}" text-anchor="end">REVIEW</text></g></svg>`;
   }
   function swapChart(index){
-    const chart=host?.querySelector('.chart-shell-living .market-svg'); if(chart && trades[index])chart.outerHTML=lineSVG(trades[index]);
-    host?.querySelectorAll('[data-recent-trade]').forEach(b=>{let active=Number(b.dataset.recentTrade)===index;b.classList.toggle('is-current',active);b.setAttribute('aria-pressed',String(active));});
+    // The shared trade selector replaces the entire chart-shell node. Reattach
+    // the integrated recent-trades panel and line-chart disclosure every time.
+    const shell=host?.querySelector('.chart-shell-living');
+    if(!shell)return;
+    if(!shell.querySelector('.living-recent'))shell.insertAdjacentHTML('beforeend',recentHTML());
+    const chart=shell.querySelector('.market-svg');
+    if(chart && trades[index])chart.outerHTML=lineSVG(trades[index]);
+    const disclaimer=shell.querySelector('.chart-disclaimer');
+    if(disclaimer)disclaimer.textContent='Illustrative line chart, example levels and trade outcomes only · not actual account performance or live pricing';
+    shell.querySelectorAll('[data-recent-trade]').forEach(button=>{
+      const selected=Number(button.dataset.recentTrade)===index;
+      button.classList.toggle('is-current',selected);
+      button.setAttribute('aria-pressed',String(selected));
+    });
   }
   function recentHTML(){
     const outcome=['DEMO +$82.40','DEMO −$34.20','DEMO +$46.10'];
