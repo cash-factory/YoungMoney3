@@ -46,6 +46,9 @@
   const phaseArt = ['phase-plan','phase-capture','phase-test','phase-review'];
   const storyArt = ['story-intent','story-execution','story-reflection','story-adjustment'];
   const artUrl = name => '/home-lab/arts/'+name+'.svg';
+  // Full-bleed editorial artwork, one unique composition per platform area.
+  const detailIllustrations = ["journal","trades","weekly-reviews","analytics","playbook","setups","risk-management","goals","market-sessions","testing-workspace","brokers-charting","copy-studio","ai-insights","media-library","notes","study-material","mt5-connections","calendar"];
+  const detailArtUrl = index => artUrl('detail-'+detailIllustrations[index]);
   const stories = [
     ['01','INTENT','What did the plan say?','Preserve the entry conditions, reasons and protective limits established before the result was known.','An intended decision is more useful when it has measurable criteria.'],
     ['02','EXECUTION','What actually happened?','Read the broker-captured orders, position lifecycle and changes independently from your interpretation.','The execution and the intention may differ; both deserve their own record.'],
@@ -108,7 +111,7 @@
     return `<div class="living-explorer">
       <section class="living-explorer-categories" aria-label="Product areas"><div class="living-explorer-search"><span>PLATFORM INDEX / 18</span><label><span class="sr-only">Filter areas</span><input type="search" data-explorer-search placeholder="Find an area" autocomplete="off"/></label></div><div class="living-explorer-categories-scroll" role="group" aria-label="Choose an area">${catalog.map((c,i)=>`<button type="button" data-explorer-area="${i}" class="living-explorer-area ${i?'':'is-current'}" aria-pressed="${!i}"><span class="living-explorer-area-number">${String(i+1).padStart(2,'0')}</span>${areaIcon(i)}<strong>${esc(c[0])}</strong><span class="living-option-arrow" aria-hidden="true">→</span></button>`).join('')}</div><p class="living-explorer-count" data-explorer-count>18 areas in the trading workspace</p></section>
       <section class="living-explorer-overview" aria-label="Selected area and functions"><div class="living-explorer-topic"><div class="living-explorer-topic-art" style="${art(0)}" aria-hidden="true"></div><span class="living-explorer-kicker" data-explorer-category>JOURNAL / REVIEW</span><h3 data-explorer-heading>Journal</h3><p data-explorer-intro>${esc(catalog[0][1])}</p></div><div class="living-explorer-feature-label">EXPLORE A FUNCTION</div><div class="living-explorer-features" role="group" aria-label="Choose a function"></div></section>
-      <aside class="living-explorer-detail" aria-live="polite"><div class="living-explorer-detail-art" style="${art(0)}" aria-hidden="true"></div><span class="living-explorer-detail-kicker" data-explorer-feature-number>FEATURE / 01</span><h3 data-explorer-feature-name>Pre-trade context</h3><div class="living-explorer-description"><span>WHAT IT DOES</span><p data-explorer-feature-how></p></div><div class="living-explorer-description"><span>WHY IT MATTERS</span><p data-explorer-feature-why></p></div></aside></div>`;
+      <aside class="living-explorer-detail" aria-live="polite" data-detail-area="journal" data-detail-feature="0"><img class="living-explorer-detail-image" src="${detailArtUrl(0)}" alt="" aria-hidden="true" decoding="async" loading="lazy"/><div class="living-explorer-detail-veil" aria-hidden="true"></div><span class="living-explorer-detail-kicker" data-explorer-feature-number>FEATURE / 01</span><h3 data-explorer-feature-name>Pre-trade context</h3><div class="living-explorer-description"><span>WHAT IT DOES</span><p data-explorer-feature-how></p></div><div class="living-explorer-description"><span>WHY IT MATTERS</span><p data-explorer-feature-why></p></div></aside></div>`;
   }
   core.render = function(ctx){
     trades=ctx.tradeExamples||trades;
@@ -141,7 +144,18 @@
     host.querySelectorAll('[data-explorer-area]').forEach(b=>{const on=Number(b.dataset.explorerArea)===moduleIndex;b.classList.toggle('is-current',on);b.setAttribute('aria-pressed',String(on));});
     const intro=host.querySelector('[data-explorer-intro]'),name=host.querySelector('[data-explorer-heading]'),category=host.querySelector('[data-explorer-category]');
     if(intro)intro.textContent=c[1];if(name)name.textContent=c[0];if(category)category.textContent=String(moduleIndex+1).padStart(2,'0')+' / '+c[2];
-    for(const sel of ['.living-explorer-topic-art','.living-explorer-detail-art']){const img=host.querySelector(sel);if(img)img.style.cssText=art(moduleIndex);}
+    const topicArt=host.querySelector('.living-explorer-topic-art');
+    if(topicArt)topicArt.style.cssText=art(moduleIndex);
+    const backdrop=host.querySelector('.living-explorer-detail-image');
+    if(backdrop){
+      const desired=detailArtUrl(moduleIndex);
+      if(backdrop.getAttribute('src')!==desired)backdrop.setAttribute('src',desired);
+    }
+    const detailPanel=host.querySelector('.living-explorer-detail');
+    if(detailPanel){
+      detailPanel.dataset.detailArea=detailIllustrations[moduleIndex];
+      detailPanel.dataset.detailFeature=String(featureIndex);
+    }
     const featureList=host.querySelector('.living-explorer-features');
     if(featureList)featureList.innerHTML=features.map((a,i)=>`<button type="button" data-explorer-feature="${i}" class="living-explorer-feature ${i===featureIndex?'is-current':''}" aria-pressed="${i===featureIndex}"><span>${String(i+1).padStart(2,'0')}</span><strong>${esc(a[0])}</strong><span class="living-option-arrow" aria-hidden="true">→</span></button>`).join('');
     const values=[['[data-explorer-feature-number]','FEATURE / '+String(featureIndex+1).padStart(2,'0')],['[data-explorer-feature-name]',f[0]],['[data-explorer-feature-how]',f[1]],['[data-explorer-feature-why]',f[2]]];
