@@ -127,6 +127,19 @@ jobs:
               grep -q "living-slanted-ribbon" "$RUNNER_TEMP/concept-06-review.css"
               grep -q "YM-FX finance interface illustrations" "$RUNNER_TEMP/visual-atlas.svg"
               echo "All Concept 06 interaction, styling and art assets are publicly reachable."
+              if [[ -f public/home-lab/arts/bull-scarlet-silver.webp ]]; then
+                for file in concept-06-polish.css arts/bull-scarlet-silver.webp; do
+                  curl --fail --silent --show-error --retry 3 "$URL/$file" -o "$RUNNER_TEMP/${file##*/}"
+                done
+                grep -q "living-bull-backdrop" "$RUNNER_TEMP/concept-06-polish.css"
+                test "$(head -c 4 "$RUNNER_TEMP/bull-scarlet-silver.webp")" = "RIFF"
+                test "$(wc -c < "$RUNNER_TEMP/bull-scarlet-silver.webp")" -ge 40000
+                for slug in journal trades weekly-reviews analytics playbook setups risk-management goals market-sessions testing-workspace brokers-charting copy-studio ai-insights media-library notes study-material mt5-connections calendar; do
+                  curl --fail --silent --show-error --retry 3 "$URL/arts/detail-$slug.svg" -o "$RUNNER_TEMP/detail-$slug.svg"
+                  grep -q '<svg' "$RUNNER_TEMP/detail-$slug.svg"
+                done
+                echo "Bull background and all eighteen full-panel feature illustrations are publicly reachable."
+              fi
             fi
           fi
       - name: Release evidence
