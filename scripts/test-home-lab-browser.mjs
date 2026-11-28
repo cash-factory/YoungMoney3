@@ -62,6 +62,9 @@ try {
         }), 'Angled red ribbon alone separates the hero and next section, without a second line');
         assert.equal(await page.locator('.living-explorer-detail-image').count(),1,
           'Selected detail area has one large contextual image');
+        // The full-panel artwork is intentionally lazy-loaded; reveal the
+        // section before requiring the image to be decoded.
+        await page.locator('.living-explorer-detail').scrollIntoViewIfNeeded();
         await page.waitForFunction(()=>{
           const img=document.querySelector('.living-explorer-detail-image');
           return img && img.complete && img.naturalWidth>=600;
