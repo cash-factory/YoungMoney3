@@ -14,7 +14,8 @@
   top:-5%;
   object-fit:contain;
   object-position:94% 50%;
-  opacity:.34;
+  --bull-opacity:.34;
+  opacity:var(--bull-opacity);
   filter:saturate(.84) contrast(1.07);
   pointer-events:none;
   user-select:none;
@@ -31,7 +32,8 @@
   text-shadow:0 2px 20px rgba(0,0,0,.19);
 }
 .concept-living[data-living-theme="light"] .living-hero-copy>.living-bull-backdrop{
-  opacity:.19;
+  --bull-opacity:.19;
+  opacity:var(--bull-opacity);
   mix-blend-mode:multiply;
   filter:grayscale(.1) saturate(.8);
 }
@@ -87,7 +89,8 @@
   object-fit:cover;
   object-position:center 50%;
   z-index:0;
-  opacity:.87;
+  --detail-opacity:.87;
+  opacity:var(--detail-opacity);
   pointer-events:none;
   user-select:none;
   -webkit-user-drag:none;
@@ -118,7 +121,8 @@
   border-top-color:color-mix(in srgb,var(--line) 86%,transparent);
 }
 .concept-living[data-living-theme="light"] .living-explorer-detail>.living-explorer-detail-image{
-  opacity:.62;
+  --detail-opacity:.62;
+  opacity:var(--detail-opacity);
   mix-blend-mode:multiply;
 }
 .concept-living[data-living-theme="light"] .living-explorer-detail>.living-explorer-detail-veil{
@@ -138,11 +142,11 @@
 }
 @keyframes living-detail-reveal{
   from{opacity:.34;transform:scale(1.035)}
-  to{opacity:.87;transform:scale(1)}
+  to{opacity:var(--detail-opacity);transform:scale(1)}
 }
 @keyframes living-bull-arrival{
   from{opacity:0;transform:translateY(12px) scale(.98)}
-  to{opacity:.34;transform:translateY(0) scale(1)}
+  to{opacity:var(--bull-opacity);transform:translateY(0) scale(1)}
 }
 @media(max-width:1080px){
   .concept-living .living-hero-copy>.living-bull-backdrop{
