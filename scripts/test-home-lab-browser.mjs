@@ -21,14 +21,20 @@ try {
       const response = await page.goto(`${path}?concept=${id}`,{waitUntil:'domcontentloaded'});
       assert.equal(response?.status(),200,'Standalone concept '+id+' must be accessible');
       await page.locator(`.concept[data-design="${id}"]`).waitFor();
-      assert.equal(await page.locator('.signature-ribbon').count(),1,'Each concept retains its ribbon');
+      assert.equal(await page.locator('.signature-ribbon').count(),id==='06'?0:1,
+        'Only Concept 06 removes the redundant top ribbon; other designs retain theirs');
       assert.equal(await page.locator('.trade-pick').count(),3,'Each concept offers three trade examples');
       assert.ok((await page.locator('.chart-disclaimer').innerText()).includes('not actual account performance'),
         'Sample trades cannot masquerade as live evidence');
       assert.ok((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+2,
         `Design ${id} must not overflow horizontally at ${width}px`);
-      assert.equal(await page.locator('.ribbon-motion').evaluate(el=>getComputedStyle(el).animationName),'none',
-        'Motion preferences must be respected');
+      if(id==='06'){
+        assert.equal(await page.locator('.living-slanted-track').evaluate(el=>getComputedStyle(el).animationName),
+          'none','Single remaining angled ribbon respects reduced motion');
+      }else{
+        assert.equal(await page.locator('.ribbon-motion').evaluate(el=>getComputedStyle(el).animationName),
+          'none','Other concepts respect reduced motion');
+      }
       await page.locator('[data-trade="1"]').click();
       assert.equal(await page.locator('[data-trade="1"]').getAttribute('aria-pressed'),'true','Trade selector is interactive');
       assert.match(await page.locator('.market-svg').getAttribute('aria-label'),/EURUSD/i);
@@ -36,9 +42,9 @@ try {
       if(id==='06') {
         const living=page.locator('.concept-living');
         assert.equal(await living.count(),1,'Original-inspired sixth concept is present');
-        assert.ok(await page.locator('.living-decision-note').evaluate(el =>
-          el.getBoundingClientRect().top >= document.querySelector('.chart-shell-living').getBoundingClientRect().bottom + 6),
-          'Behind-the-chart note must not obstruct illustrative data disclaimer');
+        assert.equal(await page.locator('.living-decision-note').count(),0,'Floating chart note removed');
+        assert.equal(await page.locator('.chart-shell-living > .living-recent').count(),1,
+          'Line chart and recent trades now form one integrated panel');
         await page.locator('[data-living-phase="2"]').click();
         assert.equal(await page.locator('[data-living-phase="2"]').getAttribute('aria-pressed'),'true',
           'Four-stage process selector is interactive');
@@ -52,8 +58,12 @@ try {
           'Concept 06 uses true scarlet across all sections');
         assert.ok(await page.locator('.living-hero').evaluate(el => {
           const opacity=Number(getComputedStyle(el,'::after').opacity);
-          return opacity>0 && opacity<.05 && getComputedStyle(el,'::after').backgroundImage.includes('conic-gradient');
-        }), 'Site-wide checkboard texture stays faint');
+          const style=getComputedStyle(el,'::after');
+          return opacity>0 && opacity<.05 &&
+            style.backgroundImage.includes('linear-gradient') &&
+            !style.backgroundImage.includes('conic-gradient') &&
+            style.backgroundSize==='60px 60px';
+        }), 'Original subtle 60px line-grid pattern is restored');
         const theme=page.locator('[data-living-theme-toggle]');
         await theme.click();
         assert.equal(await living.getAttribute('data-living-theme'),'light','Appearance switcher works');
@@ -83,6 +93,12 @@ try {
             'Desktop hero must present text and chart beside one another, not in a displaced grid row');
           assert.ok(Math.abs(layout.chartTop-layout.copyTop)<250,
             'Headline and illustrative chart must share the first hero row');
+          const heading=await page.locator('.living-headline').evaluate(el=>({
+            size:parseFloat(getComputedStyle(el).fontSize),
+            width:el.getBoundingClientRect().width
+          }));
+          assert.ok(heading.size>=60 && heading.width>=425,
+            'Larger headline stretches next to the chart');
         }
         assert.equal(await page.locator('.living-line-svg').count(),1,'Hero uses the original-style line chart, not candlesticks');
         assert.equal(await page.locator('.living-line-svg .candle').count(),0,'Hero has no candlesticks');
@@ -99,6 +115,8 @@ try {
         assert.match(await page.locator('[data-story-title]').innerText(),/conclude/i);
         await page.locator('[data-story-next]').click();
         assert.match(await page.locator('[data-story-label]').innerText(),/ADJUSTMENT/i);
+        assert.match(await page.locator('.living-story-art').getAttribute('src'),/story-adjustment\.svg/,
+          'Selected story has unique adjustment artwork');
         await page.locator('[data-explorer-area="11"]').click();
         assert.match(await page.locator('[data-explorer-heading]').innerText(),/Copy Studio/);
         await page.locator('[data-explorer-feature="2"]').click();
@@ -112,19 +130,37 @@ try {
         assert.equal(await page.locator('[data-explorer-area]:visible').count(),18,'Clearing filter restores catalog');
         assert.ok((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+2,
           'Expanded platform explorer must not overflow horizontally');
-        assert.ok(await page.locator('.living-explorer-area-art').evaluate(el =>
-          getComputedStyle(el).backgroundImage.includes('visual-atlas.svg')),
-          'Selected area receives a separate category-specific illustration');
-        assert.ok(await page.locator('.living-phase-art').evaluate(el =>
-          getComputedStyle(el).backgroundImage.includes('visual-atlas.svg')),
-          'Each decision stage receives contextual art');
-        assert.ok(await page.locator('.living-method-panel > .living-phase-art').evaluate(el => {
-          const frame=el.parentElement.getBoundingClientRect();
-          const image=el.getBoundingClientRect();
-          const opacity=Number(getComputedStyle(el).opacity);
-          return image.width>=frame.width*.98 && image.height>=frame.height*.98 &&
-            opacity>0 && opacity<=.18 && getComputedStyle(el).position==='absolute';
-        }), 'Stage illustration fills the full decision panel as a subdued backdrop, not a popup');
+        assert.equal(await page.locator('.living-explorer-area-art').count(),0,
+          'Global background illustration removed from middle feature column');
+        assert.ok(await page.locator('.living-explorer-topic-art').evaluate(el=>{
+          const p=el.closest('.living-explorer-topic').getBoundingClientRect();
+          const r=el.getBoundingClientRect();
+          return r.top>=p.top-2 && r.bottom<=p.bottom+2 &&
+            getComputedStyle(el).backgroundImage.includes('visual-atlas.svg');
+        }), 'Subdued category artwork stays behind the selected topic only');
+        assert.equal(await page.locator('.living-explorer-disclaimer').count(),0,
+          'Removed requested bottom detail disclaimer');
+        assert.equal(await page.locator('.living-area-icon').count(),18,
+          'All 18 actual dashboard areas have relevant vector icons');
+        assert.equal(await page.locator('.living-explorer-area .living-option-arrow').count(),18,
+          'Every area has a right-pointing directional arrow');
+        assert.equal(await page.locator('.living-explorer-feature .living-option-arrow').count(),4,
+          'All selected journal functions have matching right arrows');
+        assert.equal(await page.locator('.living-process-art .living-phase-art').count(),0,
+          'Orbit panel must remain without background illustration');
+        assert.ok(await page.locator('.living-method-panel-copy > .living-phase-art').evaluate(el=>{
+          const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();
+          return el.tagName==='IMG' && el.getAttribute('src')?.includes('phase-') &&
+            r.left>=p.left-2 && r.right<=p.right+p.width*.2;
+        }), 'Stage art is confined to its matching text section');
+        const artCards=page.locator('.living-story-card-art');
+        assert.equal(await artCards.count(),4,'Four editorial story cards display artwork');
+        assert.equal(new Set(await artCards.evaluateAll(els=>els.map(el=>el.getAttribute('src')))).size,4,
+          'All four illustrations are materially distinct');
+        assert.ok(await page.locator('.living-story-spotlight>.living-story-art').evaluate(el=>{
+          const p=el.parentElement.getBoundingClientRect(),r=el.getBoundingClientRect();
+          return el.tagName==='IMG' && r.left>p.left+p.width*.2;
+        }), 'Story illustration is positioned on the right of its narrative');
         assert.ok(await page.locator('.living-step.is-current').evaluate(el => {
           const color=getComputedStyle(el).backgroundColor.match(/\d+/g)?.map(Number)||[];
           return color[0]<70 && Math.abs(color[0]-color[1])<20 && Math.abs(color[0]-color[2])<20;
@@ -144,15 +180,15 @@ try {
     summary:'Six standalone concepts, responsive variants, active trade charts, accessible original-inspired decisions, theme switching and labeled illustrative data'}));
   const motion=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'no-preference'});
   await motion.goto(path+'?concept=06',{waitUntil:'domcontentloaded'});
-  assert.equal(await motion.locator('.ribbon-motion').evaluate(el=>getComputedStyle(el).animationName),
-    'ribbonTravel','The sixth signature ribbon really moves without reduced motion');
+  assert.equal(await motion.locator('.signature-ribbon').count(),0,
+    'The redundant top ribbon is absent');
   assert.equal(await motion.locator('.living-hero-copy').evaluate(el=>getComputedStyle(el).animationName),
     'living-hero-enter','The sixth hero has a controlled entrance animation');
   assert.equal(await motion.locator('.living-slanted-track').evaluate(el=>getComputedStyle(el).animationName),
     'ribbonTravel','The slanted divider has authentic motion');
   await motion.locator('[data-living-phase="1"]').click();
-  assert.ok(await motion.locator('.living-phase-art').evaluate(el=>getComputedStyle(el).backgroundImage.includes('visual-atlas.svg')),
-    'Slideshow phase art remains available with animation enabled');
+  assert.match(await motion.locator('.living-phase-art').getAttribute('src'),/phase-capture\.svg/,
+    'Selected stage has its own contextual vector illustration');
   const motionMethod=motion.locator('.living-method');
   const motionTour=motion.locator('[data-living-cycle]');
   assert.equal(await motionTour.getAttribute('aria-pressed'),'true',
@@ -181,6 +217,14 @@ try {
     whenPaused,{timeout:12500});
   assert.notEqual(await motion.locator('[data-living-step-number]').innerText(),whenPaused,
     'Autoplay resumes the remaining reading interval after hover leaves');
+  const arrow=motion.locator('.living-explorer-area .living-option-arrow').first();
+  await motion.locator('[data-explorer-area="0"]').hover();
+  assert.ok(await arrow.evaluate(el=>getComputedStyle(el).transform!=='none'),
+    'Right-facing explorer arrow moves when hovered');
+  const featureArrow=motion.locator('.living-explorer-feature .living-option-arrow').first();
+  await motion.locator('[data-explorer-feature="0"]').hover();
+  assert.ok(await featureArrow.evaluate(el=>getComputedStyle(el).transform!=='none'),
+    'Function arrow has matching hover motion');
   await motionTour.click();
   assert.equal(await motionTour.getAttribute('aria-pressed'),'false',
     'Manual pause stays available when autoplay is active');
