@@ -1,4 +1,4 @@
-/* YM-FX Evidence Bridge renderer — Three.js r187, MIT, self-hosted.
+/* YM-FX Living Trace renderer — Three.js r187, MIT, self-hosted.
    No broker data. Only geometric materials and procedural signal particles.
    Imported lazily when the Connector section approaches the viewport. */
 import {
@@ -44,10 +44,10 @@ export function createEvidenceBridge(mount,{stage=0,visible=false,onFailure=()=>
   const cores=[];
   const nodes=[-4.25,0,4.25].map((x,i)=>{
     const node=new Group();
-    node.position.set(x,.1,i===1?.4:-.16);
+    node.position.set(x,.1,i===1?.5:-.16);
     world.add(node);
     const shell=new Mesh(
-      new IcosahedronGeometry(i===1?.73:.56,1),
+      new IcosahedronGeometry(i===1?.87:.56,1),
       new MeshPhysicalMaterial({
         color:i===1?0x41202d:0x293440,
         metalness:.22,roughness:.14,clearcoat:1,clearcoatRoughness:.12,
@@ -56,15 +56,15 @@ export function createEvidenceBridge(mount,{stage=0,visible=false,onFailure=()=>
     );
     shell.rotation.set(.2,.18,.08);
     node.add(shell);cores.push(shell);
-    const ringMat=mat(i===1?red:platinum,i===1?.73:.3,AdditiveBlending);
+    const ringMat=mat(i===1?red:platinum,i===1?.86:.3,AdditiveBlending);
     const orbit=new Mesh(
-      new TorusGeometry(i===1?1.02:.85,.015,9,110),
+      new TorusGeometry(i===1?1.52:.85,.015,9,110),
       ringMat
     );
     orbit.rotation.set(.26,1.05,.22);
     node.add(orbit);rings.push(orbit);
     const halo=new Mesh(
-      new TorusGeometry(i===1?1.2:1.03,.047,8,96),
+      new TorusGeometry(i===1?1.82:1.03,.047,8,96),
       mat(i===1?red:platinum,.06,AdditiveBlending)
     );
     halo.rotation.set(.38,.12,.16);
@@ -77,6 +77,23 @@ export function createEvidenceBridge(mount,{stage=0,visible=false,onFailure=()=>
     node.add(axis);
     return node;
   });
+
+  // A visible, restrained dimensional aperture around the local bridge.
+  // Two out-of-phase metal-edged rings form a gateway, not a generic planet.
+  const aperture=nodes[1];
+  const gates=[];
+  for(const [radius,thickness,turn] of [[1.32,.025,.25],[1.66,.018,-.45]]){
+    const gate=new Mesh(
+      new TorusGeometry(radius,thickness,12,128),
+      new MeshPhysicalMaterial({
+        color:0xa83a55,metalness:.67,roughness:.19,
+        clearcoat:1,clearcoatRoughness:.14,
+        transparent:true,opacity:.72,depthWrite:false
+      })
+    );
+    gate.rotation.set(.25,turn,.14);
+    aperture.add(gate);gates.push(gate);
+  }
 
   // Two connected lanes are deliberate: original broker evidence and the
   // journal context it can be linked to. The return arc illustrates the
@@ -124,13 +141,13 @@ export function createEvidenceBridge(mount,{stage=0,visible=false,onFailure=()=>
   // Procedural particles: small, predictable geometry; no textures, video,
   // fictional account numbers, remote imagery or sensitive records.
   const sparks=[];
-  for(let i=0;i<16;i++){
+  for(let i=0;i<24;i++){
     const m=new Mesh(
       new SphereGeometry(i%4===0?.047:.027,7,6),
       mat(i%4===0?0xff9aac:red,i%4===0?.92:.57,AdditiveBlending)
     );
     world.add(m);
-    sparks.push({mesh:m,seed:i/16,channel:i%3});
+    sparks.push({mesh:m,seed:i/24,channel:i%3});
   }
 
   // Atmospheric depth points. Fixed positions avoid visually noisy
@@ -171,6 +188,7 @@ export function createEvidenceBridge(mount,{stage=0,visible=false,onFailure=()=>
 
   const updateMaterials=()=>{
     const focus=[0,1,2,1][active];
+    gates.forEach((gate,i)=>{gate.material.opacity=active===1?.90:active===3?.68:.44;});
     rings.forEach((ring,i)=>{
       ring.material.opacity=i===focus?.93:.29;
       ring.material.color.setHex(i===focus?red:platinum);
@@ -198,6 +216,7 @@ export function createEvidenceBridge(mount,{stage=0,visible=false,onFailure=()=>
     camera.lookAt(focusX*.24,0,0);
     nodes.forEach((node,i)=>{
       node.rotation.y=Math.sin(time*.24+i)*.12;
+      if(i===1)gates.forEach((gate,n)=>{gate.rotation.z+=delta*(n?-.13:.17);});
       rings[i].rotation.z+=delta*(i===1?.19:.13);
       node.position.y=.1+Math.sin(time*.68+i*1.4)*.043;
     });
