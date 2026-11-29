@@ -100,7 +100,7 @@ try {
           'Dedicated Connector walkthrough follows the decision method');
         const connector = page.locator('#connector');
         const controls = connector.locator('button[data-chapter]');
-        const titles = ['Select the terminal.', 'Trace the position.', 'Review the decision.', 'Reconcile the gap.'];
+        const titles = ['The opening fill.', 'A break in the tape.', 'The close returns.', 'The decision, beside the facts.'];
         assert.equal(await controls.count(), titles.length);
         for (const [index,title] of titles.entries()) {
           await controls.nth(index).click();
@@ -112,8 +112,12 @@ try {
             return rect.left >= 0 && rect.right <= innerWidth + 1;
           }));
         }
+        await connector.locator('[data-advance]').click();
+        assert.equal(await connector.getAttribute('data-stage'), '0');
+        await connector.locator('[data-advance]').click();
+        await connector.locator('[data-advance]').click();
         assert.match(await connector.innerText(), /may remain unknown/i);
-        await connector.screenshot({path:`artifacts/home-lab/connector-relay-${width}.png`,animations:'disabled'});
+        await connector.screenshot({path:`artifacts/home-lab/connector-tape-${width}.png`,animations:'disabled'});
         assert.ok(await page.locator('.living-section-id').first().evaluate(el=>
           parseFloat(getComputedStyle(el).fontSize)>=11),'Section number plaques are visibly enlarged');
         if(width>=940) assert.ok(await page.locator('.living-outro-inner').evaluate(el=>{
