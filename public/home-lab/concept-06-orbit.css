@@ -69,6 +69,16 @@
   filter:url(#connector-orbit-glow);
   opacity:.61;
 }
+.concept-living .connector-orbit-progress {
+  fill:none;
+  stroke:#ff6b89;
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-dasharray:var(--connector-progress,20) 100;
+  filter:drop-shadow(0 0 6px rgba(255,96,134,.72));
+  opacity:.92;
+  transition:stroke-dasharray .95s cubic-bezier(.17,.8,.28,1);
+}
 .concept-living .connector-orbit-current {
   fill:none;
   stroke:url(#connector-orbit-beam);
