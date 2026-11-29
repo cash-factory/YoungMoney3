@@ -1,0 +1,601 @@
+/* YM-FX HOME 06.13 / Floating Glass Orbit
+   Independent glass objects, true 3D transforms and connected motion.
+   No illustrated product screens or false live connection claims. */
+.concept-living .living-connector {
+  --orbit-glass:rgba(30,36,49,.59);
+  --orbit-highlight:rgba(248,249,255,.32);
+  --orbit-mist:rgba(185,195,221,.10);
+  background:
+    linear-gradient(180deg,rgba(8,10,16,.92) 0%,rgba(11,14,21,.78) 39%,rgba(10,12,18,.94) 100%),
+    url('/home-lab/arts/connector-atmosphere.svg') center 49% / cover no-repeat,
+    #0b0d13;
+}
+.concept-living .living-connector::before {
+  opacity:.36;
+  background-size:auto,64px 64px,64px 64px;
+}
+.concept-living .connector-heading-grid {margin-bottom:0;}
+.concept-living .connector-heading h2 {max-width:17ch;}
+.concept-living .connector-story {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:0;
+  max-width:1520px;
+}
+.concept-living .connector-stage-scene.connector-orbit-scene {
+  height:clamp(530px,49vw,650px);
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  isolation:isolate;
+  overflow:visible;
+  transform:none;
+}
+.concept-living .connector-orbit-scene::before {content:none;}
+.concept-living .connector-orbit-stage-light {
+  position:absolute;
+  z-index:0;
+  pointer-events:none;
+  width:78%;
+  height:66%;
+  left:11%;
+  top:11%;
+  border-radius:50%;
+  background:
+    radial-gradient(ellipse at 50% 47%,rgba(203,27,62,.16),rgba(195,36,71,.045) 38%,transparent 68%),
+    radial-gradient(ellipse at 26% 45%,rgba(167,182,215,.09),transparent 40%);
+  filter:blur(26px);
+}
+.concept-living .connector-orbit-network {
+  position:absolute;
+  pointer-events:none;
+  z-index:1;
+  width:100%;
+  height:100%;
+  inset:0;
+  overflow:visible;
+  opacity:.92;
+}
+.concept-living .connector-orbit-path {
+  fill:none;
+  stroke:rgba(233,83,111,.16);
+  stroke-width:2.5px;
+}
+.concept-living .connector-orbit-glow {
+  fill:none;
+  stroke:url(#connector-orbit-beam);
+  stroke-width:11px;
+  filter:url(#connector-orbit-glow);
+  opacity:.61;
+}
+.concept-living .connector-orbit-current {
+  fill:none;
+  stroke:url(#connector-orbit-beam);
+  stroke-width:2.2px;
+  stroke-linecap:round;
+  stroke-dasharray:3 17 62 26;
+  filter:drop-shadow(0 0 6px rgba(248,45,93,.32));
+  animation:connector-orbit-stream 8s linear infinite;
+}
+.concept-living .connector-orbit-lower {
+  fill:none;
+  stroke:rgba(233,85,113,.29);
+  stroke-width:1.4px;
+  stroke-dasharray:3 11;
+  animation:connector-orbit-stream 13s linear infinite reverse;
+}
+.concept-living .connector-orbit-particle {
+  fill:#ff6c89;
+  filter:drop-shadow(0 0 9px rgba(255,70,112,.92));
+}
+.concept-living .connector-orbit-particle-soft {
+  fill:#f8bcc9;
+  opacity:.78;
+}
+@keyframes connector-orbit-stream {to{stroke-dashoffset:-430;}}
+.concept-living .connector-orbit-perspective {
+  position:absolute;
+  inset:0;
+  z-index:2;
+  isolation:isolate;
+  perspective:1500px;
+  perspective-origin:50% 46%;
+  transform-style:preserve-3d;
+  pointer-events:none;
+}
+.concept-living .connector-orbit-card.connector-glass {
+  -webkit-appearance:none;
+  appearance:none;
+  box-sizing:border-box;
+  position:absolute;
+  display:block;
+  left:50%;
+  top:47%;
+  width:clamp(290px,31vw,398px);
+  height:clamp(380px,35vw,445px);
+  min-width:0;
+  padding:0;
+  margin:0;
+  color:#f7f8fb;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  pointer-events:auto;
+  overflow:hidden;
+  border-radius:25px;
+  border:1px solid rgba(239,245,255,.32);
+  background:
+    radial-gradient(ellipse at 18% 0%,rgba(224,236,255,.17),transparent 38%),
+    linear-gradient(141deg,rgba(62,70,87,.73),rgba(25,30,42,.70) 50%,rgba(25,28,42,.76));
+  -webkit-backdrop-filter:blur(32px) saturate(145%);
+  backdrop-filter:blur(32px) saturate(145%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.27),
+    inset 0 0 0 1px rgba(255,255,255,.045),
+    0 35px 95px rgba(0,0,0,.40),
+    0 0 44px rgba(237,42,76,.095);
+  backface-visibility:hidden;
+  transform-style:preserve-3d;
+  transform-origin:center center;
+  will-change:transform;
+  transition:
+    transform .9s cubic-bezier(.18,.75,.22,1),
+    opacity .75s ease,
+    border-color .35s ease,
+    box-shadow .55s ease;
+}
+.concept-living .connector-orbit-card::before {
+  content:"";
+  position:absolute;inset:1px;
+  border-radius:24px;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(122deg,rgba(255,255,255,.11),transparent 27%,transparent 71%,rgba(239,59,98,.055));
+}
+.concept-living .connector-orbit-card::after {
+  content:"";
+  position:absolute;
+  z-index:2;
+  width:130%;
+  height:32%;
+  top:-27%;left:-25%;
+  transform:rotate(-14deg);
+  pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.09),transparent);
+  opacity:.75;
+}
+.concept-living .connector-orbit-card[data-slot="0"] {
+  z-index:10;
+  opacity:1;
+  cursor:default;
+  border-color:rgba(255,134,158,.75);
+  transform:translate(-50%,-50%) translate3d(0,-16px,160px) rotateY(0deg) scale(1);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.34),
+    inset 0 0 0 1px rgba(255,255,255,.065),
+    0 35px 110px rgba(0,0,0,.51),
+    0 0 66px rgba(223,33,69,.23),
+    0 0 0 6px rgba(233,49,88,.025);
+}
+.concept-living .connector-orbit-card[data-slot="-1"] {
+  z-index:8;
+  opacity:.83;
+  transform:translate(-50%,-50%) translate3d(-82%,20px,20px) rotateY(29deg) scale(.79);
+}
+.concept-living .connector-orbit-card[data-slot="1"] {
+  z-index:8;
+  opacity:.83;
+  transform:translate(-50%,-50%) translate3d(82%,20px,20px) rotateY(-29deg) scale(.79);
+}
+.concept-living .connector-orbit-card[data-slot="-2"] {
+  z-index:5;
+  opacity:.32;
+  transform:translate(-50%,-50%) translate3d(-140%,35px,-170px) rotateY(50deg) scale(.61);
+  pointer-events:none;
+}
+.concept-living .connector-orbit-card[data-slot="2"] {
+  z-index:5;
+  opacity:.32;
+  transform:translate(-50%,-50%) translate3d(140%,35px,-170px) rotateY(-50deg) scale(.61);
+  pointer-events:none;
+}
+.concept-living .connector-orbit-card[data-slot="-1"]:hover,
+.concept-living .connector-orbit-card[data-slot="1"]:hover {
+  opacity:1;
+  border-color:rgba(255,122,155,.62);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.24),
+    0 25px 80px rgba(0,0,0,.39),
+    0 0 45px rgba(236,48,82,.22);
+}
+.concept-living .connector-orbit-card:focus-visible {
+  outline:3px solid #fff;
+  outline-offset:5px;
+  border-color:#ff6a8e;
+}
+.concept-living .connector-orbit-surface {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:100%;
+  padding:clamp(18px,2.1vw,28px);
+  box-sizing:border-box;
+  border-top:2px solid rgba(244,79,111,.69);
+  background:linear-gradient(155deg,rgba(235,242,255,.035),transparent 68%);
+}
+.concept-living .connector-orbit-card-head,
+.concept-living .connector-orbit-card-foot {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font:650 9px/1.5 'IBM Plex Mono',monospace;
+  letter-spacing:.065em;
+  color:#c2cbdc;
+}
+.concept-living .connector-orbit-card-mark {
+  color:#ff6884;
+  letter-spacing:.15em;
+  font-size:10px;
+  font-weight:800;
+}
+.concept-living .connector-orbit-card-body {
+  display:flex;
+  flex:1;
+  min-width:0;
+  flex-direction:column;
+  justify-content:flex-start;
+  padding-top:clamp(16px,2.1vw,27px);
+}
+.concept-living .connector-orbit-card-subtitle {
+  font:700 10px/1.5 'IBM Plex Mono',monospace;
+  letter-spacing:.04em;
+  color:#e4adb9;
+}
+.concept-living .connector-orbit-card-body > strong {
+  font:700 clamp(24px,2.3vw,33px)/1.12 'Space Grotesk',sans-serif;
+  letter-spacing:-.045em;
+  margin-top:8px;
+  color:#fff;
+  max-width:23ch;
+  text-wrap:balance;
+}
+.concept-living .connector-orbit-card-foot {
+  margin-top:auto;
+  padding-top:14px;
+  border-top:1px solid rgba(238,244,255,.16);
+  font-size:9px;
+  letter-spacing:.03em;
+}
+.concept-living .connector-orbit-chevron {
+  display:grid;
+  place-items:center;
+  width:29px;height:29px;
+  border-radius:50%;
+  color:#fff;
+  border:1px solid rgba(255,153,176,.4);
+  background:rgba(239,33,77,.14);
+  font-size:15px;
+}
+.concept-living .connector-orbit-miniwindow,
+.concept-living .connector-orbit-lifecycle,
+.concept-living .connector-orbit-journal,
+.concept-living .connector-orbit-accounts {
+  display:block;
+  min-width:0;
+  margin-top:21px;
+  border:1px solid rgba(217,230,250,.15);
+  border-radius:11px;
+  background:rgba(10,14,22,.40);
+  box-shadow:inset 0 1px rgba(255,255,255,.055);
+}
+.concept-living .connector-orbit-miniwindow {
+  padding:13px;
+}
+.concept-living .connector-orbit-minihead {
+  display:flex;align-items:center;gap:7px;
+  padding-bottom:12px;
+  border-bottom:1px solid rgba(245,246,255,.13);
+  color:#c7cedd;font:650 8px 'IBM Plex Mono',monospace;
+}
+.concept-living .connector-orbit-minihead i {
+  background:#ef345b;width:7px;height:7px;border-radius:50%;
+  box-shadow:0 0 10px rgba(255,67,103,.44);
+}
+.concept-living .connector-orbit-minihead span:nth-child(2){flex:1;}
+.concept-living .connector-orbit-field {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  margin-top:10px;
+  padding:9px 10px;
+  border-radius:7px;
+  border:1px solid rgba(214,224,246,.14);
+  background:rgba(197,210,237,.038);
+}
+.concept-living .connector-orbit-field small {
+  grid-column:1;
+  color:#a5adc1;
+  font:600 8px 'IBM Plex Mono',monospace;
+}
+.concept-living .connector-orbit-field b {
+  grid-column:1;color:#f5f6fa;
+  font-size:11px;margin-top:5px;
+  font-weight:600;
+}
+.concept-living .connector-orbit-field > span:last-child {
+  grid-column:2;grid-row:1 / 3;color:#ff788e;
+}
+.concept-living .connector-orbit-hint:not(.connector-orbit-scene > .connector-orbit-hint) {
+  display:flex;align-items:center;gap:7px;
+  margin-top:13px;
+  color:#aebaca;
+  font-size:9px;
+}
+.concept-living .connector-orbit-dot {
+  display:inline-block;
+  width:7px;height:7px;
+  border-radius:50%;
+  background:#6bcfa5;
+  box-shadow:0 0 0 4px rgba(103,214,170,.105);
+  flex:none;
+}
+.concept-living .connector-orbit-shield {
+  display:grid;
+  place-items:center;
+  width:118px;height:118px;
+  margin:20px auto 13px;
+  border:1px solid rgba(255,101,141,.39);
+  border-radius:50%;
+  color:#ff688b;
+  background:radial-gradient(circle,rgba(239,53,94,.25),rgba(186,33,66,.09) 58%,transparent 70%);
+  box-shadow:inset 0 0 27px rgba(244,56,105,.14),0 0 38px rgba(244,45,91,.20);
+}
+.concept-living .connector-orbit-shield svg {width:73px;height:73px;}
+.concept-living .connector-orbit-link-state {
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  color:#e7eaf2;font:650 11px 'DM Sans',sans-serif;
+}
+.concept-living .connector-orbit-signals {
+  display:flex;justify-content:center;gap:7px;
+  margin-top:15px;flex-wrap:wrap;
+}
+.concept-living .connector-orbit-signals span {
+  border-radius:5px;
+  border:1px solid rgba(237,239,255,.15);
+  padding:7px 8px;
+  color:#bbc4d4;
+  font:650 8px 'IBM Plex Mono',monospace;
+}
+.concept-living .connector-orbit-lifecycle {padding:14px 16px;}
+.concept-living .connector-orbit-lifecycle > span {
+  display:grid;grid-template-columns:8px 1fr auto;
+  gap:11px;align-items:center;
+  min-height:40px;
+  border-bottom:1px solid rgba(243,246,255,.095);
+  font:600 11px 'DM Sans',sans-serif;
+}
+.concept-living .connector-orbit-lifecycle > span:last-child{border-bottom:none;}
+.concept-living .connector-orbit-lifecycle i {
+  width:7px;height:7px;border:1px solid #ef426b;border-radius:50%;
+  background:#251725;
+}
+.concept-living .connector-orbit-lifecycle small {
+  color:#b2bccc;
+  font:700 7px 'IBM Plex Mono',monospace;
+}
+.concept-living .connector-orbit-journal {padding:15px;}
+.concept-living .connector-orbit-journal > span:first-child {
+  display:block;
+  padding:0 0 13px;
+  border-bottom:1px solid rgba(242,246,255,.12);
+}
+.concept-living .connector-orbit-journal small {
+  display:block;color:#fb6984;
+  font:700 9px 'IBM Plex Mono',monospace;
+}
+.concept-living .connector-orbit-journal b {
+  display:block;color:#edf0f8;
+  font:650 14px 'Space Grotesk',sans-serif;margin-top:7px;
+}
+.concept-living .connector-orbit-journal > span:nth-child(2){
+  display:block;
+  color:#c9d1df;
+  font-size:11px;line-height:1.65;
+  margin:14px 0;
+}
+.concept-living .connector-orbit-tag-row {display:flex;flex-wrap:wrap;gap:5px;}
+.concept-living .connector-orbit-tag-row span {
+  padding:7px 8px;
+  color:#ebeff8;
+  font:700 8px 'IBM Plex Mono',monospace;
+  border-radius:4px;
+  border:1px solid rgba(242,248,255,.16);
+}
+.concept-living .connector-orbit-accounts {
+  padding:11px;
+}
+.concept-living .connector-orbit-accounts > span {
+  display:flex;align-items:center;gap:11px;
+  min-height:43px;
+  border-bottom:1px solid rgba(242,247,255,.12);
+  color:#e3e9f4;
+  font:600 11px 'DM Sans',sans-serif;
+}
+.concept-living .connector-orbit-accounts > span:last-child{border:0;}
+.concept-living .connector-orbit-accounts small {
+  margin-left:auto;color:#8ed8b8;
+  font:700 8px 'IBM Plex Mono',monospace;
+}
+.concept-living .connector-orbit-recovery-flow {
+  display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:5px;margin:17px 0 0;
+  color:#c9d3e2;font:650 8px 'IBM Plex Mono',monospace;
+}
+.concept-living .connector-orbit-recovery-flow b {
+  color:#ff5e7c;font-size:19px;
+  line-height:1;
+}
+.concept-living .connector-orbit-recovery-note {
+  display:block;
+  font-size:10px;
+  color:#afb9c9;
+  line-height:1.6;
+  margin-top:10px;
+}
+.concept-living .connector-orbit-scene > .connector-orbit-hint {
+  position:absolute;
+  z-index:12;
+  left:50%;bottom:55px;
+  transform:translateX(-50%);
+  white-space:nowrap;
+  color:#c8cdd7;
+  font:650 9px/1.4 'IBM Plex Mono',monospace;
+  letter-spacing:.12em;
+  opacity:.9;
+}
+.concept-living .connector-orbit-scene > .connector-scene-bottom {
+  z-index:12;
+  bottom:16px;left:0;right:0;
+  padding-top:10px;
+  border-top:1px solid rgba(241,246,255,.12);
+}
+.concept-living .connector-story > .connector-narrative {
+  position:relative;
+  z-index:20;
+  width:min(1060px,94%);
+  margin:-10px auto 0;
+  min-height:0;
+  padding:25px clamp(23px,3.6vw,44px);
+  border-radius:18px;
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:0 clamp(22px,3.2vw,50px);
+  background:
+    linear-gradient(112deg,rgba(56,63,78,.77),rgba(20,25,36,.78) 45%,rgba(33,35,46,.8));
+  box-shadow:inset 0 1px rgba(255,255,255,.22),0 22px 70px rgba(0,0,0,.30);
+}
+.concept-living .connector-narrative-top {grid-column:1/-1;grid-row:1;}
+.concept-living .connector-narrative-body {grid-column:1;grid-row:2 / 4;padding:21px 0 2px;}
+.concept-living .connector-narrative h3 {font-size:clamp(27px,2.6vw,38px);margin:12px 0;}
+.concept-living .connector-narrative-body>p {line-height:1.67;margin-bottom:11px;}
+.concept-living .connector-points {margin-top:14px;}
+.concept-living .connector-narrative-note {
+  grid-column:2;grid-row:2;
+  margin:0;padding:18px 0 5px;
+  color:#c5ccda;
+  align-self:center;
+}
+.concept-living .connector-actions {grid-column:2;grid-row:3;align-self:end;gap:6px;}
+.concept-living .connector-actions button {min-height:43px;padding:12px 14px;}
+.concept-living .connector-actions a {padding:6px 3px;}
+.concept-living .connector-navigation {margin-top:30px;}
+.concept-living .connector-step {background:rgba(29,35,47,.43);}
+.concept-living .connector-step.is-active {
+  background:rgba(78,31,48,.66);
+  box-shadow:inset 0 1px rgba(255,255,255,.09),0 0 30px rgba(225,31,77,.07);
+}
+@media(min-width:1081px) and (prefers-reduced-motion:no-preference) {
+  .concept-living .connector-orbit-card[data-slot="0"] .connector-orbit-surface {
+    animation:connector-orbit-breathe 5.8s ease-in-out infinite;
+  }
+}
+@keyframes connector-orbit-breathe {50%{transform:translateY(-5px);}}
+@media(max-width:1100px) {
+  .concept-living .connector-stage-scene.connector-orbit-scene{height:590px;}
+  .concept-living .connector-orbit-card.connector-glass{width:clamp(298px,39vw,385px);height:408px;}
+  .concept-living .connector-orbit-card[data-slot="-1"]{transform:translate(-50%,-50%) translate3d(-75%,21px,13px) rotateY(28deg) scale(.76);}
+  .concept-living .connector-orbit-card[data-slot="1"]{transform:translate(-50%,-50%) translate3d(75%,21px,13px) rotateY(-28deg) scale(.76);}
+  .concept-living .connector-orbit-card[data-slot="-2"]{transform:translate(-50%,-50%) translate3d(-128%,37px,-170px) rotateY(46deg) scale(.6);}
+  .concept-living .connector-orbit-card[data-slot="2"]{transform:translate(-50%,-50%) translate3d(128%,37px,-170px) rotateY(-46deg) scale(.6);}
+}
+@media(max-width:700px) {
+  .concept-living .living-connector {padding-inline:16px;}
+  .concept-living .connector-stage-scene.connector-orbit-scene {
+    height:535px;
+    margin-top:16px;
+  }
+  .concept-living .connector-orbit-perspective {
+    perspective:1100px;
+    perspective-origin:50% 43%;
+  }
+  .concept-living .connector-orbit-card.connector-glass {
+    width:min(82vw,334px);
+    height:390px;
+    top:45%;
+    border-radius:21px;
+  }
+  .concept-living .connector-orbit-card[data-slot="0"] {
+    transform:translate(-50%,-50%) translate3d(0,-3px,95px) rotateY(0deg) scale(1);
+  }
+  .concept-living .connector-orbit-card[data-slot="-1"] {
+    transform:translate(-50%,-50%) translate3d(-70%,21px,-38px) rotateY(33deg) scale(.73);
+    opacity:.69;
+  }
+  .concept-living .connector-orbit-card[data-slot="1"] {
+    transform:translate(-50%,-50%) translate3d(70%,21px,-38px) rotateY(-33deg) scale(.73);
+    opacity:.69;
+  }
+  .concept-living .connector-orbit-card[data-slot="-2"] {
+    transform:translate(-50%,-50%) translate3d(-115%,25px,-160px) rotateY(48deg) scale(.56);
+    opacity:.12;
+  }
+  .concept-living .connector-orbit-card[data-slot="2"] {
+    transform:translate(-50%,-50%) translate3d(115%,25px,-160px) rotateY(-48deg) scale(.56);
+    opacity:.12;
+  }
+  .concept-living .connector-orbit-card .connector-orbit-surface {padding:19px;}
+  .concept-living .connector-orbit-card-body > strong {font-size:27px;}
+  .concept-living .connector-orbit-card-body {padding-top:15px;}
+  .concept-living .connector-orbit-shield {width:95px;height:95px;margin:12px auto 10px;}
+  .concept-living .connector-orbit-shield svg {width:62px;height:62px;}
+  .concept-living .connector-orbit-miniwindow,
+  .concept-living .connector-orbit-lifecycle,
+  .concept-living .connector-orbit-journal,
+  .concept-living .connector-orbit-accounts {margin-top:15px;}
+  .concept-living .connector-orbit-lifecycle{padding:9px 12px;}
+  .concept-living .connector-orbit-lifecycle > span{min-height:35px;font-size:10px;}
+  .concept-living .connector-orbit-scene > .connector-orbit-hint{bottom:44px;font-size:8px;letter-spacing:.04em;}
+  .concept-living .connector-orbit-scene > .connector-scene-bottom{bottom:8px;font-size:7px;padding-inline:4px;}
+  .concept-living .connector-story > .connector-narrative {
+    width:100%;margin-top:0;
+    display:flex;
+    flex-direction:column;
+    padding:21px;
+  }
+  .concept-living .connector-narrative-body{padding:18px 0 6px;}
+  .concept-living .connector-narrative h3{font-size:28px;}
+  .concept-living .connector-narrative-note{padding:12px 0 9px;}
+  .concept-living .connector-actions{align-self:auto;}
+  .concept-living .connector-navigation{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:17px;}
+}
+@media(max-width:375px) {
+  .concept-living .connector-orbit-card.connector-glass {height:376px;width:min(84vw,312px);}
+  .concept-living .connector-stage-scene.connector-orbit-scene{height:522px;}
+  .concept-living .connector-orbit-card-body > strong{font-size:25px;}
+  .concept-living .connector-orbit-card-head {font-size:8px;}
+  .concept-living .connector-orbit-scene > .connector-orbit-hint{font-size:7px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .concept-living .connector-orbit-card.connector-glass,
+  .concept-living .connector-orbit-card .connector-orbit-surface {
+    transition:none!important;animation:none!important;
+  }
+  .concept-living .connector-orbit-current,
+  .concept-living .connector-orbit-lower {animation:none!important;}
+  .concept-living .connector-orbit-particle {display:none!important;}
+  .concept-living .connector-orbit-card[data-slot="0"] {
+    transform:translate(-50%,-50%) translate3d(0,0,70px) rotateY(0deg) scale(1);
+  }
+  .concept-living .connector-stage-scene.connector-orbit-scene {transform:none!important;}
+}
+@media(forced-colors:active) {
+  .concept-living .connector-orbit-card.connector-glass{background:Canvas;color:CanvasText;border:2px solid CanvasText;}
+  .concept-living .connector-orbit-card[data-slot="0"]{outline:3px solid Highlight;outline-offset:3px;}
+  .concept-living .connector-orbit-miniwindow,
+  .concept-living .connector-orbit-journal,
+  .concept-living .connector-orbit-lifecycle,
+  .concept-living .connector-orbit-accounts{background:Canvas;border:1px solid CanvasText;}
+}
