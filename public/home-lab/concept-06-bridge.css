@@ -231,12 +231,12 @@
 }
 .concept-living .trace-journal-head{margin:23px 0 18px;gap:14px;}
 .concept-living .trace-journal-mark{
-  display:grid;place-items:center;
-  flex:none;width:51px;height:51px;
+  display:flex;align-items:center;justify-content:center;
+  flex:none;width:67px;height:51px;
   border:1px solid rgba(255,119,142,.35);
   border-radius:12px;
   background:rgba(216,32,63,.12);
-  color:#fff;font:740 18px 'Space Grotesk',sans-serif;
+  color:#fff;font:740 17px 'Space Grotesk',sans-serif;
   letter-spacing:-.08em;
 }
 .concept-living .trace-journal-mark span{color:#ff758e;}
@@ -608,8 +608,8 @@
   .concept-living .trace-side-rule{display:none;}
   .concept-living .bridge-heading-aside p{grid-column:2;max-width:55ch;}
   .concept-living .bridge-stage.trace-stage{height:595px;margin-top:25px;}
-  .concept-living .bridge-terminal{left:0;top:26%;width:clamp(236px,32vw,280px);padding:15px;}
-  .concept-living .bridge-journal{right:0;top:22%;width:clamp(290px,40vw,340px);padding:16px;}
+  .concept-living .bridge-terminal{left:14px;top:26%;width:clamp(236px,32vw,280px);padding:15px;}
+  .concept-living .bridge-journal{right:14px;top:22%;width:clamp(290px,40vw,340px);padding:16px;}
   .concept-living .trace-terminal-identity{margin:16px 0;gap:9px;}
   .concept-living .trace-terminal-identity strong{font-size:21px;}
   .concept-living .bridge-terminal-mark{width:43px;height:43px;font-size:17px;}
@@ -662,7 +662,7 @@
   }
   .concept-living .trace-journal-head{margin:11px 0 14px;}
   .concept-living .trace-journal-head strong{font-size:18px;}
-  .concept-living .trace-journal-mark{width:39px;height:39px;font-size:16px;}
+  .concept-living .trace-journal-mark{width:55px;height:39px;font-size:14px;}
   .concept-living .trace-record-list{padding:2px 11px;}
   .concept-living .trace-record{padding:11px 0;}
   .concept-living .trace-record-copy>b{font-size:11px;}
