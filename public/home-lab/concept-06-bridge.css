@@ -634,7 +634,7 @@
   .concept-living .trace-heading-number{font-size:40px;}
   .concept-living .bridge-heading-aside p{font-size:12px;}
   .concept-living .bridge-eyebrow{font-size:8px;}
-  .concept-living .bridge-stage.trace-stage{height:980px;margin-top:26px;}
+  .concept-living .bridge-stage.trace-stage{height:1070px;margin-top:26px;}
   .concept-living .trace-stage-top{top:13px;font-size:8px;}
   .concept-living .trace-stage-inner{inset:0;}
   .concept-living .bridge-terminal,.concept-living .bridge-journal{
@@ -670,7 +670,7 @@
   .concept-living .trace-journal-foot{margin-top:12px;font-size:9px;}
   .concept-living .trace-signal-legend{display:none;}
   .concept-living .bridge-recovery{
-    left:50%;bottom:23px;z-index:8;padding:9px 12px;
+    left:50%;bottom:42px;z-index:8;padding:9px 12px;
     border-radius:11px;
   }
   .concept-living .bridge-recovery b{font-size:8px;}
@@ -700,9 +700,9 @@
   .concept-living .bridge-heading-aside p{font-size:11.5px;}
   .concept-living .bridge-terminal{width:95%;}
   .concept-living .bridge-journal{width:98%;}
-  .concept-living .bridge-stage.trace-stage{height:973px;}
+  .concept-living .bridge-stage.trace-stage{height:1070px;}
   .concept-living .trace-core-halo{width:240px;}
-  .concept-living .bridge-recovery{bottom:19px;}
+  .concept-living .bridge-recovery{bottom:43px;}
   .concept-living .bridge-chapter{padding:13px 10px;gap:9px 4px;min-height:70px;}
   .concept-living .bridge-chapter-title{font-size:13px;}
   .concept-living .bridge-explanation-bottom{flex-wrap:wrap;}
@@ -715,7 +715,7 @@
   .concept-living .trace-record-copy>small{font-size:8.5px;}
   .concept-living .trace-record-source{font-size:7px;}
   .concept-living .bridge-recovery{white-space:normal;width:min(90%,300px);}
-  .concept-living .bridge-stage.trace-stage{height:991px;}
+  .concept-living .bridge-stage.trace-stage{height:1090px;}
 }
 @media(prefers-reduced-motion:reduce){
   .concept-living .bridge-webgl,.concept-living .bridge-static-path,
