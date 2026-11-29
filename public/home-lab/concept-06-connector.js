@@ -53,7 +53,7 @@
         graphic:[
           '<span class="connector-orbit-journal">',
             '<span><small>DECISION RECORD</small><b>Before the outcome</b></span>',
-            '<p>Setup, planned risk and trade idea stay beside the execution record.</span>',
+            '<span>Setup, planned risk and trade idea stay beside the execution record.</span>',
             '<span class="connector-orbit-tag-row"><span>PLAN</span><span>TRADE LINK</span><span>REVIEW</span></span>',
           '</span>'
         ].join(''),
