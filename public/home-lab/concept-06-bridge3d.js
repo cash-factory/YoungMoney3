@@ -8,7 +8,7 @@ import {
   AdditiveBlending, SRGBColorSpace
 } from './vendor/three-r187/three.module.js';
 
-export function createEvidenceBridge(mount,{stage=0,visible=false}={}){
+export function createEvidenceBridge(mount,{stage=0,visible=false,onFailure=()=>{}}={}){
   if(!mount)throw new Error('Evidence Bridge mount missing');
   const canvas=document.createElement('canvas');
   canvas.className='bridge-webgl';
@@ -222,7 +222,7 @@ export function createEvidenceBridge(mount,{stage=0,visible=false}={}){
     if(raf)cancelAnimationFrame(raf);
     raf=0;lastFrame=0;
   };
-  const lost=e=>{e.preventDefault();pause();};
+  const lost=e=>{e.preventDefault();pause();onFailure('contextlost');};
   canvas.addEventListener('webglcontextlost',lost);
   if(showing)resume();
   return {
