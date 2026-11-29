@@ -496,3 +496,28 @@
   .concept-living .connector-glass,.concept-living .connector-step{border:1px solid CanvasText;}
   .concept-living .connector-step.is-active{outline:2px solid Highlight;outline-offset:2px;}
 }
+
+/* Uninterrupted photographic reveal in the 18-area explorer.
+   While remote media decodes, show the same dark editorial surface—not a
+   semantically different SVG that instantly disappears. Only show the local,
+   matching SVG when loading genuinely fails. */
+.concept-living .living-explorer-topic-media {
+  background:
+    radial-gradient(ellipse at 68% 36%,rgba(134,34,58,.23),transparent 63%),
+    linear-gradient(135deg,#1b2028,#10141b 72%);
+}
+.concept-living .living-explorer-topic-media .living-explorer-topic-image {
+  opacity:0!important;
+  transition:opacity .28s ease;
+}
+.concept-living .living-explorer-topic-media[data-photo-state="fallback"] .living-explorer-topic-image {
+  opacity:.91!important;
+  filter:contrast(1.04) saturate(.78);
+}
+.concept-living .living-explorer-topic-media[data-photo-state="ready"]::before {
+  animation:connector-photo-reveal .34s ease both;
+}
+@keyframes connector-photo-reveal {from{opacity:0;}to{opacity:1;}}
+@media(prefers-reduced-motion:reduce) {
+  .concept-living .living-explorer-topic-media[data-photo-state="ready"]::before {animation:none!important;}
+}
