@@ -177,9 +177,9 @@ try {
           return {
             cardsWithinWidth:source.left>=box.left-4 && journal.right<=box.right+4,
             mobileSequence:!mobile||(
-              source.bottom<=core.top+20 &&
-              core.bottom<=journal.top+30 &&
-              journal.bottom<=recovery.top+20
+              source.bottom<=core.top-8 &&
+              core.bottom<=journal.top-8 &&
+              journal.bottom<=recovery.top-8
             ),
             recoveryInside:recovery.bottom<=box.bottom+10,
             measurements:{
