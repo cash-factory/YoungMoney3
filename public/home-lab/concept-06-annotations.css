@@ -114,10 +114,10 @@
 }
 
 /* All section number plaques have a slightly larger, deeper offset rectangle. */
-.concept-living .living-section-id {
+.concept-living :is(.living-section-id,.living-explorer-kicker,.living-explorer-detail-kicker) {
   box-shadow: 10px 8px 0 color-mix(in srgb,var(--accent) 24%,transparent);
 }
-.concept-living[data-living-theme="light"] .living-section-id {
+.concept-living[data-living-theme="light"] :is(.living-section-id,.living-explorer-kicker,.living-explorer-detail-kicker) {
   box-shadow: 10px 8px 0 rgba(166,21,42,.16);
 }
 
