@@ -15,14 +15,14 @@ try {
     const gallery = await page.goto(path,{waitUntil:'domcontentloaded'});
     assert.equal(gallery?.status(),200,'Public concept gallery must be accessible without login');
     await page.locator('.concept-choice').first().waitFor();
-    assert.equal(await page.locator('.concept-choice').count(),6,'All six design choices must be visible');
+    assert.equal(await page.locator('.concept-choice').count(),7,'All seven design choices must be visible');
     assert.ok((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+2,'Gallery must not overflow horizontally');
-    for(const id of ['01','02','03','04','05','06']) {
+    for(const id of ['01','02','03','04','05','06','07']) {
       const response = await page.goto(`${path}?concept=${id}`,{waitUntil:'domcontentloaded'});
       assert.equal(response?.status(),200,'Standalone concept '+id+' must be accessible');
       await page.locator(`.concept[data-design="${id}"]`).waitFor();
-      assert.equal(await page.locator('.signature-ribbon').count(),id==='06'?0:1,
-        'Only Concept 06 removes the redundant top ribbon; other designs retain theirs');
+      assert.equal(await page.locator('.signature-ribbon').count(),['06','07'].includes(id)?0:1,
+        'Concepts retain their intended ribbon treatment');
       assert.equal(await page.locator('.trade-pick').count(),3,'Each concept offers three trade examples');
       assert.ok((await page.locator('.chart-disclaimer').innerText()).includes('not actual account performance'),
         'Sample trades cannot masquerade as live evidence');
@@ -31,6 +31,9 @@ try {
       if(id==='06'){
         assert.equal(await page.locator('.living-slanted-track').evaluate(el=>getComputedStyle(el).animationName),
           'none','Single remaining angled ribbon respects reduced motion');
+      }else if(id==='07'){
+        await page.getByText('What would invalidate it?',{exact:true}).click();
+        assert.ok(await page.getByText(/A sustained move below/).isVisible());
       }else{
         assert.equal(await page.locator('.ribbon-motion').evaluate(el=>getComputedStyle(el).animationName),
           'none','Other concepts respect reduced motion');
@@ -420,8 +423,8 @@ try {
     assert.deepEqual(errors,[],'No runtime errors at '+width+'px');
     await page.close();
   }
-  console.log(JSON.stringify({passed:true,designs:6,widths:[390,768,1440],checks:results.length,
-    summary:'Six standalone concepts, responsive variants, active trade charts, accessible original-inspired decisions, theme switching and labeled illustrative data'}));
+  console.log(JSON.stringify({passed:true,designs:7,widths:[390,768,1440],checks:results.length,
+    summary:'Seven standalone concepts, responsive variants, active trade charts, accessible original-inspired decisions, theme switching and labeled illustrative data'}));
   const motion=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'no-preference'});
   await motion.goto(path+'?concept=06',{waitUntil:'domcontentloaded'});
   assert.equal(await motion.locator('.signature-ribbon').count(),0,
