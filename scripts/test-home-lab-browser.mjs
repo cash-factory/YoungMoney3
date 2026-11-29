@@ -105,8 +105,31 @@ try {
         const backdropResponse=await page.request.get(`${base}/home-lab/arts/connector-atmosphere.svg`);
         assert.equal(backdropResponse.status(),200,'Self-hosted workstation backdrop loads');
         assert.match(await backdropResponse.text(),/<svg/,'Background is a valid SVG asset');
+        assert.equal(await page.locator('[data-connector-card]').count(),5,
+          'Each Connector concept is its own floating, interactive glass card');
+        assert.equal(await page.locator('.connector-orbit-network .connector-orbit-particle').count(),2,
+          'Two independent particles represent the connecting signal');
+        assert.ok(await page.locator('.connector-orbit-scene').evaluate(el=>{
+          const style=getComputedStyle(el);
+          return style.borderTopWidth==='0px' && style.backgroundImage==='none' &&
+            style.boxShadow==='none' && el.querySelectorAll('button[data-connector-card]').length===5;
+        }), 'The five floating cards are not trapped inside a bordered dashboard illustration');
+        assert.ok(await page.locator('.connector-orbit-card').first().evaluate(el=>{
+          const style=getComputedStyle(el);
+          return style.backdropFilter.includes('blur(') &&
+            style.borderTopLeftRadius!=='0px' && style.position==='absolute';
+        }), 'Glass cards use genuine background blur and independent orbital positioning');
+        assert.deepEqual(await page.locator('[data-connector-card]').evaluateAll(els=>
+          els.map(el=>el.dataset.slot)),['0','1','2','-2','-1'],
+          'Orbital story starts with MetaTrader front and other cards distributed around it');
+        assert.equal(await page.locator('.connector-orbit-card[data-slot="0"]').count(),1,
+          'Exactly one card occupies the focus position');
         await page.locator('[data-connector-stage="2"]').click();
         assert.equal(await page.locator('.living-connector').getAttribute('data-connector-focus'),'evidence');
+        assert.equal(await page.locator('[data-connector-card="2"]').getAttribute('data-slot'),'0',
+          'Capture rotates from the side into the foreground');
+        assert.equal(await page.locator('[data-connector-card="0"]').getAttribute('data-slot'),'-2',
+          'The former active card rotates behind the new focus');
         assert.match(await page.locator('[data-connector-title]').innerText(),/record stays the record/i);
         await page.locator('[data-connector-next]').click();
         assert.match(await page.locator('[data-connector-title]').innerText(),/thinking behind/i);
@@ -523,6 +546,18 @@ try {
   assert.match(await connector.locator('[data-connector-title]').innerText(),/thinking behind/i);
   assert.equal(await connector.locator('[data-connector-play]').getAttribute('aria-pressed'),'false',
     'Manual Connector selection halts automatic storyboard');
+  assert.ok(await connector.locator('[data-connector-card="3"]').evaluate(el=>
+    getComputedStyle(el).transform.startsWith('matrix3d(')),
+    'The focused Connector card is rendered with true 3D transforms');
+  assert.equal(await connector.locator('.connector-orbit-current').evaluate(el=>
+    getComputedStyle(el).animationName),'connector-orbit-stream',
+    'A moving illuminated link stays active behind the rotating cards');
+  await connector.locator('[data-connector-card="3"]').focus();
+  await motion.keyboard.press('ArrowRight');
+  assert.equal(await connector.locator('[data-connector-card="4"]').getAttribute('data-slot'),'0',
+    'Keyboard navigation advances the 3D card focus');
+  assert.match(await connector.locator('[data-connector-detail]').innerText(),/PC cannot capture while it is offline/i,
+    'Animated continuity story still communicates the offline limitation');
   await motion.close();
 } finally {
   await browser.close();
