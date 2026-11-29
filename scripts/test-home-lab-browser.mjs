@@ -97,31 +97,63 @@ try {
           return bull.width>=body.width*1.05 && bull.width<body.width*1.6;
         }), 'Bull is incrementally larger without becoming a full-width replacement hero');
         assert.equal(await page.locator('.living-connector').count(),1,
-          'Dedicated Connector walkthrough follows the decision method');
-        const connector = page.locator('#connector');
-        const controls = connector.locator('button[data-chapter]');
-        const titles = ['A local connection.', 'The order of events.', 'The decision behind the fill.', 'What survives a disconnect.'];
-        assert.equal(await controls.count(), titles.length);
-        for (const [index,title] of titles.entries()) {
+          'The Connector is a unique evidence-bridge experience');
+        const connector=page.locator('#connector');
+        assert.equal(await connector.locator('.bridge-stage').count(),1,
+          'Connector has one wide 3D evidence stage, not a rotating card carousel');
+        assert.equal(await connector.locator('.bridge-glass').count(),2,
+          'Terminal and journal are separate frosted-glass stations');
+        assert.equal(await connector.locator('.frost-card').count(),0,
+          'Previous rotating card stack has been replaced');
+        assert.equal(await connector.locator('.bridge-static-path').count(),1,
+          'Fallback signal path exists without requiring WebGL');
+        const controls=connector.locator('button[data-bridge-chapter]');
+        const titles=[
+          'Start with the account you choose.',
+          'Keep events in their original order.',
+          'Put decisions next to the facts.',
+          'Reconnect without rewriting the past.'
+        ];
+        assert.equal(await controls.count(),titles.length);
+        for(const [index,title] of titles.entries()){
           await controls.nth(index).click();
-          assert.equal(await connector.getAttribute('data-stage'), String(index));
-          assert.equal(await controls.nth(index).getAttribute('aria-pressed'), 'true');
-          const front = connector.locator('.frost-card[data-slot="0"]');
-          assert.equal(await front.getAttribute('aria-hidden'), 'false');
-          assert.equal(await front.evaluate(card => getComputedStyle(card).transitionDuration), '0s');
-          assert.equal(await connector.locator('#connector-record h3').innerText(), title);
-          assert.ok(await controls.nth(index).evaluate(button => {
-            const rect = button.getBoundingClientRect();
-            return rect.left >= 0 && rect.right <= innerWidth + 1;
-          }));
+          assert.equal(await connector.getAttribute('data-stage'),String(index));
+          assert.equal(await controls.nth(index).getAttribute('aria-pressed'),'true');
+          assert.equal(await connector.locator('[data-bridge-title]').innerText(),title);
+          assert.ok(await controls.nth(index).evaluate(el=>{
+            const r=el.getBoundingClientRect();
+            return r.left>=-1 && r.right<=innerWidth+1;
+          }),'Connector controls stay in the viewport');
         }
-        await connector.locator('[data-advance]').click();
-        assert.equal(await connector.getAttribute('data-stage'), '0');
-        await connector.locator('[data-advance]').click();
-        await connector.locator('[data-advance]').click();
-        await connector.locator('[data-advance]').click();
-        assert.match(await connector.innerText(), /may remain unknown/i);
-        await connector.screenshot({path:`artifacts/home-lab/connector-frost-${width}.png`,animations:'disabled'});
+        await connector.locator('[data-bridge-next]').click();
+        assert.equal(await connector.getAttribute('data-stage'),'0');
+        await controls.last().click();
+        assert.match(await connector.locator('[data-bridge-note]').innerText(),/may remain unknown/i);
+        assert.equal(await connector.getAttribute('data-renderer'),'static',
+          'Reduced-motion mode avoids starting the WebGL engine');
+        assert.equal(await connector.locator('canvas.bridge-webgl').count(),0,
+          'Reduced-motion pages do not allocate a WebGL canvas');
+        assert.ok(await connector.locator('.bridge-stage').evaluate(el=>{
+          const s=getComputedStyle(el);
+          return s.borderTopWidth==='0px' && s.boxShadow==='none';
+        }),'Evidence Bridge remains open and unboxed');
+        if(width===1440){
+          const assets=[
+            'concept-06-bridge.css',
+            'concept-06-bridge3d.js',
+            'vendor/three-r187/three.module.js',
+            'vendor/three-r187/three.core.js',
+            'vendor/three-r187/LICENSE'
+          ];
+          for(const item of assets){
+            const response=await page.request.get(base+'/home-lab/'+item);
+            assert.equal(response.status(),200,'Self-hosted pinned renderer asset is available: '+item);
+          }
+        }
+        await connector.screenshot({
+          path:'artifacts/home-lab/connector-evidence-bridge-'+width+'.png',
+          animations:'disabled'
+        });
         assert.ok(await page.locator('.living-section-id').first().evaluate(el=>
           parseFloat(getComputedStyle(el).fontSize)>=11),'Section number plaques are visibly enlarged');
         if(width>=940) assert.ok(await page.locator('.living-outro-inner').evaluate(el=>{
@@ -419,6 +451,32 @@ try {
       }
       results.push({id,width,overflow:false,tradeSelection:true});
     }
+    // The public landing route deliberately hides the design-lab switcher.
+    // Inspect this route too: gallery sticky controls can cover section captures.
+    if(width===390 || width===1440){
+      const live=await page.goto(base+'/home-lab/live.html?concept=06&v=06-18',
+        {waitUntil:'domcontentloaded'});
+      assert.equal(live?.status(),200,'Live Concept 06 page is reachable');
+      await page.locator('#connector .bridge-stage').waitFor();
+      assert.equal(await page.locator('#lab-switcher').evaluate(el=>getComputedStyle(el).display),
+        'none','Live page has no design-lab navigation overlay');
+      assert.ok(await page.locator('.skip-link').evaluate(el=>{
+        const r=el.getBoundingClientRect();
+        return r.width<=2 && r.height<=2;
+      }),'Skip navigation stays offscreen except when keyboard focused');
+      const skip=page.locator('.skip-link');
+      await skip.focus();
+      assert.ok(await skip.evaluate(el=>el.getBoundingClientRect().width>60),
+        'Keyboard focus restores visible skip navigation');
+      await page.locator('#connector [data-bridge-chapter="1"]').click();
+      assert.equal(await page.locator('#connector').getAttribute('data-stage'),'1');
+      assert.ok((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+2,
+        'Live Connector page does not overflow horizontally');
+      await page.locator('#connector').screenshot({
+        path:'artifacts/home-lab/connector-live-'+width+'.png',
+        animations:'disabled'
+      });
+    }
     assert.deepEqual(errors,[],'No runtime errors at '+width+'px');
     await page.close();
   }
@@ -526,12 +584,39 @@ try {
   assert.equal(await motionMethod.getAttribute('data-living-auto-state'),'hover-paused',
     'Only hovered step or explanation pauses the walkthrough');
   await motion.mouse.move(2,2);
-  const chapters=motion.locator('#connector button[data-chapter]');
+  const chapters=motion.locator('#connector button[data-bridge-chapter]');
   await chapters.first().focus();
   await motion.keyboard.press('End');
   assert.equal(await chapters.last().getAttribute('aria-pressed'),'true');
   await motion.keyboard.press('ArrowRight');
   assert.equal(await chapters.first().getAttribute('aria-pressed'),'true');
+  await motion.locator('#connector .bridge-stage').scrollIntoViewIfNeeded();
+  await motion.waitForTimeout(900);
+  const rendererState=await motion.locator('#connector').getAttribute('data-renderer');
+  assert.ok(['static','loading','webgl'].includes(rendererState),
+    '3D experience always has a meaningful static fallback');
+  const supportsWebGL2=await motion.evaluate(()=>{
+    try{return Boolean(document.createElement('canvas').getContext('webgl2'));}
+    catch{return false;}
+  });
+  if(supportsWebGL2 && rendererState!=='webgl'){
+    await motion.waitForTimeout(2200);
+  }
+  const finalState=await motion.locator('#connector').getAttribute('data-renderer');
+  if(finalState==='webgl'){
+    assert.ok(await motion.locator('#connector canvas.bridge-webgl').evaluate(el=>
+      el.width>0 && el.height>0),'Three.js renders a properly-sized WebGL canvas');
+  }else{
+    assert.equal(await motion.locator('#connector .bridge-static-path').count(),1,
+      'Static SVG keeps the Connector usable without hardware acceleration');
+  }
+  await chapters.nth(2).click();
+  assert.equal(await motion.locator('#connector').getAttribute('data-bridge-station'),'journal');
+  assert.match(await motion.locator('#connector [data-bridge-note]').innerText(),/broker-provided facts/i);
+  await motion.locator('#connector').screenshot({
+    path:'artifacts/home-lab/connector-evidence-bridge-motion-1280.png',
+    animations:'disabled'
+  });
   await motion.close();
 } finally {
   await browser.close();
