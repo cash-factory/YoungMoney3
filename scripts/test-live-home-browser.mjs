@@ -42,6 +42,34 @@ try {
     await frame.locator('.living-main-cta').first().click();
     await embedded.waitFor({state:'detached',timeout:10000});
     await page.locator('input[type="email"]').first().waitFor({timeout:15000});
+    assert.equal(await page.locator('main.ym-auth-v2').count(),1,
+      'Homepage enters the redesigned member-access page');
+    assert.equal(await page.locator('h2#ym-auth-title').innerText(),'Continue your process.');
+    assert.ok(await page.locator('#ym-auth-email').evaluate(el=>el.labels?.length>0),
+      'The email field is explicitly labeled');
+    await page.screenshot({path:'artifacts/home-lab/auth-signin-'+width+'.png',fullPage:true});
+    await page.locator('.ym-auth-v2-modes button').nth(1).click();
+    assert.equal(await page.locator('#signup-username').count(),1,
+      'Registration retains unique username checks');
+    assert.equal(await page.locator('#ym-auth-invite').count(),1,
+      'Registration retains the pilot invitation gate');
+    assert.equal(await page.locator('#ym-auth-password').getAttribute('minlength'),'8');
+    await page.locator('.ym-auth-v2-eye').click();
+    assert.equal(await page.locator('#ym-auth-password').getAttribute('type'),'text',
+      'The accessible password visibility control works');
+    await page.screenshot({path:'artifacts/home-lab/auth-signup-'+width+'.png',fullPage:true});
+    await page.locator('.ym-auth-v2-modes button').first().click();
+    assert.equal(await page.locator('#ym-auth-password').getAttribute('type'),'password',
+      'Mode switch resets secret visibility');
+    await page.getByRole('button',{name:/Have a recovery code/}).click();
+    assert.equal(await page.locator('#ym-auth-code').count(),1,
+      'Administrator-issued recovery code remains part of the flow');
+    assert.equal(await page.locator('#ym-auth-confirm').count(),1);
+    assert.equal(await page.locator('#ym-auth-password').getAttribute('minlength'),'12',
+      'Password recovery retains the 12-character minimum');
+    await page.screenshot({path:'artifacts/home-lab/auth-recovery-'+width+'.png',fullPage:true});
+    await page.getByRole('button',{name:/Back to sign in/}).click();
+    assert.equal(await page.locator('#ym-auth-code').count(),0);
     assert.deepEqual(errors,[],'No homepage-to-auth runtime errors at '+width);
     await page.close();
   }
