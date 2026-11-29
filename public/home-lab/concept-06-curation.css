@@ -360,3 +360,91 @@
   .concept-living .living-explorer-topic-media::before { display:none; }
   .concept-living .living-explorer-topic > h3 { color:CanvasText; text-shadow:none; }
 }
+
+.concept-living .living-section-id {
+  font:750 12px/1.35 'IBM Plex Mono',monospace;
+  padding:11px 16px;
+  min-height:38px;
+  letter-spacing:.09em;
+  box-shadow:10px 8px 0 color-mix(in srgb,var(--accent) 22%,transparent);
+}
+/* CTA: final decision sits beside closing copy, not beneath it. */
+.concept-living .living-outro-inner {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(300px,.88fr);
+  column-gap:clamp(30px,5.5vw,95px);
+  align-items:center;
+}
+.concept-living .living-outro-inner>.living-section-id {grid-column:1/-1;justify-self:start;}
+.concept-living .living-outro-inner>h2 {grid-column:1/-1;max-width:15ch;}
+.concept-living .living-outro-inner>p {grid-column:1;max-width:47ch;margin:0;}
+.concept-living .living-outro-inner>div {grid-column:2;display:flex;align-items:center;gap:13px;flex-wrap:wrap;}
+.concept-living .living-outro-inner>div .living-main-cta {
+  padding:18px 24px;min-height:58px;border-radius:10px;
+  background:#ed0634;border:1px solid #ff7188;
+  color:#fff;font-size:14px;font-weight:750;
+  box-shadow:0 0 0 4px rgba(228,16,54,.09),0 17px 50px rgba(204,20,56,.25);
+  transition:transform .24s,box-shadow .24s,background .24s;
+}
+.concept-living .living-outro-inner>div .living-main-cta:hover {
+  transform:translateY(-3px);background:#ff1746;
+  box-shadow:0 0 0 5px rgba(228,16,54,.14),0 22px 48px rgba(204,20,56,.32);
+}
+.concept-living .living-outro-inner>div .living-top-link {
+  display:inline-flex;min-height:58px;align-items:center;
+  padding:16px 20px;border:1px solid color-mix(in srgb,var(--line) 65%,white 14%);
+  border-radius:10px;color:var(--ink);font-weight:700;font-size:13px;
+  background:color-mix(in srgb,var(--panel) 64%,transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  transition:background .22s,transform .22s;
+}
+.concept-living .living-outro-inner>div .living-top-link:hover {
+  background:color-mix(in srgb,var(--accent) 12%,var(--panel));transform:translateY(-3px);
+}
+@media(max-width:940px){
+  .concept-living .living-outro-inner {grid-template-columns:minmax(0,1fr);}
+  .concept-living .living-outro-inner>p,.concept-living .living-outro-inner>div {grid-column:1;}
+  .concept-living .living-outro-inner>div{margin-top:25px;}
+}
+@media(max-width:650px){
+  .concept-living .living-section-id{font-size:11px;padding:10px 13px;min-height:36px;}
+  .concept-living .living-outro-inner>div .living-main-cta,.concept-living .living-outro-inner>div .living-top-link{min-height:54px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .concept-living .living-outro-inner>div a {transition:none!important;animation:none!important;transform:none!important;}
+}
+/* Uninterrupted photographic reveal in the 18-area explorer.
+   While remote media decodes, show the same dark editorial surface—not a
+   semantically different SVG that instantly disappears. Only show the local,
+   matching SVG when loading genuinely fails. */
+.concept-living .living-explorer-topic-media {
+  background:
+    radial-gradient(ellipse at 68% 36%,rgba(134,34,58,.23),transparent 63%),
+    linear-gradient(135deg,#1b2028,#10141b 72%);
+}
+.concept-living .living-explorer-topic-media .living-explorer-topic-image {
+  opacity:0!important;
+  transition:opacity .28s ease;
+}
+.concept-living .living-explorer-topic-media[data-photo-state="fallback"] .living-explorer-topic-image {
+  opacity:.91!important;
+  filter:contrast(1.04) saturate(.78);
+}
+.concept-living .living-explorer-topic-media[data-photo-state="ready"]::before {
+  animation:explorer-photo-reveal .34s ease both;
+}
+@keyframes explorer-photo-reveal {from{opacity:0;}to{opacity:1;}}
+@media(prefers-reduced-motion:reduce) {
+  .concept-living .living-explorer-topic-media[data-photo-state="ready"]::before {animation:none!important;}
+}
+.skip-link:not(:focus-visible){
+  position:absolute!important;width:1px!important;height:1px!important;
+  padding:0!important;margin:-1px!important;overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+}
+.skip-link:focus-visible{
+  position:fixed!important;z-index:10000;top:14px;left:14px;
+  padding:12px 18px;background:#fff;color:#10131a;
+  border:2px solid #e60012;border-radius:5px;
+  box-shadow:0 5px 30px rgba(0,0,0,.45);
+}
