@@ -65,12 +65,18 @@ try {
           const width = groups[0]?.getBoundingClientRect().width || 0;
           return { phraseWidth: width, copies: groups.length, viewportWidth: el.clientWidth,
             dividers: groups[0]?.querySelectorAll('i').length || 0,
-            arrowColor: groups[0] ? getComputedStyle(groups[0].querySelector('i'), '::after').color : '' };
+            arrowColor: groups[0] ? getComputedStyle(groups[0].querySelector('i'), '::after').color : '',
+            arrowContent: groups[0] ? getComputedStyle(groups[0].querySelector('i'), '::after').content : '',
+            arrowTransform: groups[0] ? getComputedStyle(groups[0].querySelector('i'), '::after').transform : '',
+            wordGap: groups[0] ? parseFloat(getComputedStyle(groups[0]).gap) : 0 };
         });
         assert.ok(marquee.phraseWidth > 200 && marquee.copies * marquee.phraseWidth >= marquee.viewportWidth + marquee.phraseWidth,
           'The signature ribbon fills its viewport and a complete seamless repeat at every tested width');
         assert.equal(marquee.dividers, 5, 'Every process word is followed by a small arrow divider');
-        assert.equal(marquee.arrowColor, 'rgb(27, 9, 16)', 'Ribbon separators are black rather than red stars');
+        assert.equal(marquee.arrowColor, 'rgb(23, 9, 12)', 'Ribbon separators remain black');
+        assert.match(marquee.arrowContent,/→/,'Arrows point horizontally to the right');
+        assert.equal(marquee.arrowTransform,'none','Divider arrows are not rotated');
+        assert.ok(marquee.wordGap>=27,'Ribbon wording has more room');
         assert.equal(await page.locator('.living-pointer-ring').count(), 0,
           'Reduced-motion mode retains a normal system pointer');
         assert.equal(await page.locator('.living-grid-glow').count(), 0,
@@ -179,6 +185,16 @@ try {
             });
             return Promise.all(urls.map(async url=>({url,status:(await fetch(url)).status})));
           });
+          const topicAssets=await page.evaluate(async()=>{
+            const slugs=['journal','trades','weekly-reviews','analytics','playbook','setups',
+              'risk-management','goals','market-sessions','testing-workspace','brokers-charting',
+              'copy-studio','ai-insights','media-library','notes','study-material','mt5-connections','calendar'];
+            return Promise.all(slugs.map(async slug=>{
+              const response=await fetch('/home-lab/arts/topic-'+slug+'.svg');
+              return response.ok&&(await response.text()).includes('ILLUSTRATIVE ART');
+            }));
+          });
+          assert.ok(topicAssets.every(Boolean),'All 18 topic images are self-hosted and present');
           assert.equal(assets.length,18,'Artwork coverage includes all platform areas');
           assert.ok(assets.every(item=>item.status===200),
             'All eighteen full-panel artwork assets are available in the built preview');
@@ -226,6 +242,8 @@ try {
         await page.locator('[data-explorer-area="11"]').click();
         assert.match(await page.locator('.living-explorer-detail-image').getAttribute('src'),
           /detail-copy-studio\.svg$/,'Switching categories updates the large artwork');
+        assert.match(await page.locator('.living-explorer-topic-image').getAttribute('src'),
+          /topic-copy-studio\.svg$/,'Switching categories updates the editorial topic image');
         // On mobile the category selector is above the artwork; reveal the detail
         // again so the replacement SVG can complete its lazy-load lifecycle.
         await page.locator('.living-explorer-detail').scrollIntoViewIfNeeded();
@@ -242,6 +260,8 @@ try {
         await page.locator('[data-explorer-area="0"]').click();
         assert.match(await page.locator('.living-explorer-detail-image').getAttribute('src'),
           /detail-journal\.svg$/,'Returning to the journal restores its dedicated illustration');
+        assert.match(await page.locator('.living-explorer-topic-image').getAttribute('src'),
+          /topic-journal\.svg$/,'Returning to the journal restores its topic image');
         assert.equal(await page.locator('[data-explorer-feature]').count(),4,'Journal has specific functions');
         await page.locator('[data-explorer-search]').fill('risk');
         assert.ok((await page.locator('[data-explorer-area]:visible').count())>=1,'Category filter responds');
@@ -251,12 +271,21 @@ try {
           'Expanded platform explorer must not overflow horizontally');
         assert.equal(await page.locator('.living-explorer-area-art').count(),0,
           'Global background illustration removed from middle feature column');
-        assert.ok(await page.locator('.living-explorer-topic-art').evaluate(el=>{
-          const p=el.closest('.living-explorer-topic').getBoundingClientRect();
-          const r=el.getBoundingClientRect();
-          return r.top>=p.top-2 && r.bottom<=p.bottom+2 &&
-            getComputedStyle(el).backgroundImage.includes('visual-atlas.svg');
-        }), 'Subdued category artwork stays behind the selected topic only');
+        assert.equal(await page.locator('.living-explorer-topic-image').count(),1,
+          'The middle topic has one dedicated image');
+        await page.locator('.living-explorer-topic-image').scrollIntoViewIfNeeded();
+        await page.waitForFunction(()=>{
+          const image=document.querySelector('.living-explorer-topic-image');
+          return image && image.complete && image.naturalWidth>=900;
+        },null,{timeout:9000});
+        assert.match(await page.locator('.living-explorer-topic-image').getAttribute('src'),
+          /topic-journal\.svg$/,'Journal uses its own editorial scene');
+        assert.equal(await page.locator('.living-explorer-topic-art').count(),0,
+          'The former atlas sprite is replaced by topic-specific imagery');
+        assert.ok(await page.locator('.living-explorer-detail-image').evaluate(el=>{
+          const style=getComputedStyle(el),opacity=Number(style.opacity);
+          return opacity>=.16&&opacity<=.25&&style.pointerEvents==='none';
+        }), 'Right-panel backdrop stays slightly above its original faint opacity');
         assert.equal(await page.locator('.living-explorer-disclaimer').count(),0,
           'Removed requested bottom detail disclaimer');
         assert.equal(await page.locator('.living-area-icon').count(),18,
@@ -312,6 +341,8 @@ try {
           const p=el.parentElement.getBoundingClientRect(),r=el.getBoundingClientRect();
           return el.tagName==='IMG' && r.left>p.left+p.width*.2;
         }), 'Story illustration is positioned on the right of its narrative');
+        assert.ok(await page.locator('.living-story-spotlight>.living-story-art').evaluate(el=>
+          Number(getComputedStyle(el).opacity)>=.28),'Spotlight art gains slightly more visibility');
         assert.ok(await page.locator('.living-step.is-current').evaluate(el => {
           const color=getComputedStyle(el).backgroundColor.match(/\d+/g)?.map(Number)||[];
           return color[0]<70 && Math.abs(color[0]-color[1])<20 && Math.abs(color[0]-color[2])<20;
