@@ -70,9 +70,10 @@
   z-index: 0;
   background: repeating-linear-gradient(0deg, transparent 0 43px, rgba(255, 142, 167, .025) 43px 44px);
 }
-.concept-living .chart-shell-living .chart-visual > * { position: relative; z-index: 1; }
-.concept-living .chart-shell-living .chart-watermark {
+.concept-living .chart-shell-living .chart-visual > .market-svg { position: relative; z-index: 1; }
+.concept-living .chart-shell-living .chart-visual > .chart-watermark {
   position: absolute;
+  z-index: 1;
   color: #ffbfca;
   opacity: .12;
 }
