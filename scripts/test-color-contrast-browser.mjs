@@ -144,7 +144,9 @@ try {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.route('**/api/**', route => route.fulfill({ status: 401, contentType: 'application/json', body: JSON.stringify({ error: 'Unauthenticated' }) }));
-    await page.goto(base, { waitUntil: 'domcontentloaded' });
+    // Legacy palette/contrast assertions target the retained classic React homepage.
+    // The adopted Living Desk is exercised by the separate live-home browser gate.
+    await page.goto(new URL('?homepage=classic', base).href, { waitUntil: 'domcontentloaded' });
     for (const palette of selectedPalettes) for (const mode of ['light', 'dark']) {
       const name = `${palette}/${mode}/${width}`;
       await setTheme(page, palette, mode);

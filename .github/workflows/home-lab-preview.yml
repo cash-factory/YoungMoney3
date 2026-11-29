@@ -5,12 +5,18 @@ on:
     paths:
       - 'public/home-lab/**'
       - 'scripts/test-home-lab-browser.mjs'
+      - 'scripts/test-live-home-browser.mjs'
+      - 'src/App.tsx'
+      - 'src/pages/LivingDeskLandingPage.tsx'
       - '.github/workflows/home-lab-preview.yml'
   push:
     branches: [main]
     paths:
       - 'public/home-lab/**'
       - 'scripts/test-home-lab-browser.mjs'
+      - 'scripts/test-live-home-browser.mjs'
+      - 'src/App.tsx'
+      - 'src/pages/LivingDeskLandingPage.tsx'
       - '.github/workflows/home-lab-preview.yml'
 
 permissions:
@@ -45,6 +51,7 @@ jobs:
           done
           curl -fsS http://127.0.0.1:4173/home-lab/ | grep -q 'YM / FX'
           YM3_PREVIEW_URL=http://127.0.0.1:4173 node scripts/test-home-lab-browser.mjs
+          YM3_PREVIEW_URL=http://127.0.0.1:4173 node scripts/test-live-home-browser.mjs
       - name: Upload concept screenshots
         if: always()
         uses: actions/upload-artifact@v4

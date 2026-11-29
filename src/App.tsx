@@ -13,6 +13,7 @@ import { JournalPage } from '@/pages/JournalPage';
 import { AIInsightsPage } from '@/pages/AIInsightsPage';
 import { AuthPage } from '@/pages/AuthPage';
 import { LandingPage } from '@/pages/LandingPage';
+import { LivingDeskLandingPage } from '@/pages/LivingDeskLandingPage';
 import { OnboardingPage } from '@/pages/OnboardingPage';
 import { TradingPlanPage } from '@/pages/TradingPlanPage';
 import { GoalsPage } from '@/pages/GoalsPage';
@@ -141,7 +142,11 @@ function AppContent() {
   }
 
   if (showLanding && !session) {
-    return <LandingPage onEnter={() => setShowLanding(false)} />;
+    // Staging: use the approved Living Desk; retain the legacy homepage for rollback/QA.
+    const enter = () => setShowLanding(false);
+    return new URLSearchParams(window.location.search).get('homepage') === 'classic'
+      ? <LandingPage onEnter={enter} />
+      : <LivingDeskLandingPage onEnter={enter} />;
   }
 
   if (!session) {
