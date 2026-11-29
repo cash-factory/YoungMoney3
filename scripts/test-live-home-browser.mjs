@@ -12,6 +12,12 @@ try {
     });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
+    // Vite preview has no Worker API: explicitly simulate an unauthenticated visitor.
+    await page.route('**/api/me', route => route.fulfill({
+      status:401,
+      contentType:'application/json',
+      body:JSON.stringify({error:'Unauthenticated'}),
+    }));
     const response = await page.goto(base+'/', {waitUntil:'domcontentloaded'});
     assert.equal(response?.status(),200,'Public YM-FX homepage must load');
     const embedded = page.locator('iframe[title="YoungMoney FX — Trading journal homepage"]');
@@ -40,6 +46,7 @@ try {
     await page.close();
   }
   const classic = await browser.newPage();
+  await classic.route('**/api/me', route => route.fulfill({status:401,contentType:'application/json',body:'{"error":"Unauthenticated"}'}));
   await classic.goto(base+'/?homepage=classic',{waitUntil:'domcontentloaded'});
   await classic.locator('.ym-studio-landing-nav').waitFor({timeout:15000});
   assert.equal(await classic.locator('iframe').count(),0,'Classic rollback must render the native old homepage');
