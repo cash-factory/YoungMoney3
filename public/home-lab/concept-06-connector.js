@@ -1,4 +1,4 @@
-/* YM-FX Home 06.18 — The Evidence Bridge.
+/* YM-FX Home 06.19 — The Living Trace.
    Product-accurate, keyboard-operable markup. A separate, lazy WebGL module
    enhances this section; the HTML and signal diagram always stand alone. */
 (() => {
@@ -44,6 +44,39 @@
       station:'recovery'
     }
   ];
+
+  // Visual model: semantic evidence examples with no fabricated broker fills.
+  // The distinction between broker facts, observations and trader commentary
+  // is the feature being demonstrated — not decorative fake trade profits.
+  const traces=[
+    [
+      ['LOCAL','Selected terminal','The trader chooses which MetaTrader account to monitor.'],
+      ['BROKER','Broker & server','Account provenance travels with available records.'],
+      ['SCOPE','Capture-only intent','No trade execution is performed by this showcase.']
+    ],
+    [
+      ['BROKER','Opening fill','Broker deal identity, price, volume and timestamp.'],
+      ['OBSERVED','First protective stop','Initial-risk baseline with observation provenance.'],
+      ['VERSIONED','Later SL / TP edits','Separate changes; earlier evidence remains intact.']
+    ],
+    [
+      ['BROKER','Execution evidence','The original broker record is still distinguishable.'],
+      ['TRADER','Plan & setup','Your thinking is linked, not misrepresented as broker data.'],
+      ['REVIEW','Decision pattern','Reflect on process independently of profit or loss.']
+    ],
+    [
+      ['GAP','Connection interrupted','The Windows PC cannot capture while offline.'],
+      ['RECOVER','Broker-history fill','Reconcile missing deals when history is available.'],
+      ['UNKNOWN','Unobserved modifications','Events not observed cannot be reconstructed as fact.']
+    ]
+  ];
+  const coreCaptions=[
+    ['LOCAL FIRST','Your terminal. Your selected account.'],
+    ['SOURCE PRESERVED','What was recorded stays recorded.'],
+    ['CONTEXT ATTACHED','Facts and decisions remain distinguishable.'],
+    ['HISTORY RECONCILED','Recover what exists. Flag what does not.']
+  ];
+
   const html=(s)=>s.join('');
   function markup(){
     const buttons=chapters.map((chapter,i)=>[
@@ -58,54 +91,74 @@
       '<div class="bridge-mesh" aria-hidden="true"></div>',
       '<div class="bridge-wrap">',
         '<header class="bridge-heading">',
-          '<div><span class="living-section-id">03 / THE CONNECTOR</span>',
-            '<h2 id="connector-title">A trade is only<br>half the story.<br><em>Connect the rest.</em></h2></div>',
+          '<div class="trace-heading-copy"><span class="living-section-id">03 / THE CONNECTOR</span>',
+            '<h2 id="connector-title">The trade happened.<br><em>Now see the whole story.</em></h2>',
+            '<p class="trace-header-lede">Not another trade list. A living connection between broker evidence, the decisions behind it, and what you do differently next.</p></div>',
           '<div class="bridge-heading-aside">',
-            '<span class="bridge-heading-symbol" aria-hidden="true">↗</span>',
-            '<p>The local link between your MetaTrader terminal and a journal that understands the difference between what happened and why.</p>',
-            '<span class="bridge-eyebrow">WINDOWS CONNECTOR / EVIDENCE, NOT SIGNALS</span>',
+            '<span class="trace-heading-number" aria-hidden="true">01<span>—</span>04</span>',
+            '<span class="trace-side-rule"></span>',
+            '<span class="bridge-eyebrow">META TRADER → LOCAL CONNECTOR → YM-FX</span>',
+            '<p>From the trading terminal to a reviewable record — with the source and limits of each fact made visible.</p>',
           '</div>',
         '</header>',
-        '<div class="bridge-stage" role="group" aria-label="Illustrative terminal-to-journal evidence bridge">',
+        '<div class="bridge-stage trace-stage" role="group" aria-label="Interactive illustration of the MetaTrader to YM-FX evidence path">',
           '<div class="bridge-world" data-bridge-world aria-hidden="true">',
             '<div class="bridge-world-glow"></div>',
-            '<svg class="bridge-static-path" viewBox="0 0 1200 480" preserveAspectRatio="none" aria-hidden="true">',
-              '<defs><linearGradient id="bridge-flow-0618" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8a293d" stop-opacity=".13"/><stop offset=".49" stop-color="#f64966" stop-opacity=".8"/><stop offset="1" stop-color="#ae344d" stop-opacity=".16"/></linearGradient></defs>',
-              '<path d="M118 276 C365 270 367 165 600 225 S892 286 1080 218" fill="none" stroke="url(#bridge-flow-0618)" stroke-width="2"/>',
-              '<path class="bridge-static-pulse" d="M118 276 C365 270 367 165 600 225 S892 286 1080 218" fill="none" stroke="#ff7184" stroke-width="3" pathLength="100"/>',
+            '<svg class="bridge-static-path" viewBox="0 0 1440 660" preserveAspectRatio="none" aria-hidden="true">',
+              '<defs><linearGradient id="bridge-flow-0619" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ad415a" stop-opacity=".08"/><stop offset=".5" stop-color="#ff5f77" stop-opacity=".95"/><stop offset="1" stop-color="#e73957" stop-opacity=".1"/></linearGradient></defs>',
+              '<path class="trace-path-under" d="M176 307 C380 315 432 232 720 312 S1055 350 1256 296" />',
+              '<path class="bridge-static-pulse" d="M176 307 C380 315 432 232 720 312 S1055 350 1256 296" pathLength="100"/>',
             '</svg>',
           '</div>',
-          '<div class="bridge-terminal bridge-glass" data-bridge-anchor="terminal">',
-            '<div class="bridge-card-top"><span>01 / SOURCE</span><span class="bridge-diamond" aria-hidden="true">◇</span></div>',
-            '<div class="bridge-card-heading"><span class="bridge-terminal-mark" aria-hidden="true">MT</span><div><strong>MetaTrader</strong><small>LOCAL TERMINAL</small></div></div>',
-            '<div class="bridge-account-card"><small>ACCOUNT MONITORING</small><span><i class="bridge-indicator" aria-hidden="true"></i>Selected account <b>↗</b></span></div>',
-            '<p>The broker record begins here.</p>',
-          '</div>',
-          '<div class="bridge-centerpiece" data-bridge-anchor="bridge">',
-            '<div class="bridge-centerpiece-caption"><span class="bridge-caption-number">02</span><span>THE LOCAL CONNECTOR</span></div>',
-            '<div class="bridge-core-symbol" aria-hidden="true">',
-              '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M43 61 30 74a19 19 0 0 1-27-27l22-22a19 19 0 0 1 27 0"/><path d="m57 39 13-13a19 19 0 0 1 27 27L75 75a19 19 0 0 1-27 0"/><path d="m35 65 30-30"/></svg>',
+          '<div class="trace-stage-top"><span>YM/FX / THE EVIDENCE PATH</span><span data-trace-beat>01 / SOURCE</span></div>',
+          '<div class="trace-stage-inner">',
+            '<div class="bridge-terminal bridge-glass" data-bridge-anchor="terminal">',
+              '<div class="bridge-card-top"><span>01 / THE SOURCE</span><span aria-hidden="true">◈</span></div>',
+              '<div class="trace-terminal-identity"><span class="bridge-terminal-mark">MT</span><div><strong>MetaTrader</strong><small>YOUR WINDOWS TERMINAL</small></div></div>',
+              '<div class="trace-terminal-screen">',
+                '<div class="trace-screen-title"><span class="trace-light-dot"></span>ACCOUNT DISCOVERY <span>LOCAL</span></div>',
+                '<div class="trace-field"><span>BROKER & SERVER</span><b>Retained with account</b></div>',
+                '<div class="trace-field"><span>ACCOUNT</span><b>Selected by trader</b></div>',
+                '<div class="trace-terminal-bottom"><span class="trace-pulse-dot"></span> CAPTURE SCOPE <b>READ ONLY</b></div>',
+              '</div>',
+              '<div class="trace-card-subtitle">Source metadata, never an invented trade.</div>',
             '</div>',
-            '<span class="bridge-centerpiece-foot">ON YOUR PC · CAPTURE CONTEXT</span>',
+            '<div class="bridge-centerpiece" data-bridge-anchor="bridge">',
+              '<div class="trace-core-halo" aria-hidden="true"><i></i><i></i><i></i></div>',
+              '<div class="trace-core-plate">',
+                '<span class="trace-plate-kicker">THE LOCAL LINK</span>',
+                '<strong>YM<span>/</span>FX</strong>',
+                '<div class="trace-plate-rule"></div>',
+                '<span class="trace-plate-label">CONNECTOR</span>',
+              '</div>',
+              '<span class="trace-core-caption" data-core-kicker>LOCAL FIRST</span>',
+              '<span class="trace-core-subline" data-core-caption>Your terminal. Your selected account.</span>',
+            '</div>',
+            '<div class="bridge-journal bridge-glass" data-bridge-anchor="journal">',
+              '<div class="bridge-card-top"><span>02 / THE RECORD</span><span aria-hidden="true">◈</span></div>',
+              '<div class="trace-journal-head"><span class="trace-journal-mark">Y<span>/</span>M</span><div><small>EVIDENCE ARCHIVE</small><strong>One trade. Every known chapter.</strong></div></div>',
+              '<ol class="trace-record-list" data-trace-records>',
+                traces[0].map((row,i)=>'<li class="trace-record"><span class="trace-record-index">0'+(i+1)+'</span><span class="trace-record-copy"><b>'+row[1]+'</b><small>'+row[2]+'</small></span><span class="trace-record-source">'+row[0]+'</span></li>').join(''),
+              '</ol>',
+              '<div class="trace-journal-foot"><span class="trace-pulse-dot"></span><span>Known facts retain their origin.</span></div>',
+            '</div>',
           '</div>',
-          '<div class="bridge-journal bridge-glass" data-bridge-anchor="journal">',
-            '<div class="bridge-card-top"><span>03 / DESTINATION</span><span class="bridge-diamond" aria-hidden="true">◇</span></div>',
-            '<div class="bridge-card-heading"><span class="bridge-journal-mark">YM<span>/</span>FX</span><div><strong>The Journal</strong><small>EVIDENCE + REFLECTION</small></div></div>',
-            '<div class="bridge-ledger"><span>Broker fills <b>01</b></span><span>Observed protection <b>02</b></span><span>Trader context <b>03</b></span></div>',
-            '<p>Records and reasoning, distinguished.</p>',
-          '</div>',
-          '<div class="bridge-recovery" data-bridge-anchor="recovery" aria-hidden="true"><span>↻</span><div><b>RECONCILIATION</b><small>History after reconnect</small></div></div>',
-          '<div class="bridge-stage-edge" aria-hidden="true"><span>ILLUSTRATIVE ARCHITECTURE</span><span>NO LIVE ACCOUNT DATA</span></div>',
+          '<div class="trace-signal-legend" aria-hidden="true"><span class="trace-legend-a">TERMINAL</span><i></i><span class="trace-legend-b">LOCAL BRIDGE</span><i></i><span class="trace-legend-c">JOURNAL</span></div>',
+          '<div class="bridge-recovery" data-bridge-anchor="recovery" aria-hidden="true"><span>↻</span><div><b>AFTER RECONNECTION</b><small>Available history, not invented events</small></div></div>',
+          '<div class="bridge-stage-edge" aria-hidden="true"><span>ILLUSTRATIVE ARCHITECTURE / NO LIVE BROKER DATA</span><span>CAPTURE → CONTEXT → REVIEW</span></div>',
         '</div>',
-        '<div class="bridge-footer-grid">',
+        '<div class="trace-storybar">',
+          '<div class="trace-story-head"><span>EXPLORE THE CONNECTION</span><button type="button" data-trace-play aria-pressed="false" aria-label="Play the Connector walkthrough"><span class="trace-play-icon">▶</span><span data-trace-play-label>Play story</span></button></div>',
           '<div class="bridge-chapter-nav" role="group" aria-label="Connector workflow chapters">',buttons,'</div>',
-          '<article id="bridge-explanation" class="bridge-explanation" aria-live="polite" aria-atomic="true">',
-            '<span class="bridge-copy-index" data-bridge-overline>',chapters[0].overline,'</span>',
-            '<h3 data-bridge-title>',chapters[0].title,'</h3>',
-            '<p data-bridge-note>',chapters[0].note,'</p>',
-            '<div class="bridge-evidence-tags" data-bridge-tags>',chapters[0].evidence.map(s=>'<span>'+s+'</span>').join(''),'</div>',
-            '<div class="bridge-explanation-bottom"><span data-bridge-source>',chapters[0].source,'</span><button class="bridge-next" type="button" data-bridge-next aria-label="Next stage, Preserve">Next: Preserve <span aria-hidden="true">→</span></button></div>',
-          '</article>',
+        '</div>',
+        '<div class="bridge-explanation" id="bridge-explanation" aria-live="polite" aria-atomic="true">',
+          '<div class="trace-story-number"><span data-bridge-overline>',chapters[0].overline,'</span><span>FOUR MOMENTS. ONE RELIABLE RECORD.</span></div>',
+          '<div class="trace-explanation-inner">',
+            '<div><h3 data-bridge-title>',chapters[0].title,'</h3>',
+              '<p data-bridge-note>',chapters[0].note,'</p></div>',
+            '<div class="trace-facts-panel"><span>WHAT THIS PRESERVES</span><div class="bridge-evidence-tags" data-bridge-tags>',chapters[0].evidence.map(t=>'<span>'+t+'</span>').join(''),'</div></div>',
+          '</div>',
+          '<div class="bridge-explanation-bottom"><span data-bridge-source>',chapters[0].source,'</span><button class="bridge-next" type="button" data-bridge-next aria-label="Next stage, Preserve">Next: Preserve <span aria-hidden="true">→</span></button></div>',
         '</div>',
         '<div class="bridge-coda"><span>CAPTURE AVAILABLE EVIDENCE. KEEP PROVENANCE. LEARN FROM THE PROCESS.</span><span>*Unobserved changes during an outage may not be recoverable.</span></div>',
       '</div></section>'
@@ -188,6 +241,26 @@
       const nextButton=section.querySelector('[data-bridge-next]');
       nextButton.innerHTML='Next: '+next+' <span aria-hidden="true">→</span>';
       nextButton.setAttribute('aria-label','Next stage, '+next);
+      // The stage changes visibly, not merely by replacing a paragraph.
+      // All demonstration rows are explicitly illustrative.
+      const rows=section.querySelector('[data-trace-records]');
+      if(rows){
+        rows.replaceChildren(...traces[index].map((row,i)=>{
+          const li=document.createElement('li');
+          li.className='trace-record';
+          const number=document.createElement('span');number.className='trace-record-index';number.textContent='0'+(i+1);
+          const copy=document.createElement('span');copy.className='trace-record-copy';
+          const heading=document.createElement('b');heading.textContent=row[1];
+          const description=document.createElement('small');description.textContent=row[2];
+          copy.append(heading,description);
+          const origin=document.createElement('span');origin.className='trace-record-source';origin.textContent=row[0];
+          li.append(number,copy,origin);
+          return li;
+        }));
+      }
+      section.querySelector('[data-core-kicker]').textContent=coreCaptions[index][0];
+      section.querySelector('[data-core-caption]').textContent=coreCaptions[index][1];
+      section.querySelector('[data-trace-beat]').textContent='0'+(index+1)+' / '+chapters[index].label.toUpperCase();
       section.style.setProperty('--bridge-progress',String((index+1)*25)+'%');
       renderer?.setStage(index);
     };
@@ -195,10 +268,29 @@
       index=(i+chapters.length)%chapters.length;
       renderText(chapters[index]);
     };
+    let playing=false;
+    let playTimer=null;
+    const playButton=section.querySelector('[data-trace-play]');
+    const setPlaying=enabled=>{
+      playing=Boolean(enabled);
+      playButton.setAttribute('aria-pressed',String(playing));
+      section.dataset.tracePlaying=String(playing);
+      playButton.querySelector('[data-trace-play-label]').textContent=playing?'Pause story':'Play story';
+      playButton.querySelector('.trace-play-icon').textContent=playing?'Ⅱ':'▶';
+      playButton.setAttribute('aria-label',playing?'Pause the Connector walkthrough':'Play the Connector walkthrough');
+      if(playTimer){clearInterval(playTimer);playTimer=null;}
+      if(playing){
+        playTimer=setInterval(()=>{
+          if(!disposed && inView && !document.hidden)select(index+1);
+        },6100);
+      }
+    };
+    const stopPlaying=()=>setPlaying(false);
     const click=e=>{
       const tab=e.target.closest('[data-bridge-chapter]');
-      if(tab){select(Number(tab.dataset.bridgeChapter));return;}
-      if(e.target.closest('[data-bridge-next]'))select(index+1);
+      if(tab){stopPlaying();select(Number(tab.dataset.bridgeChapter));return;}
+      if(e.target.closest('[data-bridge-next]')){stopPlaying();select(index+1);return;}
+      if(e.target.closest('[data-trace-play]')){setPlaying(!playing);return;}
     };
     const keys=e=>{
       const button=e.target.closest('[data-bridge-chapter]');
@@ -213,6 +305,7 @@
         default:return;
       }
       e.preventDefault();
+      stopPlaying();
       select(next);
       controls[next].focus();
     };
@@ -222,7 +315,7 @@
       try{
         // Import only when close to viewport: vendor modules are never
         // requested for visitors who do not scroll to this section.
-        const lib=await import('./concept-06-bridge3d.js?v=06-18');
+        const lib=await import('./concept-06-bridge3d.js?v=06-19');
         if(disposed)return;
         renderer=lib.createEvidenceBridge(section.querySelector('[data-bridge-world]'),{
           stage:index,
@@ -265,6 +358,7 @@
     renderText(chapters[0]);
     lastCleanup=()=>{
       disposed=true;
+      stopPlaying();
       closeObserver?.disconnect();
       visibleObserver?.disconnect();
       document.removeEventListener('visibilitychange',visibility);
