@@ -18,7 +18,14 @@
       const light = document.createElement('span');
       light.className = 'living-grid-glow';
       light.setAttribute('aria-hidden', 'true');
-      section.insertBefore(light, section.firstChild);
+      // Append instead of prepending: .living-hero depends on its existing
+      // first-child for full-width grid placement. A decorative element must
+      // never change the semantic order or occupancy of the grid.
+      light.style.position = 'absolute';
+      light.style.inset = '0';
+      light.style.pointerEvents = 'none';
+      light.style.zIndex = '0';
+      section.appendChild(light);
     });
     let current = null;
     let pointerX = 0;
