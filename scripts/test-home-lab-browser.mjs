@@ -42,6 +42,42 @@ try {
       if(id==='06') {
         const living=page.locator('.concept-living');
         assert.equal(await living.count(),1,'Original-inspired sixth concept is present');
+        assert.equal(await page.locator('.living-bull-backdrop').count(),1,
+          'Hero has a single red-and-silver rising bull background asset');
+        await page.waitForFunction(()=>{
+          const image=document.querySelector('.living-bull-backdrop');
+          return image && image.complete && image.naturalWidth>=1000;
+        },null,{timeout:10000});
+        assert.ok(await page.locator('.living-bull-backdrop').evaluate(image=>{
+          const style=getComputedStyle(image);
+          return image.parentElement.classList.contains('living-hero-copy') &&
+            style.position==='absolute' &&
+            Number(style.opacity)>=.14 && Number(style.opacity)<=.4;
+        }), 'Bull is integrated as restrained background artwork, not a floating card');
+        assert.ok(await page.locator('.living-slanted-divider').evaluate(ribbon=>{
+          const next=ribbon.nextElementSibling;
+          return getComputedStyle(ribbon).borderTopWidth==='0px' &&
+            getComputedStyle(next).borderTopWidth==='0px' &&
+            getComputedStyle(ribbon).height===getComputedStyle(ribbon.querySelector('.living-slanted-ribbon')).height;
+        }), 'Angled red ribbon alone separates the hero and next section, without a second line');
+        assert.equal(await page.locator('.living-explorer-detail-image').count(),1,
+          'Selected detail area has one large contextual image');
+        // The full-panel artwork is intentionally lazy-loaded; reveal the
+        // section before requiring the image to be decoded.
+        await page.locator('.living-explorer-detail').scrollIntoViewIfNeeded();
+        await page.waitForFunction(()=>{
+          const img=document.querySelector('.living-explorer-detail-image');
+          return img && img.complete && img.naturalWidth>=600;
+        },null,{timeout:10000});
+        assert.match(await page.locator('.living-explorer-detail-image').getAttribute('src'),
+          /detail-journal\.svg$/,'Journal begins with its own full-panel illustration');
+        assert.ok(await page.locator('.living-explorer-detail-image').evaluate(img=>{
+          const box=img.getBoundingClientRect(),panel=img.parentElement.getBoundingClientRect();
+          const style=getComputedStyle(img);
+          return style.position==='absolute' && style.objectFit==='cover' &&
+            box.width>=panel.width*.95 && box.height>=panel.height*.95;
+        }), 'The selected-area illustration fills the full feature-detail panel');
+
         assert.equal(await page.locator('.living-decision-note').count(),0,'Floating chart note removed');
         assert.equal(await page.locator('.chart-shell-living > .living-recent').count(),1,
           'Line chart and recent trades now form one integrated panel');
@@ -82,6 +118,20 @@ try {
         await tour.click();
         assert.equal(await tour.getAttribute('aria-pressed'),'false','Process tour can be paused');
         assert.equal(await page.locator('[data-explorer-area]').count(),18,'All eighteen actual platform areas are present');
+        if(width===1440){
+          const assets=await page.evaluate(async()=>{
+            const urls=[...document.querySelectorAll('[data-explorer-area]')].map((_,i)=>{
+              const names=['journal','trades','weekly-reviews','analytics','playbook','setups',
+                'risk-management','goals','market-sessions','testing-workspace','brokers-charting',
+                'copy-studio','ai-insights','media-library','notes','study-material','mt5-connections','calendar'];
+              return '/home-lab/arts/detail-'+names[i]+'.svg';
+            });
+            return Promise.all(urls.map(async url=>({url,status:(await fetch(url)).status})));
+          });
+          assert.equal(assets.length,18,'Artwork coverage includes all platform areas');
+          assert.ok(assets.every(item=>item.status===200),
+            'All eighteen full-panel artwork assets are available in the built preview');
+        }
         if(width===1440) {
           const layout=await page.locator('.living-hero').evaluate(hero=>{
             const copy=hero.querySelector('.living-hero-copy').getBoundingClientRect();
@@ -118,11 +168,24 @@ try {
         assert.match(await page.locator('.living-story-art').getAttribute('src'),/story-adjustment\.svg/,
           'Selected story has unique adjustment artwork');
         await page.locator('[data-explorer-area="11"]').click();
+        assert.match(await page.locator('.living-explorer-detail-image').getAttribute('src'),
+          /detail-copy-studio\.svg$/,'Switching categories updates the large artwork');
+        // On mobile the category selector is above the artwork; reveal the detail
+        // again so the replacement SVG can complete its lazy-load lifecycle.
+        await page.locator('.living-explorer-detail').scrollIntoViewIfNeeded();
+        await page.waitForFunction(()=>{
+          const img=document.querySelector('.living-explorer-detail-image');
+          return img && img.complete && img.naturalWidth>=600;
+        },null,{timeout:8000});
         assert.match(await page.locator('[data-explorer-heading]').innerText(),/Copy Studio/);
         await page.locator('[data-explorer-feature="2"]').click();
+        assert.equal(await page.locator('.living-explorer-detail').getAttribute('data-detail-feature'),'2',
+          'Detail panel follows the selected function without losing category context');
         assert.match(await page.locator('[data-explorer-feature-name]').innerText(),/Local consent/i);
         assert.match(await page.locator('[data-explorer-feature-why]').innerText(),/authoriz/i);
         await page.locator('[data-explorer-area="0"]').click();
+        assert.match(await page.locator('.living-explorer-detail-image').getAttribute('src'),
+          /detail-journal\.svg$/,'Returning to the journal restores its dedicated illustration');
         assert.equal(await page.locator('[data-explorer-feature]').count(),4,'Journal has specific functions');
         await page.locator('[data-explorer-search]').fill('risk');
         assert.ok((await page.locator('[data-explorer-area]:visible').count())>=1,'Category filter responds');
