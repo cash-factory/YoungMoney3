@@ -57,12 +57,15 @@ jobs:
           YM3_PREVIEW_URL=http://127.0.0.1:4173/ node scripts/test-mt5-onboarding-browser.mjs
           YM3_PREVIEW_URL=http://127.0.0.1:4173/ node scripts/test-interaction-integrity-browser.mjs
           YM3_PREVIEW_URL=http://127.0.0.1:4173/ node scripts/test-editorial-surfaces-browser.mjs
+          YM3_PREVIEW_URL=http://127.0.0.1:4173/ node scripts/test-home-lab-browser.mjs
       - name: Attach screenshots for interface review
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: adaptive-desk-visual-review
-          path: artifacts/adaptive/
+          path: |
+            artifacts/adaptive/
+            artifacts/home-lab/
           retention-days: 7
 
   mt5-terminal:
