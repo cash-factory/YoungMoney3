@@ -226,7 +226,8 @@
         if(disposed)return;
         renderer=lib.createEvidenceBridge(section.querySelector('[data-bridge-world]'),{
           stage:index,
-          visible:inView
+          visible:inView,
+          onFailure:()=>{section.dataset.renderer='static';}
         });
         section.dataset.renderer='webgl';
       }catch(err){
