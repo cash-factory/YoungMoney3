@@ -1,0 +1,548 @@
+/* Living Desk 06.8 — approved connected process art direction.
+   Intentionally never targets .living-manifesto or .living-shift-*.
+   Public illustrative site only; trading workspace/account visuals untouched. */
+
+/* A terminal, not a burgundy poster: red is the active price trace; cool neutrals
+   organize data; green and rose distinguish target/stop independently of P&L. */
+.concept-living[data-living-theme="dark"] .chart-shell-living {
+  --chart-bg: #11171c;
+  --chart-ink: #e5eaed;
+  --chart-grid: #9aa9b4;
+  --chart-border: rgba(164,181,193,.20);
+  --chart-positive: #a1dfbd;
+  --chart-negative: #efa0ae;
+  background:
+    radial-gradient(ellipse at 73% 35%, rgba(221,32,58,.105), transparent 47%),
+    linear-gradient(145deg, #14171d 0%, #171b22 49%, #101419 100%);
+  border-color: rgba(229,74,102,.46);
+  color: var(--chart-ink);
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living :is(.chart-toolbar,.trade-picker,.chart-detail-row,.chart-note) {
+  background: rgba(12,17,23,.69);
+  border-color: rgba(170,187,200,.16);
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living .chart-visual {
+  background:
+    radial-gradient(ellipse at 75% 64%,rgba(241,37,68,.11),transparent 49%),
+    linear-gradient(180deg,rgba(19,29,37,.82),rgba(20,21,29,.60));
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living .chart-visual::before {
+  background: repeating-linear-gradient(0deg,transparent 0 43px,rgba(149,183,201,.028) 43px 44px);
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living .chart-watermark {
+  color:#b9c5cd;
+  opacity:.10;
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living .chart-grid-line {
+  stroke: #91aaba;
+  stroke-opacity:.20;
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living .axis-text,
+.concept-living[data-living-theme="dark"] .chart-shell-living .axis-days text {
+  opacity:.64;
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living .living-chart-trace {
+  filter:drop-shadow(0 0 4px rgba(241,30,67,.29));
+  stroke-width:3.5;
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living #livingLineFill stop:first-child {
+  stop-color:#f21b44;
+  stop-opacity:.14;
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living .level-take path { stroke:#93d7c0; }
+.concept-living[data-living-theme="dark"] .chart-shell-living .level-take rect { fill:#9fe0c3; }
+.concept-living[data-living-theme="dark"] .chart-shell-living .level-take text { fill:#122b24; }
+.concept-living[data-living-theme="dark"] .chart-shell-living .level-entry path { stroke:#c8d1d9; }
+.concept-living[data-living-theme="dark"] .chart-shell-living .level-entry rect { fill:#e4eaf0; }
+.concept-living[data-living-theme="dark"] .chart-shell-living .level-entry text { fill:#1d2732; }
+.concept-living[data-living-theme="dark"] .chart-shell-living .level-stop path { stroke:#f398ac; }
+.concept-living[data-living-theme="dark"] .chart-shell-living .level-stop rect { fill:#ef9eaf; }
+.concept-living[data-living-theme="dark"] .chart-shell-living .level-stop text { fill:#351721; }
+.concept-living[data-living-theme="dark"] .chart-shell-living .trade-pick {
+  background:#12171e;
+  border-color:rgba(157,179,195,.27);
+  color:#e7eaf0;
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living .trade-pick:is(.is-active,:hover,:focus-visible) {
+  background:rgba(185,23,53,.14);
+  border-color:#e13b59;
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living .living-recent-head {
+  color:#e4e9ed;
+  background:#12171c;
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living .living-recent-trade {
+  background:#11161c;
+  border-color:rgba(151,174,194,.20);
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living .living-recent-trade.is-current {
+  background:#1b1821;
+  border-color:#ec254f;
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living .living-recent-trade .living-recent-value b:not(.negative) {
+  color:#98dfb7;
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living .living-recent-trade .living-recent-value b.negative {
+  color:#f18a9a;
+}
+
+/* The heading is an editorial lead with a supporting explanation, not the old
+   number-rail + indented headline composition. */
+.concept-living :is(.living-method,.living-evidence,.living-platform) > .living-section-heading {
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+.concept-living :is(.living-method,.living-evidence,.living-platform) > .living-section-heading > div {
+  width:100%;
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(260px,.65fr);
+  align-items:end;
+  gap:clamp(24px,5vw,90px);
+}
+.concept-living :is(.living-method,.living-evidence,.living-platform) > .living-section-heading h2 {
+  margin-bottom:0;
+}
+.concept-living :is(.living-method,.living-evidence,.living-platform) > .living-section-heading p {
+  padding-left:20px;
+  border-left:2px solid var(--accent);
+  max-width:43ch;
+  font-size:clamp(13px,1.2vw,16px);
+}
+
+/* Four moments as a connected journey across a real, accessible selector row. */
+.concept-living .living-method-grid {
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+.concept-living .living-method-steps {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(14px,2.2vw,38px);
+}
+.concept-living .living-method-steps > .living-step {
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 34px;
+  grid-template-rows:auto 1fr;
+  gap:8px 10px;
+  min-width:0;
+  min-height:98px;
+  padding:18px clamp(15px,1.9vw,27px);
+  border-radius:10px;
+  text-align:left;
+  background:color-mix(in srgb,var(--panel) 90%,var(--bg));
+  border:1px solid color-mix(in srgb,var(--ink) 16%,var(--line));
+  box-shadow:none;
+  transform:none;
+  color:var(--ink);
+}
+.concept-living .living-method-steps > .living-step > .living-step-n {
+  grid-column:1;
+  grid-row:1;
+  color:var(--living-coral);
+  font:750 12px/1.5 'IBM Plex Mono',monospace;
+}
+.concept-living .living-method-steps > .living-step > strong {
+  grid-column:1;
+  grid-row:2;
+  font:650 clamp(19px,1.65vw,28px)/1.1 'Space Grotesk',sans-serif;
+  letter-spacing:-.045em;
+  align-self:end;
+}
+.concept-living .living-method-steps > .living-step > .living-step-symbol {
+  display:grid;
+  grid-column:2;
+  grid-row:1 / 3;
+  place-items:center;
+  align-self:center;
+  justify-self:end;
+  width:29px;
+  height:29px;
+  color:var(--living-coral);
+}
+.concept-living .living-step-symbol svg { display:block;width:100%;height:100%; }
+.concept-living .living-method-steps > .living-step > .living-step-arrow {
+  display:none;
+}
+.concept-living .living-method-steps > .living-step:not(:nth-child(4))::after {
+  content:"→";
+  position:absolute;
+  top:50%;
+  left:calc(100% + 4px);
+  width:clamp(14px,2.2vw,38px);
+  font:400 clamp(14px,1.8vw,23px)/1 'Space Grotesk',sans-serif;
+  color:var(--muted);
+  text-align:center;
+  transform:translateY(-50%);
+  pointer-events:none;
+}
+.concept-living .living-method-steps > .living-step:is(:hover,:focus-visible) {
+  border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 6%,var(--panel));
+  transform:translateY(-2px);
+}
+.concept-living .living-method-steps > .living-step.is-current {
+  background-color:var(--panel);
+  background-image:linear-gradient(115deg,color-mix(in srgb,var(--accent) 9%,var(--panel)),var(--panel));
+  border-color:var(--accent);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 60%,transparent),0 7px 27px color-mix(in srgb,var(--accent) 13%,transparent);
+}
+.concept-living .living-method-steps > .living-step:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+}
+.concept-living .living-method-panel {
+  display:grid;
+  grid-template-columns:minmax(210px,.38fr) minmax(0,.62fr);
+  min-height:355px;
+  gap:0;
+  border-radius:12px;
+  border:1px solid color-mix(in srgb,var(--ink) 18%,var(--line));
+  background:var(--panel);
+  box-shadow:0 18px 55px rgba(0,0,0,.12);
+}
+.concept-living .living-method-panel-head {
+  top:20px;
+  left:clamp(20px,3vw,48px);
+  right:clamp(20px,3vw,48px);
+}
+.concept-living .living-process-art {
+  min-height:354px;
+  border-right:1px solid var(--line);
+}
+.concept-living .living-process-art .living-art-grid {
+  opacity:.09;
+}
+.concept-living .living-method-panel-copy {
+  padding:78px clamp(26px,4.4vw,76px) 32px;
+  min-height:354px;
+  background:linear-gradient(90deg,var(--panel),color-mix(in srgb,var(--accent) 3%,var(--panel)));
+}
+.concept-living .living-method-panel-copy > .living-phase-art {
+  top:12%;
+  right:-9%;
+  width:57%;
+  height:66%;
+  opacity:.12;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 70%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 70%);
+}
+.concept-living .living-method-panel-copy h3 {
+  max-width:23ch;
+  font:670 clamp(27px,3vw,45px)/1.075 'Space Grotesk',sans-serif;
+  letter-spacing:-.057em;
+  margin:0 0 15px;
+  text-wrap:balance;
+}
+.concept-living .living-method-panel-copy > p {
+  max-width:53ch;
+  font-size:clamp(12px,1.1vw,15px);
+  line-height:1.65;
+}
+.concept-living .living-method-chips {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:25px 0 20px;
+}
+.concept-living .living-method-chips > span {
+  position:relative;
+  border:1px solid color-mix(in srgb,var(--ink) 17%,var(--line));
+  background:color-mix(in srgb,var(--panel) 72%,var(--bg));
+  color:var(--ink);
+  font:650 10px/1.3 'DM Sans',sans-serif;
+  border-radius:7px;
+  padding:9px 12px 9px 24px;
+}
+.concept-living .living-method-chips > span::before {
+  content:"";
+  position:absolute;
+  left:10px;
+  top:50%;
+  width:6px;height:6px;
+  border:1px solid var(--accent);
+  border-radius:50%;
+  transform:translateY(-50%);
+}
+.concept-living .living-method-next {
+  padding-top:15px;
+  margin-top:auto;
+}
+.concept-living .living-method-next button {
+  color:var(--ink);
+  font:750 12px/1.3 'DM Sans',sans-serif;
+  padding:10px 0;
+}
+.concept-living .living-method-next button:hover {
+  color:var(--accent);
+}
+.concept-living .living-method-play {
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  padding:0 2px 20px;
+  align-items:center;
+  order:3;
+  flex-wrap:wrap;
+}
+.concept-living .living-method-play::before,
+.concept-living .living-method-play::after {
+  bottom:4px;
+}
+.concept-living .living-method-play .living-cycle {
+  font:700 11px/1.5 'DM Sans',sans-serif;
+}
+
+/* The four cards borrow the supplied "Think." reference:
+   technical overline, strong headline, thin perimeter, two red corner brackets.
+   The selected detail artwork stays exclusively in the large panel. */
+.concept-living .living-story-step-list {
+  gap:12px;
+}
+.concept-living .living-story-step-list > .living-story-step {
+  position:relative;
+  min-height:170px;
+  padding:22px 22px 21px;
+  border:1px solid color-mix(in srgb,var(--ink) 22%,var(--line));
+  border-radius:0;
+  background:color-mix(in srgb,var(--panel) 94%,var(--bg));
+  overflow:visible;
+  box-shadow:none;
+  transform:none;
+  isolation:isolate;
+  transition:border-color .24s ease,background .24s ease,box-shadow .24s ease;
+}
+.concept-living .living-story-step-list > .living-story-step::before,
+.concept-living .living-story-step-list > .living-story-step::after {
+  content:"";
+  position:absolute;
+  width:15px;
+  height:15px;
+  pointer-events:none;
+  opacity:.86;
+  transition:width .24s ease,height .24s ease,opacity .24s ease;
+}
+.concept-living .living-story-step-list > .living-story-step::before {
+  left:-1px;
+  top:-1px;
+  background:linear-gradient(var(--accent),var(--accent)) left top/14px 2px no-repeat,
+    linear-gradient(var(--accent),var(--accent)) left top/2px 14px no-repeat;
+}
+.concept-living .living-story-step-list > .living-story-step::after {
+  right:-1px;
+  bottom:-1px;
+  background:linear-gradient(var(--accent),var(--accent)) right bottom/14px 2px no-repeat,
+    linear-gradient(var(--accent),var(--accent)) right bottom/2px 14px no-repeat;
+}
+.concept-living .living-story-step-list > .living-story-step:is(.is-current,:hover,:focus-visible) {
+  background:color-mix(in srgb,var(--accent) 5%,var(--panel));
+  border-color:color-mix(in srgb,var(--accent) 65%,var(--line));
+  box-shadow:0 12px 34px rgba(0,0,0,.09);
+}
+.concept-living .living-story-step-list > .living-story-step:is(.is-current,:hover,:focus-visible)::before,
+.concept-living .living-story-step-list > .living-story-step:is(.is-current,:hover,:focus-visible)::after {
+  opacity:1;
+  width:20px;
+  height:20px;
+}
+.concept-living .living-story-step-list .living-story-card-copy {
+  width:100%;
+  max-width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:0;
+}
+.concept-living .living-story-step-list .living-story-number {
+  margin:0 0 20px;
+  font:750 9px/1.5 'IBM Plex Mono',monospace;
+  letter-spacing:.09em;
+  color:var(--living-coral);
+}
+.concept-living .living-story-step-list .living-story-step strong {
+  color:var(--ink);
+  max-width:20ch;
+  margin:auto 15px 6px 0;
+  font:720 clamp(22px,2.05vw,31px)/1.06 'Space Grotesk',sans-serif;
+  letter-spacing:-.065em;
+  text-wrap:balance;
+}
+.concept-living .living-story-step-list .living-story-card-copy small {
+  display:none;
+}
+.concept-living .living-story-step-list .living-story-card-arrow {
+  position:absolute;
+  right:18px;
+  bottom:15px;
+  font-size:18px;
+  opacity:.45;
+  transition:opacity .2s ease,transform .2s ease;
+}
+.concept-living .living-story-step-list .living-story-step:is(.is-current,:hover,:focus-visible) .living-story-card-arrow {
+  opacity:1;
+}
+.concept-living .living-story-spotlight {
+  border:1px solid color-mix(in srgb,var(--accent) 37%,var(--line));
+  border-radius:10px;
+}
+.concept-living .living-story-spotlight .living-story-art {
+  opacity:.29;
+}
+.concept-living .living-story-spotlight .living-story-content {
+  width:72%;
+}
+
+/* Small white/black numbering badges on red-icon category navigation. */
+.concept-living .living-explorer-area .living-explorer-area-number,
+.concept-living[data-living-theme="light"] .living-explorer-area .living-explorer-area-number {
+  width:25px;
+  height:23px;
+  border-radius:4px;
+  background:#f5f7f8;
+  color:#12161a;
+  border:1px solid rgba(42,45,52,.16);
+  font:800 10px/1 'IBM Plex Mono',monospace;
+  box-shadow:0 1px 4px rgba(0,0,0,.17);
+}
+.concept-living .living-explorer-area .living-area-icon,
+.concept-living .living-explorer-area.is-current .living-area-icon,
+.concept-living .living-explorer-area:hover .living-area-icon {
+  color:#ed2147;
+}
+
+/* Background-only grid illumination: every layer is behind all section content,
+   does not affect "The Shift", and cannot receive mouse events or cover controls. */
+.concept-living :is(.living-hero,.living-method,.living-evidence,.living-platform,.living-outro) {
+  isolation:isolate;
+}
+.concept-living .living-grid-glow {
+  display:block;
+  position:absolute !important;
+  inset:0;
+  z-index:0 !important;
+  pointer-events:none;
+  border:0;
+  opacity:0;
+  background-image:
+    linear-gradient(rgba(245,36,74,.56) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(245,36,74,.56) 1px,transparent 1px),
+    radial-gradient(circle at var(--living-glow-x,50%) var(--living-glow-y,50%),rgba(223,26,57,.14),transparent 180px);
+  background-size:40px 40px,40px 40px,100% 100%;
+  background-repeat:repeat,repeat,no-repeat;
+  -webkit-mask-image:radial-gradient(circle 180px at var(--living-glow-x,50%) var(--living-glow-y,50%),#000 0%,rgba(0,0,0,.67) 38%,transparent 100%);
+  mask-image:radial-gradient(circle 180px at var(--living-glow-x,50%) var(--living-glow-y,50%),#000 0%,rgba(0,0,0,.67) 38%,transparent 100%);
+  transition:opacity .25s ease;
+}
+.concept-living :is(.living-hero,.living-method,.living-evidence,.living-platform,.living-outro)[data-grid-glow="on"] > .living-grid-glow {
+  opacity: .6;
+}
+.concept-living[data-living-theme="light"] .living-grid-glow {
+  background-image:
+    linear-gradient(rgba(213,12,43,.47) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(213,12,43,.47) 1px,transparent 1px),
+    radial-gradient(circle at var(--living-glow-x,50%) var(--living-glow-y,50%),rgba(220,34,69,.09),transparent 180px);
+}
+/* Explicit foreground targets: do not turn .living-ambient or the giant YM
+   outro watermark into in-flow grid children. Both are positioned artwork. */
+.concept-living .living-hero > .living-ambient {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+}
+.concept-living .living-hero > :is(.living-hero-copy,.living-hero-visual),
+.concept-living .living-method > :is(.living-section-heading,.living-method-grid),
+.concept-living .living-evidence > :is(.living-section-heading,.living-story),
+.concept-living .living-platform > :is(.living-section-heading,.living-explorer),
+.concept-living .living-outro > .living-outro-inner {
+  position:relative;
+  z-index:1;
+}
+
+@media(max-width:1000px) {
+  .concept-living :is(.living-method,.living-evidence,.living-platform) > .living-section-heading > div {
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+  .concept-living :is(.living-method,.living-evidence,.living-platform) > .living-section-heading p {
+    max-width:64ch;
+  }
+  .concept-living .living-method-steps {
+    gap:17px;
+  }
+  .concept-living .living-method-steps > .living-step {
+    min-height:93px;
+    padding:15px;
+  }
+  .concept-living .living-method-steps > .living-step:not(:nth-child(4))::after {
+    width:17px;
+    left:calc(100% + 1px);
+  }
+}
+@media(max-width:760px) {
+  .concept-living .living-method-steps {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+  }
+  .concept-living .living-method-steps > .living-step:not(:nth-child(4))::after {
+    display:none;
+  }
+  .concept-living .living-method-panel {
+    grid-template-columns:1fr;
+  }
+  .concept-living .living-process-art {
+    min-height:255px;
+    border-right:0;
+    border-bottom:1px solid var(--line);
+  }
+  .concept-living .living-method-panel-copy {
+    padding:30px 25px 27px;
+    min-height:280px;
+  }
+  .concept-living .living-method-panel-head {
+    top:14px;
+    left:20px;
+    right:20px;
+  }
+  .concept-living .living-method-steps > .living-step strong {
+    font-size:22px;
+  }
+  .concept-living .living-story-step-list > .living-story-step {
+    min-height:155px;
+    padding:17px;
+  }
+  .concept-living .living-story-step-list .living-story-step strong {
+    font-size:clamp(19px,4.2vw,26px);
+  }
+  .concept-living .living-story-spotlight .living-story-content {
+    width:85%;
+  }
+}
+@media(max-width:460px) {
+  .concept-living .living-method-chips > span {
+    font-size:9px;
+  }
+  .concept-living .living-story-step-list > .living-story-step {
+    min-height:147px;
+    padding:14px;
+  }
+  .concept-living .living-story-step-list .living-story-step strong {
+    font-size:20px;
+    max-width:15ch;
+  }
+  .concept-living .living-story-step-list .living-story-number {
+    font-size:8px;
+    margin-bottom:13px;
+  }
+}
+@media(pointer:coarse),(hover:none),(prefers-reduced-motion:reduce) {
+  .concept-living .living-grid-glow { display:none !important; }
+}
+@media(forced-colors:active) {
+  .concept-living .living-grid-glow { display:none !important; }
+  .concept-living .living-method-steps > .living-step.is-current,
+  .concept-living .living-story-step-list > .living-story-step.is-current { outline:2px solid Highlight; }
+}

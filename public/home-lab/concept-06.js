@@ -31,8 +31,20 @@
   let tourCleanup = null;
   const READ_MS = 9800;
   const enc = v => String(v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const phaseMarks = [
+    '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>',
+    '<rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3"/><path d="M7 6l2-3h6l2 3"/>',
+    '<path d="M4 20V14M10 20V9M16 20V12M22 20V4"/>',
+    '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>'
+  ];
+  const phaseChips = [
+    ['Setup & bias','Entry, stop, target','Invalidation'],
+    ['Broker fills','Protection changes','Position lifecycle'],
+    ['Hypothesis','Recorded examples','Evidence quality'],
+    ['Decision patterns','Rule deviations','Next experiment']
+  ];
   function phaseButtons(){
-    return phases.map((p,i) => '<button type="button" class="living-step'+(i===activePhase?' is-current':'')+'" data-living-phase="'+i+'" aria-pressed="'+(i===activePhase)+'"><span class="living-step-n">'+p.n+'</span><strong>'+p.name+'</strong><span class="living-step-arrow" aria-hidden="true">↗</span></button>').join('');
+    return phases.map((p,i) => '<button type="button" class="living-step'+(i===activePhase?' is-current':'')+'" data-living-phase="'+i+'" aria-pressed="'+(i===activePhase)+'"><span class="living-step-n">'+p.n+'</span><strong>'+p.name+'</strong><span class="living-step-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+phaseMarks[i]+'</svg></span><span class="living-step-arrow" aria-hidden="true">→</span></button>').join('');
   }
   function modulePreview(m){
     return '<div class="living-module-preview" aria-label="Illustrative '+enc(m.name)+' workspace panel">'+
@@ -90,12 +102,12 @@
       '<section id="method" class="living-method">',
         '<div class="living-section-heading" data-living-reveal><span class="living-section-id">02 &nbsp; / &nbsp; A CONNECTED ROUTINE</span><div><h2>Four moments.<br><em>One better process.</em></h2><p>A simple loop that turns scattered trading activity into something you can learn from.</p></div></div>',
         '<div class="living-method-grid">',
-          '<div class="living-method-steps" role="group" aria-label="Explore the trading process">'+phaseButtons()+
-          '<div class="living-method-play"><button type="button" class="living-cycle" data-living-cycle aria-pressed="false"><span data-living-cycle-symbol>Ⅱ</span> <span data-living-cycle-label>Pause automatic loop</span></button><span data-living-cycle-status aria-live="off">AUTO · HOVER TO PAUSE</span></div></div>',
+          '<div class="living-method-steps" role="group" aria-label="Explore the trading process">'+phaseButtons()+'</div>',
           '<div class="living-method-panel" aria-live="polite"><div class="living-method-panel-head"><span>THE PROCESS / <strong data-living-step-number>'+p.n+'</strong></span><span data-living-step-meta>'+enc(p.meta)+'</span></div>',
           '<div class="living-process-art" aria-hidden="true"><span class="living-art-grid"></span><span class="living-art-ring living-art-ring-one"></span><span class="living-art-ring living-art-ring-two"></span><span class="living-art-core"><b data-living-art-number>'+p.n+'</b><i data-living-art-name>'+p.name+'</i></span><span class="living-art-laser"></span><span class="living-art-label">BEFORE → DURING → AFTER</span></div>',
-          '<div class="living-method-panel-copy"><span class="living-panel-eyebrow" data-living-step-signal>'+p.signal+'</span><h3 data-living-step-title>'+p.verb+'</h3><p data-living-step-detail>'+p.detail+'</p><div class="living-method-next"><span data-living-step-question>'+p.short+'</span><button data-living-next type="button">Next moment &nbsp; ↗</button></div></div>',
+          '<div class="living-method-panel-copy"><span class="living-panel-eyebrow" data-living-step-signal>'+p.signal+'</span><h3 data-living-step-title>'+p.verb+'</h3><p data-living-step-detail>'+p.detail+'</p><div class="living-method-chips" data-living-step-chips>'+phaseChips[0].map(x=>'<span>'+enc(x)+'</span>').join('')+'</div><div class="living-method-next"><span data-living-step-question>'+p.short+'</span><button data-living-next type="button">Next: Capture →</button></div></div>',
           '</div>',
+          '<div class="living-method-play"><button type="button" class="living-cycle" data-living-cycle aria-pressed="false"><span data-living-cycle-symbol>Ⅱ</span> <span data-living-cycle-label>Pause guided walkthrough</span></button><span data-living-cycle-status aria-live="off">GUIDE · BEGINS AT THIS SECTION</span></div>',
         '</div>',
       '</section>',
       '<section class="living-evidence" id="practice"><div class="living-section-heading" data-living-reveal><span class="living-section-id">03 &nbsp; / &nbsp; WHY IT MATTERS</span><div><h2>Your history should tell<br><em>a useful story.</em></h2><p>One record. Three questions. No rewriting the original evidence to fit the outcome.</p></div></div>',
@@ -121,6 +133,12 @@
     const setters={'[data-living-step-number]':p.n,'[data-living-step-meta]':p.meta,'[data-living-art-number]':p.n,'[data-living-art-name]':p.name,
       '[data-living-step-signal]':p.signal,'[data-living-step-title]':p.verb,'[data-living-step-detail]':p.detail,'[data-living-step-question]':p.short};
     Object.entries(setters).forEach(([sel,value])=>{const el=a.querySelector(sel);if(el)el.textContent=value;});
+    const chips=a.querySelector('[data-living-step-chips]');
+    if(chips)chips.replaceChildren(...phaseChips[activePhase].map(label=>{
+      const el=document.createElement('span');el.textContent=label;return el;
+    }));
+    const next=a.querySelector('[data-living-next]');
+    if(next)next.textContent=activePhase===phases.length-1?'Start again: Plan →':'Next: '+phases[activePhase+1].name+' →';
     const panel=a.querySelector('.living-method-panel');
     if(panel)panel.dataset.phase=String(activePhase);
     const progress=host?.querySelector('.living-method-play');
