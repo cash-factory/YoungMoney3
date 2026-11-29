@@ -73,6 +73,8 @@ try {
         assert.equal(marquee.arrowColor, 'rgb(27, 9, 16)', 'Ribbon separators are black rather than red stars');
         assert.equal(await page.locator('.living-pointer-ring').count(), 0,
           'Reduced-motion mode retains a normal system pointer');
+        assert.equal(await page.locator('.living-grid-glow').count(), 0,
+          'Decorative cursor grid is entirely disabled under reduced motion');
         assert.equal(await page.locator('.living-shift-visual img').count(),1,
           'The shift section uses a single original editorial illustration');
         assert.match(await page.locator('.living-shift-visual img').getAttribute('src'),
@@ -107,7 +109,15 @@ try {
           return style.backgroundImage.includes('linear-gradient') &&
             style.backgroundImage.includes('radial-gradient') &&
             el.querySelectorAll('.level').length === 3;
-        }), 'The rose-gradient chart retains all three semantic trading levels');
+        }), 'The restrained terminal chart retains all three semantic trading levels');
+        assert.ok(await page.locator('.chart-shell-living').evaluate(el=>{
+          const root=getComputedStyle(el);
+          const target=root.getPropertyValue('--chart-positive').trim();
+          const stop=root.getPropertyValue('--chart-negative').trim();
+          const ink=root.getPropertyValue('--chart-ink').trim();
+          return target!=='#fff' && target!==stop && ink!==target &&
+            root.backgroundImage.includes('linear-gradient');
+        }), 'Dark chart uses distinct terminal ink, target, and stop colors');
         assert.equal(await page.locator('.chart-shell-living .chart-watermark').evaluate(el=>
           getComputedStyle(el).position), 'absolute',
           'YM/FX chart watermark overlays the graph rather than displacing the plot');
@@ -117,9 +127,18 @@ try {
         assert.equal(await page.locator('[data-living-phase="2"]').getAttribute('aria-pressed'),'true',
           'Four-stage process selector is interactive');
         assert.match(await page.locator('[data-living-step-title]').innerText(),/hypothesis|experiment/i);
+        assert.equal(await page.locator('[data-living-step-chips] > span').count(),3,
+          'Each moment has exactly three contextual learning anchors');
+        assert.match(await page.locator('[data-living-step-chips]').innerText(),/hypothesis/i);
         await page.locator('[data-living-next]').click();
         assert.equal(await page.locator('[data-living-phase="3"]').getAttribute('aria-pressed'),'true',
           'Step navigation advances the decision process');
+        assert.match(await page.locator('[data-living-step-chips]').innerText(),/rule deviations/i);
+        assert.equal(await page.locator('[data-living-next]').innerText(),'Start again: Plan →');
+        assert.equal(await page.locator('.living-method-steps > button').count(),4,
+          'Four illustrated steps form a single horizontal selector at desktop sizes');
+        assert.equal(await page.locator('.living-step-symbol svg').count(),4,
+          'Every journey stage has a distinct real vector icon');
         assert.equal(await page.locator('.living-section-id').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(230, 0, 18)',
           'CLabs-style true scarlet title plates replace the old pink/maroon color');
         assert.equal(await living.evaluate(el=>getComputedStyle(el).getPropertyValue('--living-red').trim()),'#e60012',
@@ -238,9 +257,9 @@ try {
         assert.equal(await page.locator('.living-area-icon').count(),18,
           'All 18 actual dashboard areas have relevant vector icons');
         assert.ok(await page.locator('.living-explorer-area-number').first().evaluate(el=>
-          getComputedStyle(el).color==='rgb(255, 255, 255)' &&
-          getComputedStyle(el).backgroundColor!=='rgba(0, 0, 0, 0)'),
-          'White numbers remain visible on their scarlet backplates');
+          getComputedStyle(el).color==='rgb(18, 22, 26)' &&
+          getComputedStyle(el).backgroundColor==='rgb(245, 247, 248)'),
+          'Small white category badges have black numbering in both themes');
         assert.ok(await page.locator('.living-area-icon').first().evaluate(el=>
           getComputedStyle(el).color!==getComputedStyle(el.parentElement).color),
           'Area icons have a distinct red identity');
@@ -277,6 +296,13 @@ try {
           'Narrative step selectors contain text only, with no duplicate image downloads');
         assert.equal(await page.locator('.living-story-spotlight > .living-story-art').count(),1,
           'Only the expanded story uses a visual');
+        assert.ok(await page.locator('.living-story-step').first().evaluate(el=>{
+          const corner=getComputedStyle(el,'::before');
+          const corner2=getComputedStyle(el,'::after');
+          return corner.backgroundImage.includes('linear-gradient') &&
+            corner2.backgroundImage.includes('linear-gradient') &&
+            getComputedStyle(el.querySelector('small')).display==='none';
+        }), 'Four cards follow the minimal two-corner reference with no tiny body clutter');
         assert.ok(await page.locator('.living-story-spotlight>.living-story-art').evaluate(el=>{
           const p=el.parentElement.getBoundingClientRect(),r=el.getBoundingClientRect();
           return el.tagName==='IMG' && r.left>p.left+p.width*.2;
@@ -312,6 +338,15 @@ try {
     'Fine-pointer visits receive exactly one ring');
   assert.equal(await motion.locator('.living-pointer-dot').count(), 1,
     'The ring has one red centre dot');
+  await motion.waitForFunction(()=>document.querySelector('.living-hero')?.dataset.gridGlow==='on');
+  assert.equal(await motion.locator('.living-grid-glow').count(),5,
+    'Red glow is constructed behind sections other than The Shift');
+  assert.equal(await motion.locator('.living-manifesto > .living-grid-glow').count(),0,
+    'The approved Shift section remains unchanged by pointer glow');
+  assert.ok(await motion.locator('.living-hero > .living-grid-glow').evaluate(el=>{
+    const style=getComputedStyle(el);
+    return style.position==='absolute' && style.pointerEvents==='none' && style.zIndex==='0';
+  }), 'Grid lighting can never intercept clicks or sit in front of hero content');
   const motionMethod=motion.locator('.living-method');
   const motionTour=motion.locator('[data-living-cycle]');
   assert.equal(await motionTour.getAttribute('aria-pressed'),'true',
@@ -319,6 +354,10 @@ try {
   assert.equal(await motionMethod.getAttribute('data-living-auto-state'),'offscreen',
     'The walkthrough must not run while its panel is offscreen');
   await motion.locator('.living-method-panel').scrollIntoViewIfNeeded();
+  assert.ok(await motion.locator('.living-method-steps').evaluate(el=>{
+    const steps=[...el.querySelectorAll('button[data-living-phase]')];
+    return steps.length===4 && Math.abs(steps[0].getBoundingClientRect().top-steps[3].getBoundingClientRect().top)<5;
+  }), 'Four steps form one continuous horizontal journey at desktop widths');
   await motion.mouse.move(2,2);
   await motion.waitForFunction(()=>
     document.querySelector('.living-method')?.dataset.livingAutoState==='playing',
