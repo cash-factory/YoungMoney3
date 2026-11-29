@@ -98,16 +98,22 @@ try {
         }), 'Bull is incrementally larger without becoming a full-width replacement hero');
         assert.equal(await page.locator('.living-connector').count(),1,
           'Dedicated Connector walkthrough follows the decision method');
-        const dossier = page.locator('#connector');
-        assert.equal(await dossier.locator('button').count(),4);
-        for(const [i,title] of ['Source manifest','Position lifecycle','Journal record','Reconciliation record'].entries()){
-          await dossier.locator('button').nth(i).click();
-          assert.equal(await dossier.locator('h4').innerText(),title);
-          assert.equal(await dossier.locator('[aria-pressed=true]').count(),1);
-          assert.ok(await dossier.locator('table').evaluate(el=>el.getBoundingClientRect().right<=innerWidth));
+        const connector = page.locator('#connector');
+        const controls = connector.locator('button[data-chapter]');
+        const titles = ['Select the terminal.', 'Trace the position.', 'Review the decision.', 'Reconcile the gap.'];
+        assert.equal(await controls.count(), titles.length);
+        for (const [index,title] of titles.entries()) {
+          await controls.nth(index).click();
+          assert.equal(await connector.getAttribute('data-stage'), String(index));
+          assert.equal(await controls.nth(index).getAttribute('aria-pressed'), 'true');
+          assert.equal(await connector.locator('#connector-record h3').innerText(), title);
+          assert.ok(await controls.nth(index).evaluate(button => {
+            const rect = button.getBoundingClientRect();
+            return rect.left >= 0 && rect.right <= innerWidth + 1;
+          }));
         }
-        assert.match(await dossier.innerText(),/may remain unknown/i);
-        await dossier.screenshot({path:`artifacts/home-lab/connector-record-${width}.png`,animations:'disabled'});
+        assert.match(await connector.innerText(), /may remain unknown/i);
+        await connector.screenshot({path:`artifacts/home-lab/connector-relay-${width}.png`,animations:'disabled'});
         assert.ok(await page.locator('.living-section-id').first().evaluate(el=>
           parseFloat(getComputedStyle(el).fontSize)>=11),'Section number plaques are visibly enlarged');
         if(width>=940) assert.ok(await page.locator('.living-outro-inner').evaluate(el=>{
@@ -512,7 +518,7 @@ try {
   assert.equal(await motionMethod.getAttribute('data-living-auto-state'),'hover-paused',
     'Only hovered step or explanation pauses the walkthrough');
   await motion.mouse.move(2,2);
-  const chapters=motion.locator('#connector button');
+  const chapters=motion.locator('#connector button[data-chapter]');
   await chapters.first().focus();
   await motion.keyboard.press('End');
   assert.equal(await chapters.last().getAttribute('aria-pressed'),'true');
