@@ -184,7 +184,8 @@
   transform:translateY(-2px);
 }
 .concept-living .living-method-steps > .living-step.is-current {
-  background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 9%,var(--panel)),var(--panel));
+  background-color:var(--panel);
+  background-image:linear-gradient(115deg,color-mix(in srgb,var(--accent) 9%,var(--panel)),var(--panel));
   border-color:var(--accent);
   box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 60%,transparent),0 7px 27px color-mix(in srgb,var(--accent) 13%,transparent);
 }
