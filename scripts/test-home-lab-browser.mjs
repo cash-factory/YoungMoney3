@@ -124,6 +124,23 @@ try {
           'Orbital story starts with MetaTrader front and other cards distributed around it');
         assert.equal(await page.locator('.connector-orbit-card[data-slot="0"]').count(),1,
           'Exactly one card occupies the focus position');
+        const orbitalLayout=await page.locator('.connector-orbit-scene').evaluate(scene=>{
+          const frame=scene.getBoundingClientRect();
+          const rect=slot=>scene.querySelector('[data-connector-card][data-slot="'+slot+'"]').getBoundingClientRect();
+          const center=r=>r.left+r.width/2;
+          const front=rect('0'),prev=rect('-1'),next=rect('1');
+          return {
+            centered:Math.abs(center(front)-center(frame))<frame.width*.08,
+            whollyInside:front.left>=frame.left-3&&front.right<=frame.right+3,
+            flanked:center(prev)<center(front)&&center(next)>center(front),
+            staticMotion:getComputedStyle(scene.querySelector('[data-slot="0"]')).transitionDuration==='0s'
+          };
+        });
+        assert.ok(orbitalLayout.centered && orbitalLayout.whollyInside && orbitalLayout.flanked,
+          'Reduced-motion 3D cards stay centered with adjacent flanking cards at '+width+'px');
+        assert.ok(orbitalLayout.staticMotion,
+          'Reduced-motion orbital geometry remains visible without movement');
+
         await page.locator('[data-connector-stage="2"]').click();
         assert.equal(await page.locator('.living-connector').getAttribute('data-connector-focus'),'evidence');
         assert.equal(await page.locator('[data-connector-card="2"]').getAttribute('data-slot'),'0',
@@ -135,6 +152,11 @@ try {
         assert.match(await page.locator('[data-connector-title]').innerText(),/thinking behind/i);
         await page.locator('[data-connector-stage="4"]').click();
         assert.match(await page.locator('[data-connector-detail]').innerText(),/PC cannot capture while it is offline/i);
+        assert.ok(await page.locator('[data-connector-card="4"]').evaluate(el=>{
+          const scene=el.closest('.connector-orbit-scene').getBoundingClientRect();
+          const front=el.getBoundingClientRect();
+          return front.left>=scene.left-3&&front.right<=scene.right+3;
+        }), 'Every selected glass card remains fully visible after orbital rotation');
         assert.ok(await page.locator('.living-section-id').first().evaluate(el=>
           parseFloat(getComputedStyle(el).fontSize)>=11),'Section number plaques are visibly enlarged');
         if(width>=940) assert.ok(await page.locator('.living-outro-inner').evaluate(el=>{
