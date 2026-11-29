@@ -74,8 +74,11 @@
     'photo-1768428581300-157f55d32cc2', // MT5 connections — laptop
     'photo-1787062421104-ef07371ef394'  // Calendar — planner
   ]);
-  const topicPhotoCss = index =>
-    'url("https://images.unsplash.com/'+topicPhotoIds[index]+'?auto=format&fit=crop&w=1100&h=700&q=77")';
+  const topicPhotoUrl = index =>
+    'https://images.unsplash.com/'+topicPhotoIds[index]+'?auto=format&fit=crop&w=1100&h=700&q=77';
+  const topicPhotoCss = index => 'url("'+topicPhotoUrl(index)+'")';
+  const loadedPhotos=new Set();
+  let photoRequest=0;
   const stories = [
     ['01','INTENT','What did the plan say?','Preserve the entry conditions, reasons and protective limits established before the result was known.','An intended decision is more useful when it has measurable criteria.'],
     ['02','EXECUTION','What actually happened?','Read the broker-captured orders, position lifecycle and changes independently from your interpretation.','The execution and the intention may differ; both deserve their own record.'],
@@ -136,7 +139,7 @@
   function explorerHTML(){
     return `<div class="living-explorer">
       <section class="living-explorer-categories" aria-label="Product areas"><div class="living-explorer-search"><span>PLATFORM INDEX / 18</span><label><span class="sr-only">Filter areas</span><input type="search" data-explorer-search placeholder="Find an area" autocomplete="off"/></label></div><div class="living-explorer-categories-scroll" role="group" aria-label="Choose an area">${catalog.map((c,i)=>`<button type="button" data-explorer-area="${i}" class="living-explorer-area ${i?'':'is-current'}" aria-pressed="${!i}"><span class="living-explorer-area-number">${String(i+1).padStart(2,'0')}</span>${areaIcon(i)}<strong>${esc(c[0])}</strong><span class="living-option-arrow" aria-hidden="true">→</span></button>`).join('')}</div><p class="living-explorer-count" data-explorer-count>18 areas in the trading workspace</p></section>
-      <section class="living-explorer-overview" aria-label="Selected area and functions"><div class="living-explorer-topic"><div class="living-explorer-topic-media"><img class="living-explorer-topic-image" src="${topicArtUrl(0)}" alt="" aria-hidden="true" loading="lazy" decoding="async"/><span class="living-explorer-media-label" aria-hidden="true">YM/FX · EDITORIAL PHOTO</span></div><span class="living-explorer-kicker" data-explorer-category>JOURNAL / REVIEW</span><h3 data-explorer-heading>Journal</h3><p data-explorer-intro>${esc(catalog[0][1])}</p></div><div class="living-explorer-feature-label">EXPLORE A FUNCTION</div><div class="living-explorer-features" role="group" aria-label="Choose a function"></div></section>
+      <section class="living-explorer-overview" aria-label="Selected area and functions"><div class="living-explorer-topic"><div class="living-explorer-topic-media"><img class="living-explorer-topic-image" src="${topicArtUrl(0)}" alt="" aria-hidden="true" loading="lazy" decoding="async"/><span class="living-explorer-media-label" aria-hidden="true">YM/FX · CONTEXT IMAGE</span></div><span class="living-explorer-kicker" data-explorer-category>JOURNAL / REVIEW</span><h3 data-explorer-heading>Journal</h3><p data-explorer-intro>${esc(catalog[0][1])}</p></div><div class="living-explorer-feature-label">EXPLORE A FUNCTION</div><div class="living-explorer-features" role="group" aria-label="Choose a function"></div></section>
       <aside class="living-explorer-detail" aria-live="polite" data-detail-area="journal" data-detail-feature="0"><img class="living-explorer-detail-image" src="${detailArtUrl(0)}" alt="" aria-hidden="true" decoding="async" loading="lazy"/><div class="living-explorer-detail-veil" aria-hidden="true"></div><span class="living-explorer-detail-kicker" data-explorer-feature-number>FEATURE / 01</span><h3 data-explorer-feature-name>Pre-trade context</h3><div class="living-explorer-description"><span>WHAT IT DOES</span><p data-explorer-feature-how></p></div><div class="living-explorer-description"><span>WHY IT MATTERS</span><p data-explorer-feature-why></p></div></aside></div>`;
   }
   core.render = function(ctx){
@@ -170,12 +173,38 @@
     host.querySelectorAll('[data-explorer-area]').forEach(b=>{const on=Number(b.dataset.explorerArea)===moduleIndex;b.classList.toggle('is-current',on);b.setAttribute('aria-pressed',String(on));});
     const intro=host.querySelector('[data-explorer-intro]'),name=host.querySelector('[data-explorer-heading]'),category=host.querySelector('[data-explorer-category]');
     if(intro)intro.textContent=c[1];if(name)name.textContent=c[0];if(category)category.textContent=String(moduleIndex+1).padStart(2,'0')+' / '+c[2];
-    // Each platform area gets one distinct, self-hosted editorial scene. Keep
-    // the supporting caption in text, not baked into an unverified UI image.
-    // Keep real photo, title and selected category in a single visual header.
-    // A failed third-party request reveals the existing local SVG below it.
+    // Decode the selected editorial photo before revealing it; never expose
+    // the unrelated legacy SVG as a temporary loading preview. On request
+    // failure the local area-specific artwork is a deliberate fallback.
     const topicMedia=host.querySelector('.living-explorer-topic-media');
-    if(topicMedia)topicMedia.style.setProperty('--editorial-photo',topicPhotoCss(moduleIndex));
+    const request=++photoRequest;
+    if(topicMedia){
+      const url=topicPhotoUrl(moduleIndex);
+      const show=()=>{
+        if(request!==photoRequest||!topicMedia.isConnected)return;
+        topicMedia.style.setProperty('--editorial-photo',topicPhotoCss(moduleIndex));
+        topicMedia.dataset.photoState='ready';
+      };
+      const fallback=()=>{
+        if(request!==photoRequest||!topicMedia.isConnected)return;
+        topicMedia.dataset.photoState='fallback';
+      };
+      topicMedia.dataset.photoUrl=url;
+      topicMedia.style.setProperty('--editorial-photo','none');
+      topicMedia.dataset.photoState='loading';
+      if(loadedPhotos.has(url))show();
+      else {
+        const image=new Image();
+        image.decoding='async';
+        image.onload=()=>{
+          if(typeof image.decode==='function'){
+            image.decode().catch(()=>{}).then(()=>{loadedPhotos.add(url);show();});
+          }else{loadedPhotos.add(url);show();}
+        };
+        image.onerror=fallback;
+        image.src=url;
+      }
+    }
     const topicImage=host.querySelector('.living-explorer-topic-image');
     const desiredTopicArt=topicArtUrl(moduleIndex);
     if(topicImage && topicImage.getAttribute('src')!==desiredTopicArt){

@@ -275,8 +275,24 @@
       // Pointer hover pauses on desktop; leaving resumes the unread time.
       const hoverCapable=matchMedia('(hover: hover) and (pointer: fine)').matches;
       if(hoverCapable){
-        method.addEventListener('pointerenter',()=>{hoverPaused=true;pauseTour();});
-        method.addEventListener('pointerleave',()=>{hoverPaused=false;scheduleTour();});
+        // Only deliberate interest in a step or its explanation pauses the guide.
+        // Hover over blank section spacing must never freeze the walkthrough.
+        const hoverTargets=[...method.querySelectorAll('[data-living-phase]'),
+          method.querySelector('.living-method-panel-copy')].filter(Boolean);
+        for(const target of hoverTargets){
+          target.addEventListener('pointerenter',()=>{
+            if(target.matches('[data-living-phase]')){
+              paintPhase(Number(target.dataset.livingPhase));
+              remainingReadMs=READ_MS;
+            }
+            hoverPaused=true;
+            pauseTour();
+          });
+          target.addEventListener('pointerleave',()=>{
+            hoverPaused=false;
+            scheduleTour();
+          });
+        }
       }
       let pointerActivated=false;
       method.addEventListener('pointerdown',()=>{pointerActivated=true;keyboardPaused=false;});
