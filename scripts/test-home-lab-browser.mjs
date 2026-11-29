@@ -157,6 +157,8 @@ try {
           const front=el.getBoundingClientRect();
           return front.left>=scene.left-3&&front.right<=scene.right+3;
         }), 'Every selected glass card remains fully visible after orbital rotation');
+        await page.locator('.connector-orbit-scene').screenshot({
+          path:`artifacts/home-lab/connector-orbit-static-${width}.png`,animations:'disabled'});
         assert.ok(await page.locator('.living-section-id').first().evaluate(el=>
           parseFloat(getComputedStyle(el).fontSize)>=11),'Section number plaques are visibly enlarged');
         if(width>=940) assert.ok(await page.locator('.living-outro-inner').evaluate(el=>{
@@ -574,6 +576,8 @@ try {
   assert.equal(await connector.locator('.connector-orbit-current').evaluate(el=>
     getComputedStyle(el).animationName),'connector-orbit-stream',
     'A moving illuminated link stays active behind the rotating cards');
+  await connector.locator('.connector-orbit-scene').screenshot({
+    path:'artifacts/home-lab/connector-orbit-motion-1280.png',animations:'disabled'});
   await connector.locator('[data-connector-card="3"]').focus();
   await motion.keyboard.press('ArrowRight');
   assert.equal(await connector.locator('[data-connector-card="4"]').getAttribute('data-slot'),'0',
