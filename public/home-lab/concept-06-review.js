@@ -49,6 +49,7 @@
   // Full-bleed editorial artwork, one unique composition per platform area.
   const detailIllustrations = ["journal","trades","weekly-reviews","analytics","playbook","setups","risk-management","goals","market-sessions","testing-workspace","brokers-charting","copy-studio","ai-insights","media-library","notes","study-material","mt5-connections","calendar"];
   const detailArtUrl = index => artUrl('detail-'+detailIllustrations[index]);
+  const topicArtUrl = index => artUrl('topic-'+detailIllustrations[index]);
   const stories = [
     ['01','INTENT','What did the plan say?','Preserve the entry conditions, reasons and protective limits established before the result was known.','An intended decision is more useful when it has measurable criteria.'],
     ['02','EXECUTION','What actually happened?','Read the broker-captured orders, position lifecycle and changes independently from your interpretation.','The execution and the intention may differ; both deserve their own record.'],
@@ -56,7 +57,6 @@
     ['04','ADJUSTMENT','What will I test next?','Choose one specific rule or behavior to refine and observe it prospectively.','Useful improvement is testable rather than merely motivational.']
   ];
   const esc = v => String(v).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));
-  const art = i => `--art-x:${(i%6)*20}%;--art-y:${Math.floor(i/6)*50}%`;
 
   const areaPaths = ["M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5V4a2 2 0 0 1 2-2h14v20H6.5A2.5 2.5 0 0 1 4 19.5","M6 3v18M18 3v18M3 8h6v6H3zM15 10h6v6h-6z","M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2zM8 15l2 2 5-5","M3 3v18h18M7 16l4-5 4 3 5-8","M4 6h16M4 12h16M4 18h10M17 18l2 2 3-4","M12 2v20M2 12h20M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z","M12 2l8 4v6c0 5-3 8-8 10-5-2-8-5-8-10V6l8-4zM8 12l3 3 5-6","M4 21V5l8-3 8 3v16l-8-4-8 4zM8 9h8","M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6v6l4 2","M9 2v6l-5 9a3 3 0 0 0 2.5 5h11a3 3 0 0 0 2.5-5l-5-9V2M7 15h10","M3 4h18v12H3zM8 21h8M12 16v5M6 9h12","M4 7h16M4 17h16M6 4l-3 3 3 3M18 14l3 3-3 3","M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2z","M3 4h18v16H3zM8 8l3 4-3 4M14 16h4","M4 3h14l3 3v15H4zM8 11h10M8 15h10","M3 4h8a4 4 0 0 1 4 4v12a4 4 0 0 0-4-4H3zM21 4h-6a4 4 0 0 0-4 4v12a4 4 0 0 1 4-4h6z","M7 3v5M17 3v5M5 8h14M3 10h18v10H3zM8 14l3 3 5-5","M8 3v4M16 3v4M3 7h18v14H3zM7 12h4M7 16h8"];
   const areaIcon = i => '<svg class="living-area-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+areaPaths[i]+'"/></svg>';
@@ -110,7 +110,7 @@
   function explorerHTML(){
     return `<div class="living-explorer">
       <section class="living-explorer-categories" aria-label="Product areas"><div class="living-explorer-search"><span>PLATFORM INDEX / 18</span><label><span class="sr-only">Filter areas</span><input type="search" data-explorer-search placeholder="Find an area" autocomplete="off"/></label></div><div class="living-explorer-categories-scroll" role="group" aria-label="Choose an area">${catalog.map((c,i)=>`<button type="button" data-explorer-area="${i}" class="living-explorer-area ${i?'':'is-current'}" aria-pressed="${!i}"><span class="living-explorer-area-number">${String(i+1).padStart(2,'0')}</span>${areaIcon(i)}<strong>${esc(c[0])}</strong><span class="living-option-arrow" aria-hidden="true">→</span></button>`).join('')}</div><p class="living-explorer-count" data-explorer-count>18 areas in the trading workspace</p></section>
-      <section class="living-explorer-overview" aria-label="Selected area and functions"><div class="living-explorer-topic"><div class="living-explorer-topic-art" style="${art(0)}" aria-hidden="true"></div><span class="living-explorer-kicker" data-explorer-category>JOURNAL / REVIEW</span><h3 data-explorer-heading>Journal</h3><p data-explorer-intro>${esc(catalog[0][1])}</p></div><div class="living-explorer-feature-label">EXPLORE A FUNCTION</div><div class="living-explorer-features" role="group" aria-label="Choose a function"></div></section>
+      <section class="living-explorer-overview" aria-label="Selected area and functions"><div class="living-explorer-topic"><div class="living-explorer-topic-media"><img class="living-explorer-topic-image" src="${topicArtUrl(0)}" alt="" aria-hidden="true" loading="lazy" decoding="async"/><span class="living-explorer-media-label" aria-hidden="true">YM/FX · ILLUSTRATIVE ART</span></div><span class="living-explorer-kicker" data-explorer-category>JOURNAL / REVIEW</span><h3 data-explorer-heading>Journal</h3><p data-explorer-intro>${esc(catalog[0][1])}</p></div><div class="living-explorer-feature-label">EXPLORE A FUNCTION</div><div class="living-explorer-features" role="group" aria-label="Choose a function"></div></section>
       <aside class="living-explorer-detail" aria-live="polite" data-detail-area="journal" data-detail-feature="0"><img class="living-explorer-detail-image" src="${detailArtUrl(0)}" alt="" aria-hidden="true" decoding="async" loading="lazy"/><div class="living-explorer-detail-veil" aria-hidden="true"></div><span class="living-explorer-detail-kicker" data-explorer-feature-number>FEATURE / 01</span><h3 data-explorer-feature-name>Pre-trade context</h3><div class="living-explorer-description"><span>WHAT IT DOES</span><p data-explorer-feature-how></p></div><div class="living-explorer-description"><span>WHY IT MATTERS</span><p data-explorer-feature-why></p></div></aside></div>`;
   }
   core.render = function(ctx){
@@ -144,8 +144,13 @@
     host.querySelectorAll('[data-explorer-area]').forEach(b=>{const on=Number(b.dataset.explorerArea)===moduleIndex;b.classList.toggle('is-current',on);b.setAttribute('aria-pressed',String(on));});
     const intro=host.querySelector('[data-explorer-intro]'),name=host.querySelector('[data-explorer-heading]'),category=host.querySelector('[data-explorer-category]');
     if(intro)intro.textContent=c[1];if(name)name.textContent=c[0];if(category)category.textContent=String(moduleIndex+1).padStart(2,'0')+' / '+c[2];
-    const topicArt=host.querySelector('.living-explorer-topic-art');
-    if(topicArt)topicArt.style.cssText=art(moduleIndex);
+    // Each platform area gets one distinct, self-hosted editorial scene. Keep
+    // the supporting caption in text, not baked into an unverified UI image.
+    const topicImage=host.querySelector('.living-explorer-topic-image');
+    const desiredTopicArt=topicArtUrl(moduleIndex);
+    if(topicImage && topicImage.getAttribute('src')!==desiredTopicArt){
+      topicImage.setAttribute('src',desiredTopicArt);
+    }
     const backdrop=host.querySelector('.living-explorer-detail-image');
     if(backdrop){
       const desired=detailArtUrl(moduleIndex);
