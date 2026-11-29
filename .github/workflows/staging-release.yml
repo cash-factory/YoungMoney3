@@ -135,7 +135,7 @@ jobs:
               grep -q 'Four moments as a connected journey' "$RUNNER_TEMP/concept-06-evolution.css"
               grep -q 'background-only cursor illumination' "$RUNNER_TEMP/concept-06-evolution.js"
               grep -q 'phaseChips' "$RUNNER_TEMP/concept-06.js"
-              grep -q 'HOME 06.8' "$RUNNER_TEMP/living-desk-home.html" || echo "Footer release marker is set by the homepage script at runtime."
+              grep -q 'HOME 06.8' "$RUNNER_TEMP/living-desk-home.html"
               grep -q 'GUIDE COMPLETE' "$RUNNER_TEMP/concept-06.js"
               grep -q 'living-story-spotlight' "$RUNNER_TEMP/concept-06-review.js"
               grep -q 'The decision behind the result' "$RUNNER_TEMP/manifesto-decision-study.svg"
