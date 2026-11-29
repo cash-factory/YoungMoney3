@@ -136,7 +136,7 @@
             '</div>',
             '<div class="bridge-journal bridge-glass" data-bridge-anchor="journal">',
               '<div class="bridge-card-top"><span>02 / THE RECORD</span><span aria-hidden="true">◈</span></div>',
-              '<div class="trace-journal-head"><span class="trace-journal-mark">Y<span>/</span>M</span><div><small>EVIDENCE ARCHIVE</small><strong>One trade. Every known chapter.</strong></div></div>',
+              '<div class="trace-journal-head"><span class="trace-journal-mark">YM<span>/</span>FX</span><div><small>EVIDENCE ARCHIVE</small><strong>One trade. Every known chapter.</strong></div></div>',
               '<ol class="trace-record-list" data-trace-records>',
                 traces[0].map((row,i)=>'<li class="trace-record"><span class="trace-record-index">0'+(i+1)+'</span><span class="trace-record-copy"><b>'+row[1]+'</b><small>'+row[2]+'</small></span><span class="trace-record-source">'+row[0]+'</span></li>').join(''),
               '</ol>',
