@@ -105,7 +105,7 @@
       'Separate observation from opinion.',
       'Carry one testable change forward.'
     ];
-    return `<div class="living-story"><div class="living-story-step-list" role="group" aria-label="Explore the decision evidence sequence">${stories.map((st,i)=>`<button class="living-story-step ${i?'':'is-current'}" type="button" data-story-step="${i}" aria-pressed="${!i}"><img class="living-story-card-art" src="${artUrl(storyArt[i])}" alt="" aria-hidden="true" loading="lazy"/><span class="living-story-card-copy"><span class="living-story-number">${st[0]} / ${st[1]}</span><strong>${st[2]}</strong><small>${excerpts[i]}</small></span><span class="living-story-card-arrow" aria-hidden="true">→</span></button>`).join('')}</div><div class="living-story-spotlight" aria-live="polite"><img class="living-story-art" src="${artUrl(storyArt[0])}" alt="" aria-hidden="true" loading="lazy"/><div class="living-story-content"><span data-story-label>01 / INTENT</span><h3 data-story-title>${stories[0][2]}</h3><p data-story-body>${stories[0][3]}</p><blockquote data-story-lesson>${stories[0][4]}</blockquote><button type="button" data-story-next>Continue the story <span aria-hidden="true">→</span></button></div></div></div>`;
+    return `<div class="living-story"><div class="living-story-step-list" role="group" aria-label="Explore the decision evidence sequence">${stories.map((st,i)=>`<button class="living-story-step ${i?'':'is-current'}" type="button" data-story-step="${i}" aria-pressed="${!i}"><span class="living-story-card-copy"><span class="living-story-number">${st[0]} / ${st[1]}</span><strong>${st[2]}</strong><small>${excerpts[i]}</small></span><span class="living-story-card-arrow" aria-hidden="true">→</span></button>`).join('')}</div><div class="living-story-spotlight" aria-live="polite"><img class="living-story-art" src="${artUrl(storyArt[0])}" alt="" aria-hidden="true" loading="lazy"/><div class="living-story-content"><span data-story-label>01 / INTENT</span><h3 data-story-title>${stories[0][2]}</h3><p data-story-body>${stories[0][3]}</p><blockquote data-story-lesson>${stories[0][4]}</blockquote><button type="button" data-story-next>Continue the story <span aria-hidden="true">→</span></button></div></div></div>`;
   }
   function explorerHTML(){
     return `<div class="living-explorer">
@@ -174,14 +174,9 @@
     if(!Number.isInteger(i)||i<0||i>3)return;
     const artEl=host.querySelector('.living-phase-art');if(artEl)artEl.src=artUrl(phaseArt[i]);
     host.querySelectorAll('.living-phase-pips i').forEach((e,j)=>e.classList.toggle('is-current',i===j));
-    // Quietly dissolve art in the text column without obscuring the orbit.
-    if(!reduce){
-      const image=host.querySelector('.living-phase-art');
-      image?.animate([{opacity:0},{opacity:1}],{duration:600,easing:'ease-out'});
-      host.querySelector('.living-method-panel-copy')?.animate(
-        [{opacity:.60,transform:'translateX(12px)'},{opacity:1,transform:'translateX(0)'}],
-        {duration:430,easing:'cubic-bezier(.2,.8,.2,1)'});
-    }
+    // Use one illustrative subject per moment. Avoid animating the illustration
+    // and its entire containing panel simultaneously (the old ghosting effect).
+    // Image changes are direct so text and selection remain synchronous.
   }
   core.mount=function(el){
     coreMount(el);host=el.querySelector('.concept-living');if(!host)return;
