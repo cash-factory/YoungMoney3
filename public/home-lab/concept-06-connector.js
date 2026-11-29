@@ -16,58 +16,58 @@
       {
         eyebrow:'SOURCE / 01',name:'MetaTrader',subtitle:'Choose the source',
         graphic:[
-          '<div class="connector-orbit-miniwindow">',
-            '<div class="connector-orbit-minihead"><i></i><span>TERMINAL DISCOVERY</span><span>↗</span></div>',
-            '<div class="connector-orbit-field"><small>BROKER / SERVER</small><b>Find your broker</b><span>⌄</span></div>',
-            '<div class="connector-orbit-field"><small>ACCOUNT</small><b>Choose what to monitor</b><span>○</span></div>',
-            '<div class="connector-orbit-hint"><span class="connector-orbit-dot"></span> Windows terminal / local</div>',
-          '</div>'
+          '<span class="connector-orbit-miniwindow">',
+            '<span class="connector-orbit-minihead"><i></i><span>TERMINAL DISCOVERY</span><span>↗</span></span>',
+            '<span class="connector-orbit-field"><small>BROKER / SERVER</small><b>Find your broker</b><span>⌄</span></span>',
+            '<span class="connector-orbit-field"><small>ACCOUNT</small><b>Choose what to monitor</b><span>○</span></span>',
+            '<span class="connector-orbit-hint"><span class="connector-orbit-dot"></span> Windows terminal / local</span>',
+          '</span>'
         ].join(''),
         bottom:'01 / SELECT ACCOUNT'
       },
       {
         eyebrow:'LOCAL BRIDGE / 02',name:'YM-FX Connector',subtitle:'Link the terminal',
         graphic:[
-          '<div class="connector-orbit-shield">',
+          '<span class="connector-orbit-shield">',
             '<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M48 7 79 20v27c0 21-11 34-31 43-20-9-31-22-31-43V20z" stroke="currentColor" stroke-width="2"/><path d="M31 48h34M48 31v34" stroke="currentColor" stroke-width="2"/></svg>',
-          '</div>',
-          '<div class="connector-orbit-link-state"><span class="connector-orbit-dot"></span><b>Terminal → Local link</b></div>',
-          '<div class="connector-orbit-signals"><span>Capture-only</span><span>Account-scoped</span></div>'
+          '</span>',
+          '<span class="connector-orbit-link-state"><span class="connector-orbit-dot"></span><b>Terminal → Local link</b></span>',
+          '<span class="connector-orbit-signals"><span>Capture-only</span><span>Account-scoped</span></span>'
         ].join(''),
         bottom:'02 / WINDOWS CONNECTOR'
       },
       {
         eyebrow:'BROKER EVIDENCE / 03',name:'Preserve the facts',subtitle:'Keep the original sequence',
         graphic:[
-          '<div class="connector-orbit-lifecycle">',
-            '<div><i></i><span>Opening fill</span><small>RECORDED</small></div>',
-            '<div><i></i><span>First observed stop</span><small>BASELINE</small></div>',
-            '<div><i></i><span>Later SL / TP edits</span><small>SEPARATE</small></div>',
-            '<div><i></i><span>Close & fees</span><small>HISTORY</small></div>',
-          '</div>'
+          '<span class="connector-orbit-lifecycle">',
+            '<span><i></i><span>Opening fill</span><small>RECORDED</small></span>',
+            '<span><i></i><span>First observed stop</span><small>BASELINE</small></span>',
+            '<span><i></i><span>Later SL / TP edits</span><small>SEPARATE</small></span>',
+            '<span><i></i><span>Close & fees</span><small>HISTORY</small></span>',
+          '</span>'
         ].join(''),
         bottom:'03 / NO SILENT REWRITES'
       },
       {
         eyebrow:'YM-FX JOURNAL / 04',name:'Give it context',subtitle:'Connect facts with decisions',
         graphic:[
-          '<div class="connector-orbit-journal">',
-            '<div><small>DECISION RECORD</small><b>Before the outcome</b></div>',
-            '<p>Setup, planned risk and trade idea stay beside the execution record.</p>',
-            '<div class="connector-orbit-tag-row"><span>PLAN</span><span>TRADE LINK</span><span>REVIEW</span></div>',
-          '</div>'
+          '<span class="connector-orbit-journal">',
+            '<span><small>DECISION RECORD</small><b>Before the outcome</b></span>',
+            '<p>Setup, planned risk and trade idea stay beside the execution record.</span>',
+            '<span class="connector-orbit-tag-row"><span>PLAN</span><span>TRADE LINK</span><span>REVIEW</span></span>',
+          '</span>'
         ].join(''),
         bottom:'04 / TRADE → REFLECTION'
       },
       {
         eyebrow:'CONTINUITY / 05',name:'Reconnect & reconcile',subtitle:'Recover the available history',
         graphic:[
-          '<div class="connector-orbit-accounts">',
-            '<div><i class="connector-orbit-dot"></i><span>Account A</span><small>MONITOR</small></div>',
-            '<div><i class="connector-orbit-dot"></i><span>Account B</span><small>MONITOR</small></div>',
-          '</div>',
-          '<div class="connector-orbit-recovery-flow"><span>OFFLINE</span><b>↻</b><span>RECONNECT</span><b>→</b><span>RECONCILE</span></div>',
-          '<p class="connector-orbit-recovery-note">Available broker history fills gaps after reconnection.</p>'
+          '<span class="connector-orbit-accounts">',
+            '<span><i class="connector-orbit-dot"></i><span>Account A</span><small>MONITOR</small></span>',
+            '<span><i class="connector-orbit-dot"></i><span>Account B</span><small>MONITOR</small></span>',
+          '</span>',
+          '<span class="connector-orbit-recovery-flow"><span>OFFLINE</span><b>↻</b><span>RECONNECT</span><b>→</b><span>RECONCILE</span></span>',
+          '<span class="connector-orbit-recovery-note">Available broker history fills gaps after reconnection.</span>'
         ].join(''),
         bottom:'05 / HISTORY WHEN AVAILABLE'
       }
