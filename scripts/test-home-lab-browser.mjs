@@ -91,6 +91,11 @@ try {
           const style=getComputedStyle(el);
           return style.boxShadow.includes('10px 8px');
         }), 'Small red section plaques have a stronger but restrained offset shadow');
+        assert.ok(await page.locator('.living-bull-backdrop').evaluate(image=>{
+          const body=image.parentElement.getBoundingClientRect();
+          const bull=image.getBoundingClientRect();
+          return bull.width>=body.width*1.05 && bull.width<body.width*1.6;
+        }), 'Bull is incrementally larger without becoming a full-width replacement hero');
         assert.equal(await page.locator('.living-explorer-detail-image').count(),1,
           'Selected detail area has one large contextual image');
         // The full-panel artwork is intentionally lazy-loaded; reveal the
@@ -280,6 +285,27 @@ try {
         },null,{timeout:9000});
         assert.match(await page.locator('.living-explorer-topic-image').getAttribute('src'),
           /topic-journal\.svg$/,'Journal uses its own editorial scene');
+
+        const topicLayout=await page.locator('.living-explorer-topic').evaluate(el=>{
+          const media=el.querySelector('.living-explorer-topic-media');
+          const heading=el.querySelector('h3');
+          const marker=el.querySelector('.living-explorer-kicker');
+          const intro=el.querySelector('p');
+          const photo=getComputedStyle(media,'::before').backgroundImage;
+          const a=media.getBoundingClientRect(),b=heading.getBoundingClientRect(),
+            c=marker.getBoundingClientRect(),d=intro.getBoundingClientRect();
+          return {
+            photo,
+            titleInside:b.top>=a.top&&b.bottom<=a.bottom+1,
+            markerUpperLeft:c.left>=a.left&&c.left-a.left<=25&&c.top>=a.top&&c.top-a.top<=25,
+            descriptionBelow:d.top>=a.bottom-2,
+          };
+        });
+        assert.match(topicLayout.photo,/images\.unsplash\.com\/photo-/,
+          'Each topic has a photographic editorial header');
+        assert.ok(topicLayout.titleInside,'Topic title overlays its photograph');
+        assert.ok(topicLayout.markerUpperLeft,'Topic section marker sits at the image upper-left');
+        assert.ok(topicLayout.descriptionBelow,'Topic description remains readable below the photograph');
         assert.equal(await page.locator('.living-explorer-topic-art').count(),0,
           'The former atlas sprite is replaced by topic-specific imagery');
         assert.ok(await page.locator('.living-explorer-detail-image').evaluate(el=>{

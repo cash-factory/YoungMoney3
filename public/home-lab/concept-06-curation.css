@@ -224,3 +224,139 @@
   .concept-living .living-explorer-media-label,
   .concept-living .living-explorer-detail-image {display:none!important;}
 }
+
+/* YM-FX 06.11 — photographic editorial headers, inspired by the supplied
+   reference composition. The existing per-topic SVG remains the offline
+   fallback, while live headings and buttons retain semantic HTML. */
+.concept-living .living-explorer-topic {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:clamp(242px,20.5vw,292px) auto;
+  gap:0;
+  padding:0 0 15px;
+  min-height:0;
+}
+.concept-living .living-explorer-topic > .living-explorer-topic-media {
+  grid-area:1 / 1;
+  width:100%;
+  height:100%;
+  min-height:0;
+  margin:0;
+  overflow:hidden;
+  isolation:isolate;
+  background:#15171d;
+}
+.concept-living .living-explorer-topic-media::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background-image:var(--editorial-photo,none);
+  background-position:center 50%;
+  background-repeat:no-repeat;
+  background-size:cover;
+  filter:brightness(.78) saturate(.71) contrast(1.11);
+}
+.concept-living .living-explorer-topic-media::after {
+  z-index:2;
+  background:
+    linear-gradient(180deg,rgba(5,7,11,.45) 0%,rgba(5,7,11,.13) 40%,rgba(5,7,11,.91) 100%),
+    linear-gradient(90deg,rgba(5,7,11,.33),transparent 76%);
+}
+.concept-living .living-explorer-media-label {
+  z-index:3;
+  top:16px;
+  right:15px;
+  bottom:auto;
+  left:auto;
+  color:#e4e7ea;
+  background:rgba(8,10,15,.63);
+  border:1px solid rgba(255,255,255,.16);
+  font-size:8px;
+}
+.concept-living .living-explorer-topic > .living-explorer-kicker {
+  grid-area:1 / 1;
+  position:relative;
+  z-index:4;
+  align-self:start;
+  justify-self:start;
+  margin:15px 0 0 16px;
+  box-shadow:5px 5px 0 rgba(5,7,11,.42);
+  white-space:nowrap;
+}
+.concept-living .living-explorer-topic > h3 {
+  grid-area:1 / 1;
+  position:relative;
+  z-index:4;
+  align-self:end;
+  justify-self:start;
+  max-width:calc(100% - 42px);
+  margin:0 21px 25px;
+  color:#f9fafb;
+  font-size:clamp(30px,2.6vw,43px);
+  line-height:1.08;
+  letter-spacing:-.045em;
+  text-shadow:0 2px 21px rgba(0,0,0,.82);
+}
+.concept-living .living-explorer-topic > p {
+  grid-area:2 / 1;
+  margin:0;
+  padding:15px clamp(19px,2.1vw,32px) 0;
+  color:var(--muted);
+  max-width:none;
+}
+.concept-living .living-explorer-feature-label {
+  margin-top:7px;
+}
+/* Increase the actual bull illustration slightly, without changing the
+   restrained alpha treatment or covering the foreground typography. */
+.concept-living .living-hero-copy > .living-bull-backdrop {
+  /* Override lab.css img{max-width:100%}; otherwise width never grows. */
+  max-width:none;
+  width:115%;
+  height:140%;
+  top:-21%;
+  left:-10%;
+  object-position:94% 44%;
+}
+@media (max-width:1080px) {
+  .concept-living .living-hero-copy > .living-bull-backdrop {
+    width:108%;
+    height:126%;
+    top:-13%;
+    left:auto;
+    right:-2%;
+  }
+}
+@media (max-width:650px) {
+  .concept-living .living-explorer-topic {
+    grid-template-rows:clamp(222px,58vw,282px) auto;
+    padding:0 0 13px;
+  }
+  .concept-living .living-explorer-topic > .living-explorer-topic-media {
+    height:100%;
+    margin:0;
+  }
+  .concept-living .living-explorer-topic > h3 {
+    margin:0 19px 21px;
+    font-size:clamp(29px,8vw,39px);
+  }
+  .concept-living .living-explorer-topic > p {
+    padding-inline:19px;
+  }
+  .concept-living .living-hero-copy > .living-bull-backdrop {
+    width:108%;
+    height:108%;
+    top:-5%;
+    right:-8%;
+    left:auto;
+  }
+}
+@media(max-width:360px) {
+  .concept-living .living-explorer-media-label { display:none; }
+}
+@media(forced-colors:active) {
+  .concept-living .living-explorer-topic-media::before { display:none; }
+  .concept-living .living-explorer-topic > h3 { color:CanvasText; text-shadow:none; }
+}
