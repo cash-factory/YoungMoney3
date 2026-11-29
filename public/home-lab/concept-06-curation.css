@@ -312,17 +312,19 @@
 /* Increase the actual bull illustration slightly, without changing the
    restrained alpha treatment or covering the foreground typography. */
 .concept-living .living-hero-copy > .living-bull-backdrop {
-  width:134%;
-  height:133%;
-  top:-19%;
-  left:-12%;
+  /* Override lab.css img{max-width:100%}; otherwise width never grows. */
+  max-width:none;
+  width:115%;
+  height:140%;
+  top:-21%;
+  left:-10%;
   object-position:94% 44%;
 }
 @media (max-width:1080px) {
   .concept-living .living-hero-copy > .living-bull-backdrop {
-    width:111%;
-    height:116%;
-    top:-11%;
+    width:108%;
+    height:126%;
+    top:-13%;
     left:auto;
     right:-2%;
   }
@@ -344,8 +346,8 @@
     padding-inline:19px;
   }
   .concept-living .living-hero-copy > .living-bull-backdrop {
-    width:109%;
-    height:103%;
+    width:108%;
+    height:108%;
     top:-5%;
     right:-8%;
     left:auto;
