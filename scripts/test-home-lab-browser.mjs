@@ -508,6 +508,8 @@ try {
   await motionTour.click();
   assert.equal(await motionTour.getAttribute('aria-pressed'),'false',
     'The visitor can pause that guidance again');
+  // Re-enable the guide after the manual-mode assertion before testing hover pause.
+  await motionTour.click();
   await motion.locator('[data-living-phase="2"]').hover();
   assert.equal(await motion.locator('[data-living-step-number]').innerText(),'03',
     'Hovering Test selects that process stage immediately');
