@@ -124,11 +124,11 @@ jobs:
               curl --location --fail --silent --show-error --retry 3 "$URL/live.html?concept=06" -o "$RUNNER_TEMP/living-desk-home.html"
               grep -q 'YoungMoney FX — Make every trade teach you something' "$RUNNER_TEMP/living-desk-home.html"
               grep -q 'ymfx:landing:enter' "$RUNNER_TEMP/living-desk-home.html"
-              grep -q 'concept-06-curation.css?v=06-12' "$RUNNER_TEMP/living-desk-home.html"
+              grep -q 'concept-06-curation.css?v=06-13' "$RUNNER_TEMP/living-desk-home.html"
               # Confirm this exact revision was served, not a successful deploy
               # returning the previous site's cached HTML or missing new assets.
-              for file in concept-06-annotations.css concept-06-refinement.css concept-06-evolution.css concept-06-evolution.js concept-06-precision.css concept-06-curation.css concept-06-connector.css concept-06-connector.js arts/connector-atmosphere.svg concept-06.js concept-06-review.js arts/manifesto-decision-study.svg arts/phase-plan.svg arts/phase-review.svg; do
-                curl --location --fail --silent --show-error --retry 3 -H 'Cache-Control: no-cache' "$URL/$file?v=06-12" -o "$RUNNER_TEMP/${file##*/}"
+              for file in concept-06-annotations.css concept-06-refinement.css concept-06-evolution.css concept-06-evolution.js concept-06-precision.css concept-06-curation.css concept-06-connector.css concept-06-orbit.css concept-06-connector.js arts/connector-atmosphere.svg concept-06.js concept-06-review.js arts/manifesto-decision-study.svg arts/phase-plan.svg arts/phase-review.svg; do
+                curl --location --fail --silent --show-error --retry 3 -H 'Cache-Control: no-cache' "$URL/$file?v=06-13" -o "$RUNNER_TEMP/${file##*/}"
               done
               grep -q 'annotated creative pass' "$RUNNER_TEMP/concept-06-annotations.css"
               grep -q 'living-refined-ribbon' "$RUNNER_TEMP/concept-06-refinement.css"
@@ -139,7 +139,7 @@ jobs:
               grep -q 'living-tour-progress' "$RUNNER_TEMP/concept-06.js"
               grep -q 'living-manifesto' "$RUNNER_TEMP/concept-06-evolution.js"
               grep -q 'Unify' "$RUNNER_TEMP/concept-06-precision.css" || grep -q 'continuous grid' "$RUNNER_TEMP/concept-06-precision.css"
-              grep -q 'HOME 06.12' "$RUNNER_TEMP/living-desk-home.html"
+              grep -q 'HOME 06.13' "$RUNNER_TEMP/living-desk-home.html"
               grep -q 'GUIDE COMPLETE' "$RUNNER_TEMP/concept-06.js"
               grep -q 'living-story-spotlight' "$RUNNER_TEMP/concept-06-review.js"
               grep -q 'topicArtUrl' "$RUNNER_TEMP/concept-06-review.js"
@@ -147,10 +147,13 @@ jobs:
               grep -q -- '--detail-opacity:.23' "$RUNNER_TEMP/concept-06-curation.css"
               grep -q 'photographic editorial headers' "$RUNNER_TEMP/concept-06-curation.css"
               grep -q 'YM/FX · CONTEXT IMAGE' "$RUNNER_TEMP/concept-06-review.js"
-              grep -q 'concept-06-connector.css?v=06-12' "$RUNNER_TEMP/living-desk-home.html"
-              grep -q 'concept-06-connector.js?v=06-12' "$RUNNER_TEMP/living-desk-home.html"
+              grep -q 'concept-06-connector.css?v=06-13' "$RUNNER_TEMP/living-desk-home.html"
+              grep -q 'concept-06-connector.js?v=06-13' "$RUNNER_TEMP/living-desk-home.html"
+              grep -q 'concept-06-orbit.css?v=06-13' "$RUNNER_TEMP/living-desk-home.html"
+              grep -q 'Floating Glass Orbit' "$RUNNER_TEMP/concept-06-orbit.css"
+              grep -q 'data-connector-card' "$RUNNER_TEMP/concept-06-connector.js"
               grep -q 'The decision behind the result' "$RUNNER_TEMP/manifesto-decision-study.svg"
-              echo "Verified homepage 06.12 assets and one-pass guide were served by the intended staging origin."
+              echo "Verified homepage 06.13 assets and one-pass guide were served by the intended staging origin."
               echo "Living Desk root document and verified authentication bridge are available."
             fi
             if [[ -f public/home-lab/concept-06-review.js ]]; then
