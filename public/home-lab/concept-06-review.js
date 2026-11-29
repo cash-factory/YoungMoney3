@@ -50,6 +50,32 @@
   const detailIllustrations = ["journal","trades","weekly-reviews","analytics","playbook","setups","risk-management","goals","market-sessions","testing-workspace","brokers-charting","copy-studio","ai-insights","media-library","notes","study-material","mt5-connections","calendar"];
   const detailArtUrl = index => artUrl('detail-'+detailIllustrations[index]);
   const topicArtUrl = index => artUrl('topic-'+detailIllustrations[index]);
+
+  // 18 distinct free-to-use editorial photographs, not representations of
+  // YM-FX screens or evidence. Source pages and license: PHOTO-SOURCES.md.
+  // Local self-hosted SVGs remain visible if a photograph cannot load.
+  const topicPhotoIds = Object.freeze([
+    'photo-1752225494606-ae09aca08bea', // Journal — dark desk and notebooks
+    'photo-1768055105681-7d2096c5165f', // Trades — market-monitor workspace
+    'photo-1768055104910-8c8d213835fb', // Weekly reviews — checklist
+    'photo-1748439435495-722cc1728b7e', // Analytics — financial screens
+    'photo-1772588627475-fd08b4e4d7ce', // Playbook — blank notebook
+    'photo-1768055104929-cf2317674a80', // Setups — chart analysis
+    'photo-1768055104923-a6f76e7478c7', // Risk management — calculation
+    'photo-1692158962119-8103c7d78c86', // Goals — written plan
+    'photo-1762427354397-854a52e0ded7', // Market sessions — market research
+    'photo-1759752393850-828c6550a48f', // Testing workspace — desk study
+    'photo-1723465554601-4f86477a0ce3', // Brokers & charting — monitors
+    'photo-1648913133706-57b52812afde', // Copy Studio — multiple devices
+    'photo-1778146476147-5f8d4bd03c79', // AI insights — analysis workstation
+    'photo-1681838514946-a446603b100a', // Media library — creator workspace
+    'photo-1781690643160-73d0743dfbde', // Notes — lamplit writing
+    'photo-1770003354577-82b2a2d09d19', // Study material — books at desk
+    'photo-1768428581300-157f55d32cc2', // MT5 connections — laptop
+    'photo-1787062421104-ef07371ef394'  // Calendar — planner
+  ]);
+  const topicPhotoCss = index =>
+    'url("https://images.unsplash.com/'+topicPhotoIds[index]+'?auto=format&fit=crop&w=1100&h=700&q=77")';
   const stories = [
     ['01','INTENT','What did the plan say?','Preserve the entry conditions, reasons and protective limits established before the result was known.','An intended decision is more useful when it has measurable criteria.'],
     ['02','EXECUTION','What actually happened?','Read the broker-captured orders, position lifecycle and changes independently from your interpretation.','The execution and the intention may differ; both deserve their own record.'],
@@ -110,7 +136,7 @@
   function explorerHTML(){
     return `<div class="living-explorer">
       <section class="living-explorer-categories" aria-label="Product areas"><div class="living-explorer-search"><span>PLATFORM INDEX / 18</span><label><span class="sr-only">Filter areas</span><input type="search" data-explorer-search placeholder="Find an area" autocomplete="off"/></label></div><div class="living-explorer-categories-scroll" role="group" aria-label="Choose an area">${catalog.map((c,i)=>`<button type="button" data-explorer-area="${i}" class="living-explorer-area ${i?'':'is-current'}" aria-pressed="${!i}"><span class="living-explorer-area-number">${String(i+1).padStart(2,'0')}</span>${areaIcon(i)}<strong>${esc(c[0])}</strong><span class="living-option-arrow" aria-hidden="true">→</span></button>`).join('')}</div><p class="living-explorer-count" data-explorer-count>18 areas in the trading workspace</p></section>
-      <section class="living-explorer-overview" aria-label="Selected area and functions"><div class="living-explorer-topic"><div class="living-explorer-topic-media"><img class="living-explorer-topic-image" src="${topicArtUrl(0)}" alt="" aria-hidden="true" loading="lazy" decoding="async"/><span class="living-explorer-media-label" aria-hidden="true">YM/FX · ILLUSTRATIVE ART</span></div><span class="living-explorer-kicker" data-explorer-category>JOURNAL / REVIEW</span><h3 data-explorer-heading>Journal</h3><p data-explorer-intro>${esc(catalog[0][1])}</p></div><div class="living-explorer-feature-label">EXPLORE A FUNCTION</div><div class="living-explorer-features" role="group" aria-label="Choose a function"></div></section>
+      <section class="living-explorer-overview" aria-label="Selected area and functions"><div class="living-explorer-topic"><div class="living-explorer-topic-media"><img class="living-explorer-topic-image" src="${topicArtUrl(0)}" alt="" aria-hidden="true" loading="lazy" decoding="async"/><span class="living-explorer-media-label" aria-hidden="true">YM/FX · EDITORIAL PHOTO</span></div><span class="living-explorer-kicker" data-explorer-category>JOURNAL / REVIEW</span><h3 data-explorer-heading>Journal</h3><p data-explorer-intro>${esc(catalog[0][1])}</p></div><div class="living-explorer-feature-label">EXPLORE A FUNCTION</div><div class="living-explorer-features" role="group" aria-label="Choose a function"></div></section>
       <aside class="living-explorer-detail" aria-live="polite" data-detail-area="journal" data-detail-feature="0"><img class="living-explorer-detail-image" src="${detailArtUrl(0)}" alt="" aria-hidden="true" decoding="async" loading="lazy"/><div class="living-explorer-detail-veil" aria-hidden="true"></div><span class="living-explorer-detail-kicker" data-explorer-feature-number>FEATURE / 01</span><h3 data-explorer-feature-name>Pre-trade context</h3><div class="living-explorer-description"><span>WHAT IT DOES</span><p data-explorer-feature-how></p></div><div class="living-explorer-description"><span>WHY IT MATTERS</span><p data-explorer-feature-why></p></div></aside></div>`;
   }
   core.render = function(ctx){
@@ -146,6 +172,10 @@
     if(intro)intro.textContent=c[1];if(name)name.textContent=c[0];if(category)category.textContent=String(moduleIndex+1).padStart(2,'0')+' / '+c[2];
     // Each platform area gets one distinct, self-hosted editorial scene. Keep
     // the supporting caption in text, not baked into an unverified UI image.
+    // Keep real photo, title and selected category in a single visual header.
+    // A failed third-party request reveals the existing local SVG below it.
+    const topicMedia=host.querySelector('.living-explorer-topic-media');
+    if(topicMedia)topicMedia.style.setProperty('--editorial-photo',topicPhotoCss(moduleIndex));
     const topicImage=host.querySelector('.living-explorer-topic-image');
     const desiredTopicArt=topicArtUrl(moduleIndex);
     if(topicImage && topicImage.getAttribute('src')!==desiredTopicArt){
