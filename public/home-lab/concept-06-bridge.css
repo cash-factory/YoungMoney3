@@ -478,3 +478,22 @@
   .concept-living .bridge-chapter.is-active {outline:2px solid Highlight;outline-offset:2px;}
   .concept-living .bridge-account-card,.concept-living .bridge-ledger {border:1px solid CanvasText;}
 }
+
+
+/* The original lab skip link had no offscreen resting state. Keep keyboard
+   skip navigation functional without leaving a floating button on the art. */
+.skip-link:not(:focus-visible) {
+  position:absolute!important;
+  width:1px!important;height:1px!important;
+  padding:0!important;margin:-1px!important;
+  overflow:hidden!important;clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;border:0!important;
+}
+.skip-link:focus-visible {
+  position:fixed!important;z-index:10000;
+  top:14px;left:14px;
+  padding:12px 18px;
+  background:#fff;color:#11151c;
+  border:2px solid #e60012;border-radius:6px;
+  box-shadow:0 4px 30px rgba(0,0,0,.4);
+}
