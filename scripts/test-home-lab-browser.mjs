@@ -451,6 +451,32 @@ try {
       }
       results.push({id,width,overflow:false,tradeSelection:true});
     }
+    // The public landing route deliberately hides the design-lab switcher.
+    // Inspect this route too: gallery sticky controls can cover section captures.
+    if(width===390 || width===1440){
+      const live=await page.goto(base+'/home-lab/live.html?concept=06&v=06-18',
+        {waitUntil:'domcontentloaded'});
+      assert.equal(live?.status(),200,'Live Concept 06 page is reachable');
+      await page.locator('#connector .bridge-stage').waitFor();
+      assert.equal(await page.locator('#lab-switcher').evaluate(el=>getComputedStyle(el).display),
+        'none','Live page has no design-lab navigation overlay');
+      assert.ok(await page.locator('.skip-link').evaluate(el=>{
+        const r=el.getBoundingClientRect();
+        return r.width<=2 && r.height<=2;
+      }),'Skip navigation stays offscreen except when keyboard focused');
+      const skip=page.locator('.skip-link');
+      await skip.focus();
+      assert.ok(await skip.evaluate(el=>el.getBoundingClientRect().width>60),
+        'Keyboard focus restores visible skip navigation');
+      await page.locator('#connector [data-bridge-chapter="1"]').click();
+      assert.equal(await page.locator('#connector').getAttribute('data-stage'),'1');
+      assert.ok((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+2,
+        'Live Connector page does not overflow horizontally');
+      await page.locator('#connector').screenshot({
+        path:'artifacts/home-lab/connector-live-'+width+'.png',
+        animations:'disabled'
+      });
+    }
     assert.deepEqual(errors,[],'No runtime errors at '+width+'px');
     await page.close();
   }
