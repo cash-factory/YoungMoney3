@@ -184,6 +184,12 @@ try {
             'All eighteen full-panel artwork assets are available in the built preview');
         }
         if(width===1440) {
+          assert.equal(await page.locator('.living-hero > .living-ambient').evaluate(el=>
+            getComputedStyle(el).position),'absolute',
+            'Decorative ambience must not occupy a hero grid cell');
+          assert.equal(await page.locator('.living-hero > .living-grid-glow').evaluate(el=>
+            getComputedStyle(el).position),'absolute',
+            'Glow must remain out of the two-column hero layout');
           const layout=await page.locator('.living-hero').evaluate(hero=>{
             const copy=hero.querySelector('.living-hero-copy').getBoundingClientRect();
             const chart=hero.querySelector('.living-hero-visual').getBoundingClientRect();
