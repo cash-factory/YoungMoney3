@@ -9,36 +9,99 @@
     {name:'Understand',tag:'04 / UNDERSTAND',title:'Add the thinking behind the execution.',lead:'Journal entries, setup rules and reflections can sit beside the captured record while remaining separate from immutable broker events.',detail:'Patterns become hypotheses for review, not automatic claims of trading skill.',chips:['Decision context','Journal links','Review patterns'],focus:'evidence'},
     {name:'Reconnect',tag:'05 / RECOVER',title:'A gap need not erase the story.',lead:'After connection returns, YM-FX can reconcile available account history, identify missing events and continue monitoring selected accounts.',detail:'Recovery requires a working connection and available broker history. A PC cannot capture while it is offline.',chips:['Resume monitoring','History reconciliation','Multiple accounts'],focus:'recovery'}
   ];
+  // Five actual interactive glass objects: not baked into one decorative image.
+  // They represent product concepts, not a live terminal or authenticated account.
   function scene(){
+    const cards=[
+      {
+        eyebrow:'SOURCE / 01',name:'MetaTrader',subtitle:'Choose the source',
+        graphic:[
+          '<div class="connector-orbit-miniwindow">',
+            '<div class="connector-orbit-minihead"><i></i><span>TERMINAL DISCOVERY</span><span>↗</span></div>',
+            '<div class="connector-orbit-field"><small>BROKER / SERVER</small><b>Find your broker</b><span>⌄</span></div>',
+            '<div class="connector-orbit-field"><small>ACCOUNT</small><b>Choose what to monitor</b><span>○</span></div>',
+            '<div class="connector-orbit-hint"><span class="connector-orbit-dot"></span> Windows terminal / local</div>',
+          '</div>'
+        ].join(''),
+        bottom:'01 / SELECT ACCOUNT'
+      },
+      {
+        eyebrow:'LOCAL BRIDGE / 02',name:'YM-FX Connector',subtitle:'Link the terminal',
+        graphic:[
+          '<div class="connector-orbit-shield">',
+            '<svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="M48 7 79 20v27c0 21-11 34-31 43-20-9-31-22-31-43V20z" stroke="currentColor" stroke-width="2"/><path d="M31 48h34M48 31v34" stroke="currentColor" stroke-width="2"/></svg>',
+          '</div>',
+          '<div class="connector-orbit-link-state"><span class="connector-orbit-dot"></span><b>Terminal → Local link</b></div>',
+          '<div class="connector-orbit-signals"><span>Capture-only</span><span>Account-scoped</span></div>'
+        ].join(''),
+        bottom:'02 / WINDOWS CONNECTOR'
+      },
+      {
+        eyebrow:'BROKER EVIDENCE / 03',name:'Preserve the facts',subtitle:'Keep the original sequence',
+        graphic:[
+          '<div class="connector-orbit-lifecycle">',
+            '<div><i></i><span>Opening fill</span><small>RECORDED</small></div>',
+            '<div><i></i><span>First observed stop</span><small>BASELINE</small></div>',
+            '<div><i></i><span>Later SL / TP edits</span><small>SEPARATE</small></div>',
+            '<div><i></i><span>Close & fees</span><small>HISTORY</small></div>',
+          '</div>'
+        ].join(''),
+        bottom:'03 / NO SILENT REWRITES'
+      },
+      {
+        eyebrow:'YM-FX JOURNAL / 04',name:'Give it context',subtitle:'Connect facts with decisions',
+        graphic:[
+          '<div class="connector-orbit-journal">',
+            '<div><small>DECISION RECORD</small><b>Before the outcome</b></div>',
+            '<p>Setup, planned risk and trade idea stay beside the execution record.</p>',
+            '<div class="connector-orbit-tag-row"><span>PLAN</span><span>TRADE LINK</span><span>REVIEW</span></div>',
+          '</div>'
+        ].join(''),
+        bottom:'04 / TRADE → REFLECTION'
+      },
+      {
+        eyebrow:'CONTINUITY / 05',name:'Reconnect & reconcile',subtitle:'Recover the available history',
+        graphic:[
+          '<div class="connector-orbit-accounts">',
+            '<div><i class="connector-orbit-dot"></i><span>Account A</span><small>MONITOR</small></div>',
+            '<div><i class="connector-orbit-dot"></i><span>Account B</span><small>MONITOR</small></div>',
+          '</div>',
+          '<div class="connector-orbit-recovery-flow"><span>OFFLINE</span><b>↻</b><span>RECONNECT</span><b>→</b><span>RECONCILE</span></div>',
+          '<p class="connector-orbit-recovery-note">Available broker history fills gaps after reconnection.</p>'
+        ].join(''),
+        bottom:'05 / HISTORY WHEN AVAILABLE'
+      }
+    ];
+    const cardsHTML=cards.map((c,i)=>{
+      const slot=i>2?i-5:i;
+      return [
+        '<button type="button" class="connector-orbit-card connector-glass" data-connector-card="'+i+'" data-slot="'+slot+'" aria-pressed="'+(i===0)+'" aria-label="Focus on '+c.name+', step '+(i+1)+'">',
+          '<span class="connector-orbit-surface">',
+            '<span class="connector-orbit-card-head"><span class="connector-orbit-card-mark">YM / FX</span><span>'+c.eyebrow+'</span></span>',
+            '<span class="connector-orbit-card-body"><span class="connector-orbit-card-subtitle">'+c.subtitle+'</span><strong>'+c.name+'</strong>'+c.graphic+'</span>',
+            '<span class="connector-orbit-card-foot"><span>'+c.bottom+'</span><span class="connector-orbit-chevron">↗</span></span>',
+          '</span>',
+        '</button>'
+      ].join('');
+    }).join('');
+    // The path is always illustrative: animated pulses represent the
+    // conceptual flow, not real-time trading or guaranteed synchronization.
     return [
-    '<div class="connector-stage-scene" role="img" aria-label="Illustrative flow: MetaTrader terminal, local Connector, broker evidence and reconnection">',
-      '<span class="connector-signal-orbit" aria-hidden="true"></span>',
-      '<div class="connector-terminal connector-glass" aria-hidden="true">',
-        '<div class="connector-glass-top"><span class="connector-window-dots"><i></i><i></i><i></i></span><span>TERMINAL / SOURCE</span></div>',
-        '<span class="connector-terminal-kicker">01 / BROKER ACCOUNT</span><strong>MetaTrader 5</strong>',
-        '<div class="connector-mini-line"><i></i><span>Terminal detected</span><b>↗</b></div>',
-        '<div class="connector-mini-line"><i></i><span>Account selected</span><b>✓</b></div>',
-        '<div class="connector-source-foot">WINDOWS · LOCAL TERMINAL</div>',
-      '</div>',
-      '<svg class="connector-link connector-link-a" viewBox="0 0 300 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 25C65 25 70 12 150 25S232 38 300 25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle r="4" fill="currentColor"><animateMotion dur="4.8s" repeatCount="indefinite" path="M0 25C65 25 70 12 150 25S232 38 300 25"/></circle></svg>',
-      '<div class="connector-engine connector-glass" aria-hidden="true">',
-        '<div class="connector-glass-top"><span>YM / FX</span><span>WINDOWS CONNECTOR</span></div>',
-        '<div class="connector-engine-emblem"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M40 7 67 17v22c0 16-9 27-27 34C22 66 13 55 13 39V17z"/><path d="M28 40h24M40 28v24"/></svg></div>',
-        '<strong>The local bridge.</strong><p>Terminal → Evidence → YM-FX</p>',
-        '<span class="connector-engine-state"><i></i> CAPTURE-ONLY ILLUSTRATION</span>',
-      '</div>',
-      '<svg class="connector-link connector-link-b" viewBox="0 0 300 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 25C60 9 115 40 170 25S246 22 300 25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle r="4" fill="currentColor"><animateMotion dur="5.2s" repeatCount="indefinite" path="M0 25C60 9 115 40 170 25S246 22 300 25"/></circle></svg>',
-      '<div class="connector-ledger connector-glass" aria-hidden="true">',
-        '<div class="connector-glass-top"><span>WORKSPACE / EVIDENCE</span><span>▤</span></div>',
-        '<strong>Every change has a history.</strong>',
-        '<div class="connector-ledger-line"><i></i><span>Orders and fills</span><b>01</b></div>',
-        '<div class="connector-ledger-line"><i></i><span>Initial protection</span><b>02</b></div>',
-        '<div class="connector-ledger-line"><i></i><span>Later changes</span><b>03</b></div>',
-        '<div class="connector-ledger-line"><i></i><span>Linked journal note</span><b>04</b></div>',
-      '</div>',
-      '<div class="connector-recovery connector-glass" aria-hidden="true"><span class="connector-recovery-icon">↻</span><span><b>CONTINUITY</b><small>Reconcile after reconnect</small></span><span class="connector-recovery-dots"><i></i><i></i><i></i></span></div>',
-      '<div class="connector-scene-bottom"><span>ILLUSTRATIVE FLOW / NOT LIVE TERMINAL DATA</span><span data-connector-scene-status>01 / DISCOVER</span></div>',
-    '</div>'
+      '<div class="connector-stage-scene connector-orbit-scene" role="group" aria-label="Five rotating interactive frosted-glass cards explaining the YM-FX Connector">',
+        '<div class="connector-orbit-stage-light" aria-hidden="true"></div>',
+        '<svg class="connector-orbit-network" viewBox="0 0 1440 660" preserveAspectRatio="none" aria-hidden="true">',
+          '<defs><linearGradient id="connector-orbit-beam" x1="0" x2="1"><stop stop-color="#6e1a34" stop-opacity=".10"/><stop offset=".35" stop-color="#e83c62"/><stop offset=".7" stop-color="#ff7a91"/><stop offset="1" stop-color="#75223c" stop-opacity=".09"/></linearGradient><filter id="connector-orbit-glow"><feGaussianBlur stdDeviation="7"/></filter></defs>',
+          '<path class="connector-orbit-path" d="M35 346 C220 188 305 465 490 327 S820 235 995 327 S1200 443 1405 319"/>',
+          '<path class="connector-orbit-glow" d="M35 346 C220 188 305 465 490 327 S820 235 995 327 S1200 443 1405 319"/>',
+          '<path class="connector-orbit-current" d="M35 346 C220 188 305 465 490 327 S820 235 995 327 S1200 443 1405 319"/>',
+          '<path class="connector-orbit-lower" d="M135 496 C392 608 999 604 1296 493"/>',
+          '<circle class="connector-orbit-particle" r="5"><animateMotion dur="7.2s" repeatCount="indefinite" path="M35 346 C220 188 305 465 490 327 S820 235 995 327 S1200 443 1405 319"/></circle>',
+          '<circle class="connector-orbit-particle connector-orbit-particle-soft" r="3"><animateMotion dur="7.2s" begin="-3.4s" repeatCount="indefinite" path="M35 346 C220 188 305 465 490 327 S820 235 995 327 S1200 443 1405 319"/></circle>',
+        '</svg>',
+        '<div class="connector-orbit-perspective" data-connector-deck>',cardsHTML,'</div>',
+        '<span class="connector-orbit-hint" aria-hidden="true">SELECT A CARD TO FOLLOW THE SIGNAL</span>',
+        '<div class="connector-scene-bottom"><span>CONCEPTUAL DATA FLOW · NO LIVE BROKER DATA</span><span data-connector-scene-status>01 / DISCOVER</span></div>',
+      '</div>'
     ].join('');
   }
   function markup(){
