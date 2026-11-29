@@ -102,7 +102,7 @@ try {
           'Connector presents five selectable connected-evidence stages');
         assert.ok(await page.locator('.living-connector').evaluate(section=>
           section.previousElementSibling?.id==='method'),'Connector is placed after Four Moments');
-        const backdropResponse=await page.request.get('/home-lab/arts/connector-atmosphere.svg');
+        const backdropResponse=await page.request.get(`${base}/home-lab/arts/connector-atmosphere.svg`);
         assert.equal(backdropResponse.status(),200,'Self-hosted workstation backdrop loads');
         assert.match(await backdropResponse.text(),/<svg/,'Background is a valid SVG asset');
         await page.locator('[data-connector-stage="2"]').click();
