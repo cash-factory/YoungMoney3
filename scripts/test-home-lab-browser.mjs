@@ -60,6 +60,19 @@ try {
             getComputedStyle(next).borderTopWidth==='0px' &&
             getComputedStyle(ribbon).height===getComputedStyle(ribbon.querySelector('.living-slanted-ribbon')).height;
         }), 'Angled red ribbon alone separates the hero and next section, without a second line');
+        const marquee = await page.locator('.living-slanted-ribbon').evaluate(el => {
+          const groups = [...el.querySelectorAll('.living-slanted-group')];
+          const width = groups[0]?.getBoundingClientRect().width || 0;
+          return { phraseWidth: width, copies: groups.length, viewportWidth: el.clientWidth,
+            dividers: groups[0]?.querySelectorAll('i').length || 0,
+            arrowColor: groups[0] ? getComputedStyle(groups[0].querySelector('i'), '::after').color : '' };
+        });
+        assert.ok(marquee.phraseWidth > 200 && marquee.copies * marquee.phraseWidth >= marquee.viewportWidth + marquee.phraseWidth,
+          'The signature ribbon fills its viewport and a complete seamless repeat at every tested width');
+        assert.equal(marquee.dividers, 5, 'Every process word is followed by a small arrow divider');
+        assert.equal(marquee.arrowColor, 'rgb(27, 9, 16)', 'Ribbon separators are black rather than red stars');
+        assert.equal(await page.locator('.living-pointer-ring').count(), 0,
+          'Reduced-motion mode retains a normal system pointer');
         assert.equal(await page.locator('.living-explorer-detail-image').count(),1,
           'Selected detail area has one large contextual image');
         // The full-panel artwork is intentionally lazy-loaded; reveal the
@@ -79,6 +92,12 @@ try {
         }), 'The selected-area illustration fills the full feature-detail panel');
 
         assert.equal(await page.locator('.living-decision-note').count(),0,'Floating chart note removed');
+        assert.ok(await page.locator('.chart-shell-living').evaluate(el => {
+          const style = getComputedStyle(el);
+          return style.backgroundImage.includes('linear-gradient') &&
+            style.backgroundImage.includes('radial-gradient') &&
+            el.querySelectorAll('.level').length === 3;
+        }), 'The rose-gradient chart retains all three semantic trading levels');
         assert.equal(await page.locator('.chart-shell-living > .living-recent').count(),1,
           'Line chart and recent trades now form one integrated panel');
         await page.locator('[data-living-phase="2"]').click();
@@ -252,7 +271,13 @@ try {
   assert.equal(await motion.locator('.living-hero-copy').evaluate(el=>getComputedStyle(el).animationName),
     'living-hero-enter','The sixth hero has a controlled entrance animation');
   assert.equal(await motion.locator('.living-slanted-track').evaluate(el=>getComputedStyle(el).animationName),
-    'ribbonTravel','The slanted divider has authentic motion');
+    'living-refined-ribbon','The angled divider loops by a measured phrase width');
+  await motion.mouse.move(200, 280);
+  await motion.waitForFunction(() => document.body.classList.contains('living-cursor-active'));
+  assert.equal(await motion.locator('.living-pointer-ring').count(), 1,
+    'Fine-pointer visits receive exactly one ring');
+  assert.equal(await motion.locator('.living-pointer-dot').count(), 1,
+    'The ring has one red centre dot');
   await motion.locator('[data-living-phase="1"]').click();
   assert.match(await motion.locator('.living-phase-art').getAttribute('src'),/phase-capture\.svg/,
     'Selected stage has its own contextual vector illustration');
