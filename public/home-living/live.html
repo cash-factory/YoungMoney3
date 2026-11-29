@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="YoungMoney FX is a trading journal for clearer decisions, broker-linked evidence and meaningful review." />
+  <title>YoungMoney FX — Make every trade teach you something</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./lab.css" />
+  <link rel="stylesheet" href="./concept-06.css?v=06-13" />
+  <link rel="stylesheet" href="./concept-06-review.css?v=06-13" />
+  <link rel="stylesheet" href="./concept-06-final.css?v=06-13" />
+  <link rel="stylesheet" href="./concept-06-polish.css?v=06-13" />
+  <link rel="stylesheet" href="./concept-06-refinement.css?v=06-13" />
+  <link rel="stylesheet" href="./concept-06-annotations.css?v=06-13" />
+  <link rel="stylesheet" href="./concept-06-evolution.css?v=06-13" />
+  <link rel="stylesheet" href="./concept-06-precision.css?v=06-13" />
+  <link rel="stylesheet" href="./concept-06-curation.css?v=06-20" />
+  <script src="./concept-06.js?v=06-13" defer></script>
+  <script src="./concept-06-review.js?v=06-13" defer></script>
+  <script src="./lab.js?v=06-13" defer></script>
+  <script src="./concept-06-refinement.js?v=06-13" defer></script>
+  <script src="./concept-06-evolution.js?v=06-13" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#concept-root">Skip to the trading journal</a>
+  <div class="lab-shell">
+    <!-- Existing proven Concept 06 renderer; comparison controls never appear in the live home. -->
+    <nav id="lab-switcher" aria-hidden="true" style="display:none"></nav>
+    <main id="concept-root" tabindex="-1"></main>
+    <footer id="lab-bottom" aria-hidden="true" style="display:none"></footer>
+  </div>
+  <script>
+    (() => {
+      'use strict';
+      const messageType = 'ymfx:landing:enter';
+      document.addEventListener('DOMContentLoaded', () => {
+        document.title = 'YoungMoney FX — Make every trade teach you something';
+        const logo = document.querySelector('.concept-living .site-logo');
+        if (logo) {
+          logo.href = '#top';
+          logo.setAttribute('aria-label', 'YoungMoney FX — Back to top');
+        }
+        const version = document.querySelector('.living-version');
+        if (version) version.textContent = 'THE JOURNAL / YOUR PROCESS';
+        const eyebrow = document.querySelector('.living-topline > span:nth-child(2)');
+        if (eyebrow) eyebrow.textContent = 'YOUNGMONEY FX / TRADING JOURNAL';
+        const footer = document.querySelector('.living-footer > span:last-child');
+        if (footer) footer.textContent = 'HOME 06.19 · FICTIONAL EXAMPLES · NOT LIVE MARKET DATA';
+        const enter = document.querySelector('.living-main-cta');
+        if (enter) enter.setAttribute('aria-label', 'Sign in or create your YM-FX workspace');
+      });
+      document.addEventListener('click', event => {
+        const anchor = event.target.closest('a[href="/"]');
+        if (!anchor || event.defaultPrevented || event.button !== 0 ||
+            event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (window.parent !== window) {
+          window.parent.postMessage({type:messageType}, window.location.origin);
+        } else {
+          window.location.assign('/');
+        }
+      }, true);
+    })();
+  </script>
+</body>
+</html>

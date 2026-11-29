@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * Staging adoption of the already-tested Living Desk concept. Keep its isolated
+ * Staging adoption of the preserved Living Desk homepage snapshot. Keep its isolated
  * stylesheet and event model away from the authenticated trading application.
  * The document is same-origin and its sign-in bridge is origin + source checked.
  * TODO: Port the standalone study into native React before any production launch.
@@ -33,7 +33,7 @@ export function LivingDeskLandingPage({ onEnter }: { onEnter: () => void }) {
   return (
     <iframe
       ref={frame}
-      src="/home-lab/live.html?concept=06&v=06-19"
+      src="/home-living/live.html?concept=06&v=06-19"
       title="YoungMoney FX — Trading journal homepage"
       className="fixed inset-0 block h-full w-full border-0"
       loading="eager"

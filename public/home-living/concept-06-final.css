@@ -1,0 +1,401 @@
+/* YM-FX Living Desk — final annotated editorial pass.
+   Restrict every rule to Concept 06. Other five studies stay unchanged. */
+/* Authentic original-homepage FINELINE grid, not a checkerboard pattern. */
+.concept-living .living-hero::after,
+.concept-living .living-manifesto::before,
+.concept-living .living-method::before,
+.concept-living .living-evidence::before,
+.concept-living .living-platform::before,
+.concept-living .living-outro::before{
+  background-image:
+    linear-gradient(currentColor 1px,transparent 1px),
+    linear-gradient(90deg,currentColor 1px,transparent 1px);
+  background-size:60px 60px;
+  background-position:center top;
+  opacity:.035;
+}
+.concept-living[data-living-theme="light"] .living-hero::after,
+.concept-living[data-living-theme="light"] .living-manifesto::before,
+.concept-living[data-living-theme="light"] .living-method::before,
+.concept-living[data-living-theme="light"] .living-evidence::before,
+.concept-living[data-living-theme="light"] .living-platform::before,
+.concept-living[data-living-theme="light"] .living-outro::before{opacity:.028}
+.concept-living .living-slanted-ribbon::before{
+  background-image:
+    linear-gradient(90deg,#fff 1px,transparent 1px),
+    linear-gradient(#fff 1px,transparent 1px);
+  background-size:60px 60px;
+  opacity:.065;
+}
+.concept-living .living-slanted-track{position:relative;z-index:2}
+/* Widen and embolden the primary headline without pushing the chart away. */
+@media(min-width:1081px){
+  .concept-living .living-hero{
+    grid-template-columns:minmax(0,1.035fr) minmax(0,1fr);
+    gap:clamp(14px,1.8vw,34px);
+    padding-inline:clamp(20px,4vw,72px);
+    align-items:start;
+  }
+  .concept-living .living-hero>.living-hero-copy{padding-top:clamp(10px,2vw,34px)}
+  .concept-living .living-headline{
+    font-size:clamp(58px,5.65vw,102px);
+    line-height:.965;
+    letter-spacing:-.08em;
+  }
+  .concept-living .living-hero-visual{padding-top:17px}
+}
+@media(min-width:1081px) and (max-width:1250px){
+  .concept-living .living-headline{font-size:clamp(55px,5.2vw,67px)}
+}
+@media(min-width:1450px){
+  .concept-living .living-headline{font-size:clamp(74px,5.6vw,108px)}
+}
+@media(max-width:1080px){
+  .concept-living .living-hero{grid-template-columns:1fr}
+  .concept-living .living-headline{font-size:clamp(54px,8vw,94px)}
+}
+@media(max-width:550px){
+  .concept-living .living-headline{font-size:clamp(36px,9.4vw,53px)}
+}
+/* One unified chart/recent trades composition inspired by the actual YM-FX hero. */
+.concept-living .chart-shell-living{
+  overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));
+  border-radius:14px;
+  box-shadow:0 28px 76px #0004;
+}
+.concept-living .chart-shell-living .chart-disclaimer{
+  padding-bottom:17px;
+  border-bottom:1px solid var(--line);
+}
+.concept-living .chart-shell-living>.living-recent{
+  margin:0;
+  border:0;
+  border-top:0;
+  border-radius:0;
+  background:transparent;
+}
+.concept-living .living-recent-head{
+  padding:13px 20px;
+  background:color-mix(in srgb,var(--panel) 55%,var(--chart-bg));
+}
+.concept-living .living-recent-grid{
+  padding:10px 14px 16px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.concept-living .living-recent-trade{
+  border-radius:6px;
+  background:color-mix(in srgb,var(--panel) 78%,var(--chart-bg));
+}
+.concept-living .living-recent-trade.is-current{
+  background:var(--panel);
+  box-shadow:inset 3px 0 var(--accent);
+}
+.concept-living .living-chart-float{transform:translate3d(var(--living-x),var(--living-y),0)}
+/* First process half is intentionally just orbit and progress; no picture. */
+.concept-living .living-process-art{position:relative;background:transparent;isolation:isolate}
+.concept-living .living-process-art .living-art-grid{opacity:.10}
+.concept-living .living-method-panel>.living-phase-art{display:none!important}
+.concept-living .living-method-panel-copy{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:var(--panel);
+}
+.concept-living .living-method-panel-copy>.living-phase-art{
+  display:block;
+  position:absolute;
+  z-index:0;
+  top:10%;
+  right:-17%;
+  left:auto;
+  bottom:6%;
+  width:95%;
+  height:85%;
+  max-width:none;
+  object-fit:contain;
+  object-position:right center;
+  pointer-events:none;
+  opacity:.29;
+  filter:saturate(.70) grayscale(.3);
+  mix-blend-mode:normal;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#0002 25%,#000a 56%,#000 95%);
+  mask-image:linear-gradient(90deg,transparent 0%,#0002 25%,#000a 56%,#000 95%);
+}
+.concept-living[data-living-theme="light"] .living-method-panel-copy>.living-phase-art{
+  opacity:.26;
+  filter:grayscale(.1) saturate(.8);
+  mix-blend-mode:multiply;
+}
+.concept-living .living-method-panel-copy>:not(.living-phase-art){
+  position:relative;z-index:2
+}
+.concept-living .living-method-panel-copy h3,
+.concept-living .living-method-panel-copy>p{max-width:33ch}
+.concept-living .living-method-panel-copy .living-method-next{z-index:3}
+@media(max-width:760px){
+  .concept-living .living-method-panel-copy{min-height:315px}
+  .concept-living .living-method-panel-copy>.living-phase-art{
+    right:-12%;top:15%;width:90%;height:75%;opacity:.20;
+  }
+}
+/* Story cards — original four-panel editorial portfolio identity.
+   Four distinct illustrations, category scale, selective accent and live focus. */
+.concept-living .living-story-step-list{gap:13px}
+.concept-living .living-story-step{
+  min-height:230px;
+  padding:22px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  isolation:isolate;
+  overflow:hidden;
+  justify-content:space-between;
+  background:var(--panel);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .22s,box-shadow .3s;
+}
+.concept-living .living-story-step:hover{
+  transform:translateY(-5px);
+  border-color:var(--accent);
+  box-shadow:0 17px 40px #0003;
+}
+.concept-living .living-story-step.is-current{
+  box-shadow:inset 4px 0 var(--accent);
+  border-color:var(--accent);
+  background:var(--panel);
+}
+.concept-living .living-story-card-art{
+  position:absolute;
+  top:6%;
+  right:-16%;
+  width:103%;
+  height:79%;
+  object-fit:contain;
+  object-position:right center;
+  opacity:.25;
+  pointer-events:none;
+  filter:grayscale(.25);
+  transform:rotate(-3deg) scale(1);
+  transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .4s ease;
+  -webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 68%);
+  mask-image:linear-gradient(90deg,transparent 8%,#000 68%);
+}
+.concept-living .living-story-step:hover .living-story-card-art,
+.concept-living .living-story-step.is-current .living-story-card-art{
+  opacity:.38;
+  transform:rotate(0) scale(1.055);
+}
+.concept-living .living-story-card-copy{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+  max-width:83%;
+  height:100%;
+}
+.concept-living .living-story-number{
+  display:block;
+  color:var(--living-coral);
+  font:700 10px/1.5 'IBM Plex Mono',monospace;
+  letter-spacing:.11em;
+  margin-bottom:23px;
+}
+.concept-living .living-story-step strong{
+  color:var(--ink);
+  font:650 clamp(18px,1.5vw,25px)/1.1 'Space Grotesk',sans-serif;
+  letter-spacing:-.045em;
+  max-width:18ch;
+}
+.concept-living .living-story-card-copy small{
+  margin-top:auto;
+  color:var(--muted);
+  font:500 11px/1.55 'DM Sans',sans-serif;
+  max-width:24ch;
+}
+.concept-living .living-story-card-arrow{
+  position:absolute;right:17px;bottom:15px;z-index:3;
+  display:grid;place-items:center;
+  width:25px;height:25px;
+  border-radius:50%;
+  color:var(--living-coral);
+  font:600 22px/1 'DM Sans',sans-serif;
+  transition:transform .28s,color .28s;
+}
+.concept-living .living-story-step:hover .living-story-card-arrow,
+.concept-living .living-story-step.is-current .living-story-card-arrow{
+  transform:translateX(5px);color:var(--accent);
+}
+/* Story detail art remains behind the title's RIGHT, with text on the left. */
+.concept-living .living-story-spotlight{
+  background:var(--panel);
+  isolation:isolate;
+  min-height:380px;
+}
+.concept-living .living-story-spotlight>.living-story-art{
+  position:absolute;
+  left:auto;
+  right:-12%;
+  top:4%;
+  bottom:auto;
+  width:76%;
+  height:94%;
+  object-fit:contain;
+  object-position:right center;
+  background:none;
+  opacity:.40;
+  pointer-events:none;
+  filter:grayscale(.20);
+  mix-blend-mode:normal;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#0006 38%,#000 72%);
+  mask-image:linear-gradient(90deg,transparent 0%,#0006 38%,#000 72%);
+}
+.concept-living[data-living-theme="light"] .living-story-spotlight>.living-story-art,
+.concept-living[data-living-theme="light"] .living-story-card-art{
+  mix-blend-mode:multiply;
+  opacity:.23;
+}
+.concept-living .living-story-content{
+  width:70%;
+  max-width:600px;
+  padding:clamp(26px,3.2vw,54px);
+}
+.concept-living .living-story-content h3{max-width:15ch}
+.concept-living .living-story-content p,
+.concept-living .living-story-content blockquote{max-width:31ch}
+@media(max-width:940px){
+  .concept-living .living-story-step-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  .concept-living .living-story-step{min-height:205px;padding:17px}
+  .concept-living .living-story-card-copy{max-width:92%}
+  .concept-living .living-story-step strong{font-size:17px}
+  .concept-living .living-story-card-copy small{font-size:10px}
+  .concept-living .living-story-content{width:82%;padding:26px}
+  .concept-living .living-story-spotlight>.living-story-art{right:-25%;opacity:.23}
+}
+/* The middle module section has NO full-panel image. Only a small topical
+   illustration lives behind the heading, as a localized design object. */
+.concept-living .living-explorer-overview{
+  background:var(--panel);
+  isolation:isolate;
+}
+.concept-living .living-explorer-overview>.living-explorer-area-art{display:none!important}
+.concept-living .living-explorer-topic{
+  position:relative;
+  isolation:isolate;
+  min-height:202px;
+  margin:-4px 0 21px;
+  padding:4px 0 13px;
+  border-bottom:1px solid var(--line);
+}
+.concept-living .living-explorer-topic>.living-explorer-topic-art{
+  position:absolute;
+  z-index:-1;
+  top:1%;
+  right:-12%;
+  left:auto;
+  bottom:0;
+  width:75%;
+  height:95%;
+  background-image:url('/home-living/visual-atlas.svg');
+  background-size:600% 300%;
+  background-position:var(--art-x) var(--art-y);
+  background-repeat:no-repeat;
+  opacity:.22;
+  filter:grayscale(.25);
+  pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 50%,#000 95%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 50%,#000 95%);
+}
+.concept-living[data-living-theme="light"] .living-explorer-topic>.living-explorer-topic-art{
+  opacity:.16;mix-blend-mode:multiply;
+}
+.concept-living .living-explorer-topic>span,
+.concept-living .living-explorer-topic>h3,
+.concept-living .living-explorer-topic>p{position:relative;z-index:2}
+.concept-living .living-explorer-topic>h3{
+  font:700 clamp(29px,2.8vw,43px)/1.1 'Space Grotesk',sans-serif;
+  letter-spacing:-.065em;
+  margin:23px 0 12px;
+  color:var(--ink);
+}
+.concept-living .living-explorer-topic>p{
+  font-size:13px;line-height:1.7;
+  color:var(--muted);max-width:33ch;
+}
+.concept-living .living-explorer-feature-label{margin-top:14px}
+.concept-living .living-explorer-detail-art{
+  inset:10% -12% 33% 34%;
+  opacity:.18;
+}
+.concept-living[data-living-theme="light"] .living-explorer-detail-art{opacity:.12}
+.concept-living .living-explorer-disclaimer{display:none!important}
+/* Category icons and right-facing active directional affordances. */
+.concept-living .living-explorer-area{
+  grid-template-columns:20px 22px minmax(0,1fr) 20px;
+  gap:9px;
+  min-height:54px;
+  padding-inline:12px;
+}
+.concept-living .living-explorer-area-number{font:700 9px 'IBM Plex Mono',monospace;color:var(--living-coral)}
+.concept-living .living-area-icon{
+  width:20px;height:20px;
+  color:var(--muted);
+  flex:none;
+  transition:color .25s,transform .25s;
+}
+.concept-living .living-explorer-area.is-current .living-area-icon,
+.concept-living .living-explorer-area:hover .living-area-icon{
+  color:var(--accent);
+  transform:scale(1.12);
+}
+.concept-living .living-explorer-area strong{min-width:0}
+.concept-living .living-option-arrow{
+  font:700 20px/1 'DM Sans',sans-serif;
+  display:inline-flex;align-items:center;justify-content:flex-end;
+  color:var(--living-coral);
+  transition:transform .26s cubic-bezier(.2,.8,.2,1),color .25s;
+  will-change:transform;
+}
+.concept-living .living-explorer-area:hover .living-option-arrow,
+.concept-living .living-explorer-area.is-current .living-option-arrow,
+.concept-living .living-explorer-feature:hover .living-option-arrow,
+.concept-living .living-explorer-feature.is-current .living-option-arrow{
+  transform:translateX(5px);
+  color:var(--accent);
+}
+.concept-living .living-explorer-feature{
+  grid-template-columns:30px minmax(0,1fr) 20px;
+  min-height:52px;
+}
+.concept-living .living-explorer-feature>span:last-child{
+  color:var(--living-coral);
+}
+/* Accessibility and layout restraints. */
+@media(max-width:940px){
+  .concept-living .living-explorer-area{flex:0 0 185px}
+  .concept-living .living-explorer-topic{min-height:175px}
+}
+@media(max-width:650px){
+  .concept-living .living-explorer-area{flex-basis:175px}
+  .concept-living .living-explorer-topic{min-height:172px}
+  .concept-living .living-explorer-topic>.living-explorer-topic-art{
+    right:-5%;width:65%;opacity:.17;
+  }
+  .concept-living .living-recent-grid{grid-template-columns:1fr}
+  .concept-living .living-recent-trade{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .concept-living .living-story-card-art,
+  .concept-living .living-story-step,
+  .concept-living .living-option-arrow,
+  .concept-living .living-area-icon{transition:none!important;animation:none!important}
+}
+@media(forced-colors:active){
+  .concept-living .living-story-card-art,
+  .concept-living .living-story-spotlight>.living-story-art,
+  .concept-living .living-method-panel-copy>.living-phase-art,
+  .concept-living .living-explorer-topic-art{display:none!important}
+  .concept-living .living-story-step.is-current{outline:2px solid Highlight}
+}

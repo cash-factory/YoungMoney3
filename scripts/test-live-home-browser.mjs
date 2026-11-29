@@ -22,6 +22,8 @@ try {
     assert.equal(response?.status(),200,'Public YM-FX homepage must load');
     const embedded = page.locator('iframe[title="YoungMoney FX — Trading journal homepage"]');
     await embedded.waitFor();
+    assert.match(await embedded.getAttribute('src'), /^\/home-living\/live\.html\?concept=06(?:&|$)/,
+      'Public homepage must use the frozen Living Desk snapshot, not the mutable Home Lab');
     const frame = page.frameLocator('iframe[title="YoungMoney FX — Trading journal homepage"]');
     await frame.locator('.concept-living[data-design="06"]').waitFor({timeout:20000});
     assert.equal(await frame.locator('.lab-toolbar').count(),0,'Design lab controls must not be on the public homepage');

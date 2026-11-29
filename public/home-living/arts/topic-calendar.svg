@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="550" viewBox="0 0 1000 550" role="img" aria-label="CALENDAR thematic editorial illustration — fictional design artwork">
+<title>CALENDAR — YM-FX editorial workspace illustration</title><desc>Decorative conceptual artwork, not a live chart, performance result, broker data, or product screenshot.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#19191f"/><stop offset=".5" stop-color="#12161d"/><stop offset="1" stop-color="#29131c"/></linearGradient>
+<radialGradient id="redGlow" cx="73%" cy="56%" r="65%"><stop stop-color="#f02447" stop-opacity=".26"/><stop offset=".58" stop-color="#9c1432" stop-opacity=".06"/><stop offset="1" stop-color="#171921" stop-opacity="0"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a4a2a9"/><stop offset=".5" stop-color="#292c35"/><stop offset="1" stop-color="#0c1118"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#282730"/><stop offset=".6" stop-color="#181c24"/><stop offset="1" stop-color="#10161e"/></linearGradient>
+<linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2c2b35"/><stop offset=".6" stop-color="#080c11"/><stop offset="1" stop-color="#621528"/></linearGradient>
+<filter id="cardShadow" x="-20%" y="-30%" width="150%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="10" result="blur"/><feOffset in="blur" dy="11" result="shadow"/><feComponentTransfer in="shadow" result="shadow2"><feFuncA type="linear" slope=".42"/></feComponentTransfer><feMerge><feMergeNode in="shadow2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="softGlow"><feGaussianBlur stdDeviation="2"/></filter>
+</defs>
+<rect width="1000" height="550" fill="url(#bg)"/><rect width="1000" height="550" fill="url(#redGlow)"/>
+<g stroke="#b5bfc9" stroke-opacity=".045"><path d="M0 0V550"/><path d="M50 0V550"/><path d="M100 0V550"/><path d="M150 0V550"/><path d="M200 0V550"/><path d="M250 0V550"/><path d="M300 0V550"/><path d="M350 0V550"/><path d="M400 0V550"/><path d="M450 0V550"/><path d="M500 0V550"/><path d="M550 0V550"/><path d="M600 0V550"/><path d="M650 0V550"/><path d="M700 0V550"/><path d="M750 0V550"/><path d="M800 0V550"/><path d="M850 0V550"/><path d="M900 0V550"/><path d="M950 0V550"/><path d="M1000 0V550"/><path d="M0 0H1000"/><path d="M0 50H1000"/><path d="M0 100H1000"/><path d="M0 150H1000"/><path d="M0 200H1000"/><path d="M0 250H1000"/><path d="M0 300H1000"/><path d="M0 350H1000"/><path d="M0 400H1000"/><path d="M0 450H1000"/><path d="M0 500H1000"/><path d="M0 550H1000"/></g>
+<path d="M0 433Q500 414 1000 430V550H0Z" fill="#090e13" fill-opacity=".5"/>
+<path d="M0 434H1000" stroke="#ed3553" stroke-opacity=".18" stroke-width="2"/>
+<g transform="translate(604 278)" filter="url(#cardShadow)"><rect x="-150" y="-137" width="300" height="276" rx="22" fill="#0d151d" stroke="#e93657" stroke-width="8"/><path d="M-150-75H150M-93-137V-105M93-137V-105" stroke="#f96178" stroke-width="13"/><path d="M-99-19H-67M-22-19H10M65-19H99M-99 39H-67M-22 39H10M65 39H99" stroke="#b6c6d0" stroke-opacity=".6" stroke-width="12" stroke-linecap="round"/><rect x="-34" y="18" width="65" height="45" rx="7" fill="#d62c4e" opacity=".45"/></g><g transform="translate(150 195)">
+<path d="M0 0H195M0 40H150M0 80H175M0 120H90" stroke="#bdcad4" stroke-opacity=".42" stroke-width="11" stroke-linecap="round"/>
+<text x="0" y="165" fill="#ea4c67" font-size="17" font-family="Arial,sans-serif" letter-spacing="2">RISK   •   CONTEXT</text></g>
+<rect width="1000" height="550" fill="none" stroke="#dd405e" stroke-opacity=".25" stroke-width="2"/>
+<g font-family="Arial,sans-serif" font-weight="750" letter-spacing="2.1">
+<rect x="28" y="24" width="171" height="34" rx="5" fill="#11141b" stroke="#ee3758" stroke-opacity=".55"/>
+<text x="43" y="47" fill="#f6c4ce" font-size="13">YM / FX    •    09</text>
+<text x="28" y="524" fill="#c8d2dc" font-size="13" opacity=".72">CALENDAR</text>
+<text x="972" y="524" text-anchor="end" fill="#c8d2dc" font-size="10" opacity=".55">ILLUSTRATIVE ART</text>
+</g>
+</svg>

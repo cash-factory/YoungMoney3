@@ -1,0 +1,450 @@
+/* YM-FX Living Desk 06.10 | Editorial platform imagery + annotation polish.
+   Scope: public landing only. No live broker capture or workspace semantics. */
+
+/* Raise platform navigation readability by one deliberate increment. */
+.concept-living .living-explorer-area strong {
+  font-size: 13px;
+  line-height: 1.38;
+  font-weight: 670;
+  letter-spacing: -.008em;
+}
+
+/* The middle column is a selected topic with one meaningful image and
+   real HTML title/description, not a static atlas behind the text. */
+.concept-living .living-explorer {
+  grid-template-columns:minmax(196px,.75fr) minmax(0,1.19fr) minmax(0,1.01fr);
+  min-height:655px;
+}
+.concept-living .living-explorer-overview {
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  padding:0;
+  min-width:0;
+  overflow:hidden;
+  background:var(--panel);
+}
+.concept-living .living-explorer-topic {
+  position:relative;
+  margin:0;
+  min-height:0;
+  padding:0 clamp(19px,2.1vw,32px) 16px;
+  border-bottom:0;
+}
+.concept-living .living-explorer-topic-media {
+  position:relative;
+  height:clamp(170px,17vw,222px);
+  margin:0 calc(-1 * clamp(19px,2.1vw,32px)) 23px;
+  overflow:hidden;
+  isolation:isolate;
+  background:#17171e;
+  border-bottom:1px solid color-mix(in srgb,var(--accent) 27%,var(--line));
+}
+.concept-living .living-explorer-topic-media::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(7,9,15,.11),transparent 44%,rgba(8,11,16,.24)),
+    linear-gradient(90deg,rgba(8,11,17,.08),transparent 68%);
+}
+.concept-living .living-explorer-topic-image {
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  opacity:.97;
+  pointer-events:none;
+  filter:contrast(1.035) saturate(.94);
+  transition:filter .22s ease;
+}
+.concept-living .living-explorer-media-label {
+  position:absolute;
+  bottom:14px;
+  left:clamp(19px,2.1vw,32px);
+  z-index:2;
+  padding:6px 9px;
+  border:1px solid rgba(244,249,252,.23);
+  background:rgba(10,13,19,.79);
+  color:#f1dfe4;
+  font:750 9px/1.25 'IBM Plex Mono',monospace;
+  letter-spacing:.095em;
+}
+.concept-living .living-explorer-topic > .living-explorer-kicker {
+  margin:0 0 6px;
+}
+.concept-living .living-explorer-topic > h3 {
+  margin:14px 0 10px;
+  font-size:clamp(27px,2.6vw,39px);
+  line-height:1.11;
+  max-width:none;
+}
+.concept-living .living-explorer-topic > p {
+  max-width:48ch;
+  min-height:auto;
+  margin:0;
+  line-height:1.63;
+  font-size:13px;
+  color:var(--muted);
+}
+.concept-living .living-explorer-feature-label {
+  padding:13px 0 13px;
+  margin:3px clamp(19px,2.1vw,32px) 11px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.concept-living .living-explorer-features {
+  padding:0 clamp(19px,2.1vw,32px) 23px;
+  gap:8px;
+}
+.concept-living .living-explorer-feature {
+  min-height:49px;
+  padding:12px 13px;
+  background:color-mix(in srgb,var(--panel) 78%,var(--bg));
+}
+.concept-living .living-explorer-feature.is-current {
+  background:color-mix(in srgb,var(--accent) 10%,var(--panel));
+}
+.concept-living[data-living-theme="light"] .living-explorer-topic-image {
+  opacity:.92;
+  filter:contrast(1.04) saturate(.80);
+}
+
+/* Third/right panel: the background is just slightly above the initial faint
+   artwork treatment, much quieter than the 06.9 full-bleed image. Text wins. */
+.concept-living .living-explorer-detail > .living-explorer-detail-image {
+  --detail-opacity:.23;
+  opacity:var(--detail-opacity);
+  filter:saturate(.72);
+  object-position:center 56%;
+  animation:none !important;
+}
+.concept-living[data-living-theme="light"] .living-explorer-detail > .living-explorer-detail-image {
+  --detail-opacity:.18;
+  opacity:var(--detail-opacity);
+  mix-blend-mode:multiply;
+  filter:saturate(.65);
+}
+.concept-living .living-explorer-detail > .living-explorer-detail-veil {
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb,var(--panel) 94%,transparent),
+      color-mix(in srgb,var(--panel) 85%,transparent) 48%,
+      color-mix(in srgb,var(--panel) 54%,transparent) 100%),
+    linear-gradient(90deg,color-mix(in srgb,var(--panel) 45%,transparent),transparent 100%);
+}
+.concept-living[data-living-theme="light"] .living-explorer-detail > .living-explorer-detail-veil {
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--panel) 92%,transparent),
+    color-mix(in srgb,var(--panel) 83%,transparent) 45%,
+    color-mix(in srgb,var(--panel) 56%,transparent) 100%);
+}
+.concept-living .living-explorer-detail > :not(.living-explorer-detail-image):not(.living-explorer-detail-veil) {
+  position:relative;
+  z-index:2;
+}
+
+/* Make the selected narrative illustration incrementally stronger, without
+   competing with its explanation or obscuring focusable controls. */
+.concept-living .living-story-spotlight > .living-story-art {
+  opacity:.47;
+}
+.concept-living[data-living-theme="light"] .living-story-spotlight > .living-story-art {
+  opacity:.29;
+}
+.concept-living .living-story-spotlight .living-story-content {
+  position:relative;
+  z-index:2;
+}
+
+/* Character spacing: typography remains editorial, but a multi-word italic
+   phrase must look like distinct words in every similar headline. */
+.concept-living :is(.living-outro h2,.living-section-heading h2,.living-manifesto h2,.living-line) em {
+  word-spacing:.19em;
+  letter-spacing:.012em;
+  line-height:1.08;
+  font-kerning:normal;
+  white-space:normal;
+}
+.concept-living .living-outro h2 {
+  line-height:1.045;
+}
+
+/* Ribbon: small black horizontal arrows, never diagonally pointing arrows.
+   The existing JS measures group width for a perfectly seamless loop. */
+.concept-living .living-slanted-group {
+  gap:clamp(30px,3.2vw,54px);
+  padding-inline:clamp(24px,2.9vw,49px);
+}
+.concept-living .living-slanted-group > i {
+  width:24px;
+}
+.concept-living .living-slanted-group > i::after {
+  content:"→";
+  transform:none;
+  color:#17090c;
+  font:800 19px/1 'Space Grotesk',sans-serif;
+}
+@media(max-width:1170px) {
+  .concept-living .living-explorer {
+    grid-template-columns:minmax(175px,.7fr) minmax(0,1.2fr) minmax(0,.98fr);
+  }
+  .concept-living .living-explorer-topic-media {height:187px;}
+  .concept-living .living-explorer-topic > h3 {font-size:30px;}
+}
+@media(max-width:940px) {
+  .concept-living .living-explorer {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  }
+  .concept-living .living-explorer-categories {grid-column:1 / -1;}
+  .concept-living .living-explorer-topic-media {height:190px;}
+  .concept-living .living-explorer-area strong {font-size:13px;}
+}
+@media(max-width:650px) {
+  .concept-living .living-explorer {grid-template-columns:minmax(0,1fr);}
+  .concept-living .living-explorer-topic {padding-inline:19px;}
+  .concept-living .living-explorer-topic-media {height:200px;margin-inline:-19px;}
+  .concept-living .living-explorer-topic > h3 {font-size:31px;}
+  .concept-living .living-explorer-feature-label {margin-inline:19px;}
+  .concept-living .living-explorer-features {padding-inline:19px;}
+  .concept-living .living-slanted-group {gap:27px;padding-inline:25px;}
+  .concept-living .living-story-spotlight > .living-story-art {opacity:.30;}
+  .concept-living .living-outro h2 {line-height:1.08;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .concept-living .living-explorer-topic-image {transition:none!important;}
+}
+@media(forced-colors:active) {
+  .concept-living .living-explorer-topic-image,
+  .concept-living .living-explorer-media-label,
+  .concept-living .living-explorer-detail-image {display:none!important;}
+}
+
+/* YM-FX 06.11 — photographic editorial headers, inspired by the supplied
+   reference composition. The existing per-topic SVG remains the offline
+   fallback, while live headings and buttons retain semantic HTML. */
+.concept-living .living-explorer-topic {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:clamp(242px,20.5vw,292px) auto;
+  gap:0;
+  padding:0 0 15px;
+  min-height:0;
+}
+.concept-living .living-explorer-topic > .living-explorer-topic-media {
+  grid-area:1 / 1;
+  width:100%;
+  height:100%;
+  min-height:0;
+  margin:0;
+  overflow:hidden;
+  isolation:isolate;
+  background:#15171d;
+}
+.concept-living .living-explorer-topic-media::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background-image:var(--editorial-photo,none);
+  background-position:center 50%;
+  background-repeat:no-repeat;
+  background-size:cover;
+  filter:brightness(.78) saturate(.71) contrast(1.11);
+}
+.concept-living .living-explorer-topic-media::after {
+  z-index:2;
+  background:
+    linear-gradient(180deg,rgba(5,7,11,.45) 0%,rgba(5,7,11,.13) 40%,rgba(5,7,11,.91) 100%),
+    linear-gradient(90deg,rgba(5,7,11,.33),transparent 76%);
+}
+.concept-living .living-explorer-media-label {
+  z-index:3;
+  top:16px;
+  right:15px;
+  bottom:auto;
+  left:auto;
+  color:#e4e7ea;
+  background:rgba(8,10,15,.63);
+  border:1px solid rgba(255,255,255,.16);
+  font-size:8px;
+}
+.concept-living .living-explorer-topic > .living-explorer-kicker {
+  grid-area:1 / 1;
+  position:relative;
+  z-index:4;
+  align-self:start;
+  justify-self:start;
+  margin:15px 0 0 16px;
+  box-shadow:5px 5px 0 rgba(5,7,11,.42);
+  white-space:nowrap;
+}
+.concept-living .living-explorer-topic > h3 {
+  grid-area:1 / 1;
+  position:relative;
+  z-index:4;
+  align-self:end;
+  justify-self:start;
+  max-width:calc(100% - 42px);
+  margin:0 21px 25px;
+  color:#f9fafb;
+  font-size:clamp(30px,2.6vw,43px);
+  line-height:1.08;
+  letter-spacing:-.045em;
+  text-shadow:0 2px 21px rgba(0,0,0,.82);
+}
+.concept-living .living-explorer-topic > p {
+  grid-area:2 / 1;
+  margin:0;
+  padding:15px clamp(19px,2.1vw,32px) 0;
+  color:var(--muted);
+  max-width:none;
+}
+.concept-living .living-explorer-feature-label {
+  margin-top:7px;
+}
+/* Increase the actual bull illustration slightly, without changing the
+   restrained alpha treatment or covering the foreground typography. */
+.concept-living .living-hero-copy > .living-bull-backdrop {
+  /* Override lab.css img{max-width:100%}; otherwise width never grows. */
+  max-width:none;
+  width:115%;
+  height:140%;
+  top:-21%;
+  left:-10%;
+  object-position:94% 44%;
+}
+@media (max-width:1080px) {
+  .concept-living .living-hero-copy > .living-bull-backdrop {
+    width:108%;
+    height:126%;
+    top:-13%;
+    left:auto;
+    right:-2%;
+  }
+}
+@media (max-width:650px) {
+  .concept-living .living-explorer-topic {
+    grid-template-rows:clamp(222px,58vw,282px) auto;
+    padding:0 0 13px;
+  }
+  .concept-living .living-explorer-topic > .living-explorer-topic-media {
+    height:100%;
+    margin:0;
+  }
+  .concept-living .living-explorer-topic > h3 {
+    margin:0 19px 21px;
+    font-size:clamp(29px,8vw,39px);
+  }
+  .concept-living .living-explorer-topic > p {
+    padding-inline:19px;
+  }
+  .concept-living .living-hero-copy > .living-bull-backdrop {
+    width:108%;
+    height:108%;
+    top:-5%;
+    right:-8%;
+    left:auto;
+  }
+}
+@media(max-width:360px) {
+  .concept-living .living-explorer-media-label { display:none; }
+}
+@media(forced-colors:active) {
+  .concept-living .living-explorer-topic-media::before { display:none; }
+  .concept-living .living-explorer-topic > h3 { color:CanvasText; text-shadow:none; }
+}
+
+.concept-living .living-section-id {
+  font:750 12px/1.35 'IBM Plex Mono',monospace;
+  padding:11px 16px;
+  min-height:38px;
+  letter-spacing:.09em;
+  box-shadow:10px 8px 0 color-mix(in srgb,var(--accent) 22%,transparent);
+}
+/* CTA: final decision sits beside closing copy, not beneath it. */
+.concept-living .living-outro-inner {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(300px,.88fr);
+  column-gap:clamp(30px,5.5vw,95px);
+  align-items:center;
+}
+.concept-living .living-outro-inner>.living-section-id {grid-column:1/-1;justify-self:start;}
+.concept-living .living-outro-inner>h2 {grid-column:1/-1;max-width:15ch;}
+.concept-living .living-outro-inner>p {grid-column:1;max-width:47ch;margin:0;}
+.concept-living .living-outro-inner>div {grid-column:2;display:flex;align-items:center;gap:13px;flex-wrap:wrap;}
+.concept-living .living-outro-inner>div .living-main-cta {
+  padding:18px 24px;min-height:58px;border-radius:10px;
+  background:#ed0634;border:1px solid #ff7188;
+  color:#fff;font-size:14px;font-weight:750;
+  box-shadow:0 0 0 4px rgba(228,16,54,.09),0 17px 50px rgba(204,20,56,.25);
+  transition:transform .24s,box-shadow .24s,background .24s;
+}
+.concept-living .living-outro-inner>div .living-main-cta:hover {
+  transform:translateY(-3px);background:#ff1746;
+  box-shadow:0 0 0 5px rgba(228,16,54,.14),0 22px 48px rgba(204,20,56,.32);
+}
+.concept-living .living-outro-inner>div .living-top-link {
+  display:inline-flex;min-height:58px;align-items:center;
+  padding:16px 20px;border:1px solid color-mix(in srgb,var(--line) 65%,white 14%);
+  border-radius:10px;color:var(--ink);font-weight:700;font-size:13px;
+  background:color-mix(in srgb,var(--panel) 64%,transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  transition:background .22s,transform .22s;
+}
+.concept-living .living-outro-inner>div .living-top-link:hover {
+  background:color-mix(in srgb,var(--accent) 12%,var(--panel));transform:translateY(-3px);
+}
+@media(max-width:940px){
+  .concept-living .living-outro-inner {grid-template-columns:minmax(0,1fr);}
+  .concept-living .living-outro-inner>p,.concept-living .living-outro-inner>div {grid-column:1;}
+  .concept-living .living-outro-inner>div{margin-top:25px;}
+}
+@media(max-width:650px){
+  .concept-living .living-section-id{font-size:11px;padding:10px 13px;min-height:36px;}
+  .concept-living .living-outro-inner>div .living-main-cta,.concept-living .living-outro-inner>div .living-top-link{min-height:54px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .concept-living .living-outro-inner>div a {transition:none!important;animation:none!important;transform:none!important;}
+}
+/* Uninterrupted photographic reveal in the 18-area explorer.
+   While remote media decodes, show the same dark editorial surface—not a
+   semantically different SVG that instantly disappears. Only show the local,
+   matching SVG when loading genuinely fails. */
+.concept-living .living-explorer-topic-media {
+  background:
+    radial-gradient(ellipse at 68% 36%,rgba(134,34,58,.23),transparent 63%),
+    linear-gradient(135deg,#1b2028,#10141b 72%);
+}
+.concept-living .living-explorer-topic-media .living-explorer-topic-image {
+  opacity:0!important;
+  transition:opacity .28s ease;
+}
+.concept-living .living-explorer-topic-media[data-photo-state="fallback"] .living-explorer-topic-image {
+  opacity:.91!important;
+  filter:contrast(1.04) saturate(.78);
+}
+.concept-living .living-explorer-topic-media[data-photo-state="ready"]::before {
+  animation:explorer-photo-reveal .34s ease both;
+}
+@keyframes explorer-photo-reveal {from{opacity:0;}to{opacity:1;}}
+@media(prefers-reduced-motion:reduce) {
+  .concept-living .living-explorer-topic-media[data-photo-state="ready"]::before {animation:none!important;}
+}
+.skip-link:not(:focus-visible){
+  position:absolute!important;width:1px!important;height:1px!important;
+  padding:0!important;margin:-1px!important;overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+}
+.skip-link:focus-visible{
+  position:fixed!important;z-index:10000;top:14px;left:14px;
+  padding:12px 18px;background:#fff;color:#10131a;
+  border:2px solid #e60012;border-radius:5px;
+  box-shadow:0 5px 30px rgba(0,0,0,.45);
+}

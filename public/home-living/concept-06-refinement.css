@@ -1,0 +1,279 @@
+/* Living Desk / Concept 06 — art-direction refinement (homepage only).
+   The trade figures remain fictional; no workspace or broker-record styling changes. */
+
+/* Move the existing scarlet/silver bull nearer the upper editorial marker. */
+.concept-living .living-hero-copy > .living-bull-backdrop {
+  width: 126%;
+  height: 124%;
+  top: -16%;
+  left: -10%;
+  object-position: 94% 45%;
+  --bull-opacity: .38;
+}
+.concept-living[data-living-theme="light"] .living-hero-copy > .living-bull-backdrop {
+  --bull-opacity: .21;
+}
+@media (max-width: 1080px) {
+  .concept-living .living-hero-copy > .living-bull-backdrop {
+    left: auto;
+    right: -1%;
+    top: -9%;
+    width: 105%;
+    height: 110%;
+    object-position: right 42%;
+    --bull-opacity: .29;
+  }
+}
+@media (max-width: 650px) {
+  .concept-living .living-hero-copy > .living-bull-backdrop {
+    right: -7%;
+    top: -3%;
+    width: 103%;
+    height: 96%;
+    --bull-opacity: .19;
+  }
+}
+
+/* Rose-tinted depth rather than a flat black plot or a bright red wash.
+   Axis labels, levels, outcomes and controls retain their semantic contrast. */
+.concept-living .chart-shell-living {
+  --chart-bg: #28101a;
+  --chart-ink: #f7edf0;
+  --chart-grid: #df9cad;
+  --chart-border: rgba(250, 181, 194, .18);
+  --chart-positive: #a4dfcc;
+  --chart-negative: #ff8fa5;
+  background:
+    radial-gradient(ellipse at 76% 32%, rgba(235, 34, 71, .20), transparent 55%),
+    linear-gradient(145deg, #200e15 2%, #421623 38%, #351520 66%, #190e14 100%);
+  color: var(--chart-ink);
+  border-color: rgba(255, 88, 119, .55);
+}
+.concept-living .chart-shell-living .chart-toolbar,
+.concept-living .chart-shell-living .trade-picker,
+.concept-living .chart-shell-living .chart-detail-row,
+.concept-living .chart-shell-living .chart-note {
+  background: rgba(22, 11, 17, .20);
+  border-color: var(--chart-border);
+}
+.concept-living .chart-shell-living .chart-visual {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 61% 55%, rgba(250, 49, 86, .17), transparent 62%),
+    linear-gradient(180deg, rgba(255, 118, 144, .045), rgba(10, 8, 13, .09));
+}
+.concept-living .chart-shell-living .chart-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 43px, rgba(255, 142, 167, .025) 43px 44px);
+}
+.concept-living .chart-shell-living .chart-visual > .market-svg { position: relative; z-index: 1; }
+.concept-living .chart-shell-living .chart-visual > .chart-watermark {
+  position: absolute;
+  z-index: 1;
+  color: #ffbfca;
+  opacity: .12;
+}
+.concept-living .chart-shell-living .chart-grid-line { stroke-opacity: .23; }
+.concept-living .chart-shell-living .axis-text,
+.concept-living .chart-shell-living .axis-days text { opacity: .68; }
+.concept-living .chart-shell-living .living-chart-trace {
+  stroke-width: 3.7;
+  filter: drop-shadow(0 0 5px rgba(245, 30, 65, .22));
+}
+.concept-living .chart-shell-living .chart-detail-row > div {
+  border-color: var(--chart-border);
+}
+.concept-living .chart-shell-living .chart-detail-label,
+.concept-living .chart-shell-living .chart-timeframe,
+.concept-living .chart-shell-living .trade-picker-label { opacity: .78; }
+.concept-living .chart-shell-living .chart-note p { opacity: .8; }
+.concept-living .chart-shell-living .chart-disclaimer { opacity: .74; }
+.concept-living .chart-shell-living .trade-pick {
+  color: #f8eef1;
+  background: rgba(13, 11, 16, .45);
+  border-color: rgba(255, 207, 218, .22);
+}
+.concept-living .chart-shell-living .trade-pick:is(:hover, :focus-visible),
+.concept-living .chart-shell-living .trade-pick.is-active {
+  background: rgba(221, 28, 63, .17);
+  border-color: #ff476b;
+}
+.concept-living .chart-shell-living .living-recent-head {
+  color: #f8eef1;
+  background: rgba(13, 10, 16, .36);
+}
+.concept-living .chart-shell-living .living-recent-trade {
+  color: #f8eef1;
+  background: rgba(11, 12, 17, .90);
+  border-color: rgba(255, 202, 211, .16);
+  transition: border-color .24s ease, background .24s ease, transform .24s ease;
+}
+.concept-living .chart-shell-living .living-recent-trade:is(:hover, :focus-visible) {
+  border-color: rgba(255, 91, 124, .72);
+  transform: translateY(-2px);
+}
+.concept-living .chart-shell-living .living-recent-trade.is-current {
+  background: #151016;
+  border-color: #ef1943;
+  box-shadow: inset 3px 0 #ef1943;
+}
+/* Light appearance is a separate, legible rose palette—not a dark surface
+   with dark text accidentally inherited from the page. */
+.concept-living[data-living-theme="light"] .chart-shell-living {
+  --chart-bg: #f6dfe4;
+  --chart-ink: #311620;
+  --chart-grid: #8d5a66;
+  --chart-border: rgba(99, 34, 49, .18);
+  --chart-positive: #357866;
+  --chart-negative: #b5284a;
+  background:
+    radial-gradient(ellipse at 78% 28%, rgba(218, 44, 74, .17), transparent 55%),
+    linear-gradient(142deg, #fff4f4 3%, #f5d7de 43%, #f8e4e8 71%, #f7eced 100%);
+  border-color: rgba(157, 43, 65, .45);
+}
+.concept-living[data-living-theme="light"] .chart-shell-living :is(.chart-toolbar,.trade-picker,.chart-detail-row,.chart-note) {
+  background: rgba(255, 255, 255, .18);
+}
+.concept-living[data-living-theme="light"] .chart-shell-living .chart-visual {
+  background: radial-gradient(ellipse at 67% 53%, rgba(224, 52, 82, .12), transparent 66%);
+}
+.concept-living[data-living-theme="light"] .chart-shell-living .chart-watermark { color: #7b3947; opacity: .13; }
+.concept-living[data-living-theme="light"] .chart-shell-living .chart-visual::before {
+  background: repeating-linear-gradient(0deg, transparent 0 43px, rgba(141, 48, 65, .032) 43px 44px);
+}
+.concept-living[data-living-theme="light"] .chart-shell-living .trade-pick {
+  color: #361c25;
+  background: rgba(255, 255, 255, .55);
+  border-color: rgba(113, 42, 60, .24);
+}
+.concept-living[data-living-theme="light"] .chart-shell-living .trade-pick:is(:hover,:focus-visible,.is-active) {
+  background: rgba(225, 85, 112, .15);
+  border-color: #c92548;
+}
+.concept-living[data-living-theme="light"] .chart-shell-living .living-recent-head {
+  color: #361c25; background: rgba(255, 255, 255, .35);
+}
+.concept-living[data-living-theme="light"] .chart-shell-living .living-recent-trade {
+  color: #f8eef1; background: #171117;
+}
+.concept-living[data-living-theme="light"] .chart-shell-living .living-recent-trade.is-current {
+  background: #28151e;
+}
+/* The recent trade cards remain dark even in light mode: give their small
+   labels and semantic P&L their own high-contrast local palette. */
+.concept-living[data-living-theme="light"] .chart-shell-living .living-recent-trade :is(small, .living-recent-sub) {
+  color: #d0c0c8;
+}
+.concept-living[data-living-theme="light"] .chart-shell-living .living-recent-value b:not(.negative) {
+  color: #89e2bb;
+}
+.concept-living[data-living-theme="light"] .chart-shell-living .living-recent-value b.negative {
+  color: #ff91a5;
+}
+
+/* Width-aware marquee: each complete phrase sequence is repeated enough
+   to cover ultrawide displays; travel equals exactly one phrase width. */
+.concept-living .living-slanted-divider,
+.concept-living .living-slanted-ribbon { overflow: hidden; }
+.concept-living .living-slanted-track {
+  width: max-content;
+  animation: living-refined-ribbon var(--living-ribbon-duration, 27s) linear infinite;
+  will-change: transform;
+}
+.concept-living .living-slanted-group { gap: clamp(13px, 1.5vw, 25px); padding-inline: clamp(13px, 1.7vw, 27px); }
+.concept-living .living-slanted-group > i {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 17px;
+  font-size: 0;
+  font-style: normal;
+  opacity: 1;
+}
+.concept-living .living-slanted-group > i::after {
+  content: "➜";
+  display: block;
+  color: #1b0910;
+  font: 800 15px/1 'Space Grotesk', sans-serif;
+  transform: rotate(-25deg);
+}
+@keyframes living-refined-ribbon {
+  to { transform: translate3d(calc(0px - var(--living-ribbon-step, 780px)), 0, 0); }
+}
+.concept-living .living-slanted-divider:is(:hover, :focus-within) .living-slanted-track { animation-play-state: paused; }
+
+/* Quiet narrative transitions: one material change at a time, no scroll hijack. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.concept-living) { scroll-behavior: smooth; }
+  .concept-living .living-section-heading { position: relative; }
+  .concept-living .living-section-heading::after {
+    content: "";
+    display: block;
+    position: absolute;
+    bottom: -17px;
+    left: 0;
+    width: min(138px, 28%);
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), rgba(234, 20, 56, 0));
+    transform-origin: left;
+    transform: scaleX(0);
+    opacity: .68;
+    transition: transform .9s cubic-bezier(.16, 1, .3, 1) .14s;
+    pointer-events: none;
+  }
+  .concept-living .living-scene-visible .living-section-heading::after { transform: scaleX(1); }
+  .concept-living .living-main-cta,
+  .concept-living .living-quiet-cta {
+    transition: transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,background-color .2s ease;
+  }
+  .concept-living .living-main-cta:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(220, 16, 47, .20); }
+  .concept-living .living-quiet-cta:hover { transform: translateY(-2px); }
+}
+/* Tiny ring + scarlet point; disabled on touch / reduced-motion systems. */
+body.living-cursor-ready .concept-living,
+body.living-cursor-ready .concept-living :is(a,button,[role="button"]) { cursor: none !important; }
+body.living-cursor-ready .concept-living :is(input,textarea,[contenteditable="true"]) { cursor: text !important; }
+.living-pointer-ring,.living-pointer-dot {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 50%;
+  transition: opacity .17s ease, width .2s ease, height .2s ease, border-color .2s ease;
+}
+.living-pointer-ring {
+  width: 26px; height: 26px;
+  border: 1px solid rgba(249, 240, 241, .85);
+  box-shadow: 0 0 0 1px rgba(24, 11, 17, .16);
+  transform: translate3d(-100px,-100px,0) translate(-50%,-50%);
+}
+.living-pointer-dot {
+  width: 5px; height: 5px;
+  background: #f01742;
+  box-shadow: 0 0 8px rgba(240,23,66,.25);
+  transform: translate3d(-100px,-100px,0) translate(-50%,-50%);
+}
+body.living-cursor-active .living-pointer-ring,
+body.living-cursor-active .living-pointer-dot { opacity: 1; }
+body.living-pointer-over-action .living-pointer-ring {
+  width: 35px; height: 35px;
+  border-color: #ff4b70;
+}
+body:has(.concept-living[data-living-theme="light"]) .living-pointer-ring {
+  border-color: rgba(37, 17, 27, .78);
+}
+@media (pointer: coarse), (hover: none), (prefers-reduced-motion: reduce) {
+  body.living-cursor-ready .concept-living,
+  body.living-cursor-ready .concept-living :is(a,button,[role="button"]) { cursor: auto !important; }
+  .living-pointer-ring,.living-pointer-dot { display: none !important; }
+  .concept-living .living-slanted-track { animation: none !important; transform: none !important; }
+}
+@media (forced-colors: active) {
+  .living-pointer-ring,.living-pointer-dot { display: none !important; }
+  body.living-cursor-ready .concept-living { cursor: auto !important; }
+}

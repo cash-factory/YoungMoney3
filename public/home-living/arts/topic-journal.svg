@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="550" viewBox="0 0 1000 550" role="img" aria-label="JOURNAL thematic editorial illustration — fictional design artwork">
+<title>JOURNAL — YM-FX editorial workspace illustration</title><desc>Decorative conceptual artwork, not a live chart, performance result, broker data, or product screenshot.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#19191f"/><stop offset=".5" stop-color="#12161d"/><stop offset="1" stop-color="#29131c"/></linearGradient>
+<radialGradient id="redGlow" cx="73%" cy="56%" r="65%"><stop stop-color="#f02447" stop-opacity=".26"/><stop offset=".58" stop-color="#9c1432" stop-opacity=".06"/><stop offset="1" stop-color="#171921" stop-opacity="0"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a4a2a9"/><stop offset=".5" stop-color="#292c35"/><stop offset="1" stop-color="#0c1118"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#282730"/><stop offset=".6" stop-color="#181c24"/><stop offset="1" stop-color="#10161e"/></linearGradient>
+<linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2c2b35"/><stop offset=".6" stop-color="#080c11"/><stop offset="1" stop-color="#621528"/></linearGradient>
+<filter id="cardShadow" x="-20%" y="-30%" width="150%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="10" result="blur"/><feOffset in="blur" dy="11" result="shadow"/><feComponentTransfer in="shadow" result="shadow2"><feFuncA type="linear" slope=".42"/></feComponentTransfer><feMerge><feMergeNode in="shadow2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="softGlow"><feGaussianBlur stdDeviation="2"/></filter>
+</defs>
+<rect width="1000" height="550" fill="url(#bg)"/><rect width="1000" height="550" fill="url(#redGlow)"/>
+<g stroke="#b5bfc9" stroke-opacity=".045"><path d="M0 0V550"/><path d="M50 0V550"/><path d="M100 0V550"/><path d="M150 0V550"/><path d="M200 0V550"/><path d="M250 0V550"/><path d="M300 0V550"/><path d="M350 0V550"/><path d="M400 0V550"/><path d="M450 0V550"/><path d="M500 0V550"/><path d="M550 0V550"/><path d="M600 0V550"/><path d="M650 0V550"/><path d="M700 0V550"/><path d="M750 0V550"/><path d="M800 0V550"/><path d="M850 0V550"/><path d="M900 0V550"/><path d="M950 0V550"/><path d="M1000 0V550"/><path d="M0 0H1000"/><path d="M0 50H1000"/><path d="M0 100H1000"/><path d="M0 150H1000"/><path d="M0 200H1000"/><path d="M0 250H1000"/><path d="M0 300H1000"/><path d="M0 350H1000"/><path d="M0 400H1000"/><path d="M0 450H1000"/><path d="M0 500H1000"/><path d="M0 550H1000"/></g>
+<path d="M0 433Q500 414 1000 430V550H0Z" fill="#090e13" fill-opacity=".5"/>
+<path d="M0 434H1000" stroke="#ed3553" stroke-opacity=".18" stroke-width="2"/>
+<g transform="translate(326 101) rotate(-7 290 195)" filter="url(#cardShadow)">
+<rect x="15" y="14" width="550" height="387" rx="21" fill="#080c12" stroke="#49505a" stroke-width="3"/>
+<rect x="0" y="0" width="550" height="385" rx="17" fill="url(#paper)" stroke="#a5aeb9" stroke-opacity=".3" stroke-width="3"/>
+<rect x="0" y="0" width="13" height="385" fill="#e02142" opacity=".9"/>
+<text x="40" y="58" fill="#f5f1ed" font-family="Arial,sans-serif" font-size="27" font-weight="800" letter-spacing="1.5">DECISION RECORD</text>
+<path d="M40 79H510" stroke="#f13858" stroke-opacity=".64" stroke-width="2"/>
+<text x="42" y="99" fill="#a8a9b4" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">PLAN  •  EXECUTION  •  REFLECTION</text>
+<circle cx="48" cy="112" r="11" fill="#15191e" stroke="#f44261" stroke-opacity="0.72"/><path d="M41 112l5 5 11-13" stroke="#f75a74" fill="none" stroke-width="3" stroke-linecap="round"/><rect x="83" y="107" width="260" height="7" rx="3" fill="#c9d6df" opacity="0.280"/><circle cx="48" cy="156" r="11" fill="#15191e" stroke="#f44261" stroke-opacity="0.66"/><path d="M41 156l5 5 11-13" stroke="#f75a74" fill="none" stroke-width="3" stroke-linecap="round"/><rect x="83" y="151" width="238" height="7" rx="3" fill="#c9d6df" opacity="0.245"/><circle cx="48" cy="200" r="11" fill="#15191e" stroke="#f44261" stroke-opacity="0.60"/><path d="M41 200l5 5 11-13" stroke="#f75a74" fill="none" stroke-width="3" stroke-linecap="round"/><rect x="83" y="195" width="216" height="7" rx="3" fill="#c9d6df" opacity="0.210"/><circle cx="48" cy="244" r="11" fill="#15191e" stroke="#f44261" stroke-opacity="0.54"/><path d="M41 244l5 5 11-13" stroke="#f75a74" fill="none" stroke-width="3" stroke-linecap="round"/><rect x="83" y="239" width="194" height="7" rx="3" fill="#c9d6df" opacity="0.175"/>
+<rect x="342" y="100" width="165" height="249" rx="12" fill="#16191f" stroke="#9498aa" stroke-opacity=".25"/>
+<text x="365" y="130" fill="#c8d7df" font-size="13" font-family="Arial,sans-serif" letter-spacing="1">REVIEW PULSE</text>
+<path d="M360 163H490M360 208H490M360 253H490M360 298H490" stroke="#9da8b5" stroke-opacity=".12"/>
+<rect x="355" y="279" width="11" height="37" rx="2" fill="#f13150" opacity=".64"/><rect x="378" y="266" width="11" height="50" rx="2" fill="#838d9e" opacity=".64"/><rect x="401" y="253" width="11" height="63" rx="2" fill="#838d9e" opacity=".64"/><rect x="424" y="240" width="11" height="76" rx="2" fill="#838d9e" opacity=".64"/><rect x="447" y="227" width="11" height="89" rx="2" fill="#838d9e" opacity=".64"/><rect x="470" y="214" width="11" height="102" rx="2" fill="#838d9e" opacity=".64"/>
+<text x="44" y="351" fill="#eb4261" font-size="13" font-family="Arial,sans-serif" letter-spacing="2">YM / FX   •   PROCESS FIRST</text></g>
+<g transform="translate(191 337)"><ellipse cx="48" cy="100" rx="83" ry="19" fill="#000" opacity=".35"/><path d="M7 7Q5 1 18 0H86Q99 1 100 17L94 91Q89 102 75 103H29Q14 102 12 90Z" fill="url(#ceramic)" stroke="#51535d" stroke-width="3"/><path d="M98 23Q146 18 143 54Q143 78 100 77" stroke="#43434b" stroke-width="13" fill="none"/><text x="29" y="57" fill="#eff3f8" font-family="Arial,sans-serif" font-size="18" font-weight="750">YM/FX</text></g>
+<rect width="1000" height="550" fill="none" stroke="#dd405e" stroke-opacity=".25" stroke-width="2"/>
+<g font-family="Arial,sans-serif" font-weight="750" letter-spacing="2.1">
+<rect x="28" y="24" width="171" height="34" rx="5" fill="#11141b" stroke="#ee3758" stroke-opacity=".55"/>
+<text x="43" y="47" fill="#f6c4ce" font-size="13">YM / FX    •    01</text>
+<text x="28" y="524" fill="#c8d2dc" font-size="13" opacity=".72">JOURNAL</text>
+<text x="972" y="524" text-anchor="end" fill="#c8d2dc" font-size="10" opacity=".55">ILLUSTRATIVE ART</text>
+</g>
+</svg>
