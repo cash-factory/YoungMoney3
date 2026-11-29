@@ -187,9 +187,8 @@ try {
           assert.equal(await page.locator('.living-hero > .living-ambient').evaluate(el=>
             getComputedStyle(el).position),'absolute',
             'Decorative ambience must not occupy a hero grid cell');
-          assert.equal(await page.locator('.living-hero > .living-grid-glow').evaluate(el=>
-            getComputedStyle(el).position),'absolute',
-            'Glow must remain out of the two-column hero layout');
+          assert.equal(await page.locator('.living-hero > .living-grid-glow').count(),0,
+            'Reduced-motion browser must not inject the decorative grid glow');
           const layout=await page.locator('.living-hero').evaluate(hero=>{
             const copy=hero.querySelector('.living-hero-copy').getBoundingClientRect();
             const chart=hero.querySelector('.living-hero-visual').getBoundingClientRect();
