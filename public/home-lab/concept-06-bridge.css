@@ -721,7 +721,7 @@
 /* Tablet has neither desktop's horizontal room nor mobile's narrow story.
    The narrative crosses the canvas diagonally without object collisions. */
 @media(min-width:681px) and (max-width:900px){
-  .concept-living .bridge-stage.trace-stage{height:1210px;margin-top:27px;}
+  .concept-living .bridge-stage.trace-stage{height:1260px;margin-top:27px;}
   .concept-living .bridge-terminal{
     top:65px;left:4%;right:auto;width:min(46%,340px);
     padding:15px 17px;
@@ -731,9 +731,9 @@
   .concept-living .trace-terminal-screen{padding:12px;}
   .concept-living .trace-field{padding:8px 0;}
   .concept-living .trace-card-subtitle{margin-top:10px;}
-  .concept-living .bridge-centerpiece{top:420px;left:53%;width:230px;}
+  .concept-living .bridge-centerpiece{top:435px;left:53%;width:230px;}
   .concept-living .bridge-journal{
-    top:695px;right:4%;left:auto;width:min(60%,415px);
+    top:735px;right:4%;left:auto;width:min(60%,415px);
     padding:18px 20px;transform:none!important;
   }
   .concept-living .trace-record{padding:10px 0;}
