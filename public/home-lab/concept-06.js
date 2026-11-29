@@ -26,10 +26,10 @@
   let methodVisible = false;
   let hoverPaused = false;
   let keyboardPaused = false;
-  let remainingReadMs = 9800;
+  let remainingReadMs = 3500;
   let nextDeadline = 0;
   let tourCleanup = null;
-  const READ_MS = 9800;
+  const READ_MS = 3500;
   const enc = v => String(v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const phaseMarks = [
     '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>',
@@ -104,7 +104,7 @@
         '<div class="living-method-grid">',
           '<div class="living-method-steps" role="group" aria-label="Explore the trading process">'+phaseButtons()+'</div>',
           '<div class="living-method-panel" aria-live="polite"><div class="living-method-panel-head"><span>THE PROCESS / <strong data-living-step-number>'+p.n+'</strong></span><span data-living-step-meta>'+enc(p.meta)+'</span></div>',
-          '<div class="living-process-art" aria-hidden="true"><span class="living-art-grid"></span><span class="living-art-ring living-art-ring-one"></span><span class="living-art-ring living-art-ring-two"></span><span class="living-art-core"><b data-living-art-number>'+p.n+'</b><i data-living-art-name>'+p.name+'</i></span><span class="living-art-laser"></span><span class="living-art-label">BEFORE → DURING → AFTER</span></div>',
+          '<div class="living-process-art" aria-hidden="true"><span class="living-art-grid"></span><span class="living-art-ring living-art-ring-one"></span><span class="living-art-ring living-art-ring-two"></span><svg class="living-tour-svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><circle class="living-tour-track" cx="120" cy="120" r="91"/><circle class="living-tour-progress" cx="120" cy="120" r="91" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><g class="living-tour-marker"><circle cx="120" cy="29" r="5"/></g></svg><span class="living-art-core"><b data-living-art-number>'+p.n+'</b><i data-living-art-name>'+p.name+'</i></span><span class="living-art-laser"></span><span class="living-art-label">BEFORE → DURING → AFTER</span></div>',
           '<div class="living-method-panel-copy"><span class="living-panel-eyebrow" data-living-step-signal>'+p.signal+'</span><h3 data-living-step-title>'+p.verb+'</h3><p data-living-step-detail>'+p.detail+'</p><div class="living-method-chips" data-living-step-chips>'+phaseChips[0].map(x=>'<span>'+enc(x)+'</span>').join('')+'</div><div class="living-method-next"><span data-living-step-question>'+p.short+'</span><button data-living-next type="button">Next: Capture →</button></div></div>',
           '</div>',
           '<div class="living-method-play"><button type="button" class="living-cycle" data-living-cycle aria-pressed="false"><span data-living-cycle-symbol>Ⅱ</span> <span data-living-cycle-label>Pause guided walkthrough</span></button><span data-living-cycle-status aria-live="off">GUIDE · BEGINS AT THIS SECTION</span></div>',
@@ -122,6 +122,30 @@
       '</div>',
       '</article>'
     ].join('');
+  }
+  // Circle progress uses the same measured remaining time as the guided stage.
+  // A paused dot stays exactly where it was, instead of starting a second timer.
+  function ringAt(ms) {
+    const fraction=Math.max(0,Math.min(1,1-ms/READ_MS));
+    const line=host?.querySelector('.living-tour-progress');
+    const marker=host?.querySelector('.living-tour-marker');
+    if(!line||!marker)return;
+    line.style.transition='none';
+    marker.style.transition='none';
+    line.style.strokeDashoffset=(100*(1-fraction)).toFixed(3);
+    marker.style.transform='rotate('+(fraction*360).toFixed(3)+'deg)';
+  }
+  function ringRun() {
+    const line=host?.querySelector('.living-tour-progress');
+    const marker=host?.querySelector('.living-tour-marker');
+    if(!line||!marker)return;
+    ringAt(remainingReadMs);
+    // Commit the starting position before transitioning, preventing a blink on resume.
+    void line.getBoundingClientRect();
+    line.style.transition='stroke-dashoffset '+remainingReadMs+'ms linear';
+    marker.style.transition='transform '+remainingReadMs+'ms linear';
+    line.style.strokeDashoffset='0';
+    marker.style.transform='rotate(360deg)';
   }
   function paintPhase(i){
     activePhase=(i+phases.length)%phases.length;
@@ -141,12 +165,7 @@
     if(next)next.textContent=activePhase===phases.length-1?'Start again: Plan →':'Next: '+phases[activePhase+1].name+' →';
     const panel=a.querySelector('.living-method-panel');
     if(panel)panel.dataset.phase=String(activePhase);
-    const progress=host?.querySelector('.living-method-play');
-    if(progress){
-      progress.classList.remove('living-stage-timer');
-      void progress.offsetWidth;
-      progress.classList.add('living-stage-timer');
-    }
+    ringAt(READ_MS);
   }
   function paintModule(i){
     activeModule=(i+modules.length)%modules.length;
@@ -188,9 +207,10 @@
   }
   function pauseTour(){
     if(tourInterval){
-      remainingReadMs=Math.max(180,nextDeadline-performance.now());
+      remainingReadMs=Math.max(0,nextDeadline-performance.now());
       clearTimeout(tourInterval);
       tourInterval=0;
+      ringAt(remainingReadMs);
     }
     updateTourUI();
   }
@@ -205,9 +225,11 @@
     // Do not begin the guided sequence until its own panel is visible.
     if(!tourStarted){tourStarted=true;paintPhase(0);remainingReadMs=READ_MS;}
     nextDeadline=performance.now()+remainingReadMs;
+    ringRun();
     tourInterval=setTimeout(()=>{
       tourInterval=0;
       if(activePhase===phases.length-1){
+        ringAt(0);
         tourCompleted=true;autoEnabled=false;updateTourUI();return;
       }
       paintPhase(activePhase+1);
@@ -232,11 +254,12 @@
     methodVisible=false;hoverPaused=false;keyboardPaused=false;
     tourStarted=false;tourCompleted=false;
     remainingReadMs=READ_MS;
+    ringAt(READ_MS);
     host.addEventListener('click',event=>{
       const phase=event.target.closest('[data-living-phase]');
-      if(phase){autoEnabled=false;tourStarted=true;tourCompleted=false;paintPhase(Number(phase.dataset.livingPhase));pauseTour();return;}
+      if(phase){pauseTour();autoEnabled=false;tourStarted=true;tourCompleted=false;remainingReadMs=READ_MS;paintPhase(Number(phase.dataset.livingPhase));updateTourUI();return;}
       const next=event.target.closest('[data-living-next]');
-      if(next){autoEnabled=false;tourStarted=true;tourCompleted=false;paintPhase(activePhase+1);pauseTour();return;}
+      if(next){pauseTour();autoEnabled=false;tourStarted=true;tourCompleted=false;remainingReadMs=READ_MS;paintPhase(activePhase+1);updateTourUI();return;}
       const mod=event.target.closest('[data-living-module]');
       if(mod){paintModule(Number(mod.dataset.livingModule));return;}
       const toggle=event.target.closest('[data-living-theme-toggle]');
