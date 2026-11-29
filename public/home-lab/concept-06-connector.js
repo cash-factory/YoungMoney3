@@ -144,10 +144,20 @@
     const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
     let active=0,enabled=!reduce,visible=false,hover=false,focus=false,timer=0,remaining=5500,deadline=0,played=false;
     const buttons=[...section.querySelectorAll('[data-connector-stage]')];
+    const orbitCards=[...section.querySelectorAll('[data-connector-card]')];
     const setStep=i=>{
       active=(i+stages.length)%stages.length;const s=stages[active];
       section.dataset.connectorFocus=s.focus;section.dataset.connectorStep=String(active);
       buttons.forEach((b,n)=>{b.classList.toggle('is-active',n===active);b.setAttribute('aria-pressed',String(n===active));});
+      // Relative orbital positions keep the active story in front. The
+      // other four remain physical, independently floating glass objects.
+      orbitCards.forEach((card,n)=>{
+        const distance=(n-active+stages.length)%stages.length;
+        const slot=distance>2?distance-stages.length:distance;
+        card.dataset.slot=String(slot);
+        card.setAttribute('aria-pressed',String(n===active));
+        card.tabIndex=Math.abs(slot)>1?-1:0;
+      });
       const values={'[data-connector-count]':String(active+1).padStart(2,'0')+' / 05','[data-connector-tag]':s.tag,'[data-connector-title]':s.title,'[data-connector-lead]':s.lead,'[data-connector-detail]':s.detail,'[data-connector-scene-status]':s.tag};
       for(const [sel,val] of Object.entries(values)){const node=section.querySelector(sel);if(node)node.textContent=val;}
       const chips=section.querySelector('[data-connector-points]');
@@ -174,28 +184,44 @@
     };
     const manual=i=>{enabled=false;played=true;setStep(i);schedule(true);};
     const click=e=>{
+      const card=e.target.closest('[data-connector-card]');
+      if(card){manual(Number(card.dataset.connectorCard));return;}
       const tab=e.target.closest('[data-connector-stage]');if(tab){manual(Number(tab.dataset.connectorStage));return;}
       if(e.target.closest('[data-connector-next]')){manual(active+1);return;}
       if(e.target.closest('[data-connector-play]')){enabled=!enabled;if(enabled&&played&&active===stages.length-1)setStep(0);schedule(true);}
     };
     const pointerOver=e=>{
-      const tab=e.target.closest('[data-connector-stage]'),narrative=e.target.closest('.connector-narrative');
-      if(!tab&&!narrative)return;
+      const tab=e.target.closest('[data-connector-stage]'),
+        card=e.target.closest('[data-connector-card]'),
+        narrative=e.target.closest('.connector-narrative');
+      if(!tab&&!card&&!narrative)return;
+      // A hover freezes the card motion, so moving a pointer across the
+      // floating stack never creates a feedback loop of card rotations.
       if(tab&&!tab.contains(e.relatedTarget)){setStep(Number(tab.dataset.connectorStage));remaining=5500;}
       hover=true;stop();syncButton();
     };
     const pointerOut=e=>{
-      const target=e.target.closest('[data-connector-stage],.connector-narrative');
+      const target=e.target.closest('[data-connector-stage],[data-connector-card],.connector-narrative');
       if(!target||target.contains(e.relatedTarget))return;
-      hover=Boolean(e.relatedTarget?.closest?.('[data-connector-stage],.connector-narrative'));
+      hover=Boolean(e.relatedTarget?.closest?.('[data-connector-stage],[data-connector-card],.connector-narrative'));
       if(!hover)schedule();
     };
-    const focusIn=e=>{if(e.target.closest('[data-connector-stage],.connector-narrative,[data-connector-play]')){focus=true;stop();}};
-    const focusOut=e=>{if(!e.relatedTarget?.closest?.('[data-connector-stage],.connector-narrative,[data-connector-play]')){focus=false;schedule();}};
+    const focusSelector='[data-connector-stage],[data-connector-card],.connector-narrative,[data-connector-play]';
+    const focusIn=e=>{if(e.target.closest(focusSelector)){focus=true;stop();}};
+    const focusOut=e=>{if(!e.relatedTarget?.closest?.(focusSelector)){focus=false;schedule();}};
+    const orbitKeys=e=>{
+      if(!e.target.closest('[data-connector-card]'))return;
+      const delta=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(!delta&&!['Home','End'].includes(e.key))return;
+      e.preventDefault();
+      manual(e.key==='Home'?0:e.key==='End'?stages.length-1:active+delta);
+      orbitCards[active]?.focus();
+    };
     const visibility=()=>{if(document.hidden)stop();else schedule();};
     section.addEventListener('click',click);
     if(fine){section.addEventListener('pointerover',pointerOver);section.addEventListener('pointerout',pointerOut);}
     section.addEventListener('focusin',focusIn);section.addEventListener('focusout',focusOut);
+    section.addEventListener('keydown',orbitKeys);
     document.addEventListener('visibilitychange',visibility);
     let observer=null;
     if('IntersectionObserver' in window){
@@ -215,6 +241,7 @@
       removeEventListener('scroll',scroll);section.removeEventListener('click',click);
       section.removeEventListener('pointerover',pointerOver);section.removeEventListener('pointerout',pointerOut);
       section.removeEventListener('focusin',focusIn);section.removeEventListener('focusout',focusOut);
+      section.removeEventListener('keydown',orbitKeys);
     };
   };
 })();
