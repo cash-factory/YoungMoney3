@@ -100,12 +100,15 @@ try {
           'Dedicated Connector walkthrough follows the decision method');
         const connector = page.locator('#connector');
         const controls = connector.locator('button[data-chapter]');
-        const titles = ['The opening fill.', 'A break in the tape.', 'The close returns.', 'The decision, beside the facts.'];
+        const titles = ['A local connection.', 'The order of events.', 'The decision behind the fill.', 'What survives a disconnect.'];
         assert.equal(await controls.count(), titles.length);
         for (const [index,title] of titles.entries()) {
           await controls.nth(index).click();
           assert.equal(await connector.getAttribute('data-stage'), String(index));
           assert.equal(await controls.nth(index).getAttribute('aria-pressed'), 'true');
+          const front = connector.locator('.frost-card[data-slot="0"]');
+          assert.equal(await front.getAttribute('aria-hidden'), 'false');
+          assert.equal(await front.evaluate(card => getComputedStyle(card).transitionDuration), '0s');
           assert.equal(await connector.locator('#connector-record h3').innerText(), title);
           assert.ok(await controls.nth(index).evaluate(button => {
             const rect = button.getBoundingClientRect();
@@ -116,8 +119,9 @@ try {
         assert.equal(await connector.getAttribute('data-stage'), '0');
         await connector.locator('[data-advance]').click();
         await connector.locator('[data-advance]').click();
+        await connector.locator('[data-advance]').click();
         assert.match(await connector.innerText(), /may remain unknown/i);
-        await connector.screenshot({path:`artifacts/home-lab/connector-tape-${width}.png`,animations:'disabled'});
+        await connector.screenshot({path:`artifacts/home-lab/connector-frost-${width}.png`,animations:'disabled'});
         assert.ok(await page.locator('.living-section-id').first().evaluate(el=>
           parseFloat(getComputedStyle(el).fontSize)>=11),'Section number plaques are visibly enlarged');
         if(width>=940) assert.ok(await page.locator('.living-outro-inner').evaluate(el=>{
