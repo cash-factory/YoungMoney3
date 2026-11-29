@@ -634,7 +634,7 @@
   .concept-living .trace-heading-number{font-size:40px;}
   .concept-living .bridge-heading-aside p{font-size:12px;}
   .concept-living .bridge-eyebrow{font-size:8px;}
-  .concept-living .bridge-stage.trace-stage{height:1070px;margin-top:26px;}
+  .concept-living .bridge-stage.trace-stage{height:1125px;margin-top:26px;}
   .concept-living .trace-stage-top{top:13px;font-size:8px;}
   .concept-living .trace-stage-inner{inset:0;}
   .concept-living .bridge-terminal,.concept-living .bridge-journal{
@@ -642,14 +642,14 @@
   }
   .concept-living .bridge-terminal{
     top:63px;left:0;right:auto;width:min(89%,362px);
-    padding:15px 17px;
+    padding:13px 16px;
   }
-  .concept-living .trace-terminal-identity{margin:13px 0 15px;}
-  .concept-living .trace-terminal-screen{padding:10px 12px;}
-  .concept-living .trace-field{padding:9px 0;}
-  .concept-living .trace-card-subtitle{margin-top:10px;}
+  .concept-living .trace-terminal-identity{margin:8px 0 9px;}
+  .concept-living .trace-terminal-screen{padding:8px 12px;}
+  .concept-living .trace-field{padding:6px 0;}
+  .concept-living .trace-card-subtitle{margin-top:8px;}
   .concept-living .bridge-centerpiece{
-    top:389px;left:50%;width:210px;
+    top:405px;left:50%;width:210px;
   }
   .concept-living .trace-core-halo{top:-29px;width:245px;}
   .concept-living .trace-core-plate{width:150px;height:169px;border-radius:19px;padding:13px;}
@@ -657,7 +657,7 @@
   .concept-living .trace-core-caption{margin-top:15px;font-size:9px;}
   .concept-living .trace-core-subline{font-size:10px;margin-top:5px;}
   .concept-living .bridge-journal{
-    top:634px;right:0;left:auto;width:min(94%,384px);
+    top:655px;right:0;left:auto;width:min(94%,384px);
     padding:15px 16px;
   }
   .concept-living .trace-journal-head{margin:11px 0 14px;}
@@ -700,7 +700,7 @@
   .concept-living .bridge-heading-aside p{font-size:11.5px;}
   .concept-living .bridge-terminal{width:95%;}
   .concept-living .bridge-journal{width:98%;}
-  .concept-living .bridge-stage.trace-stage{height:1070px;}
+  .concept-living .bridge-stage.trace-stage{height:1125px;}
   .concept-living .trace-core-halo{width:240px;}
   .concept-living .bridge-recovery{bottom:43px;}
   .concept-living .bridge-chapter{padding:13px 10px;gap:9px 4px;min-height:70px;}
@@ -715,7 +715,7 @@
   .concept-living .trace-record-copy>small{font-size:8.5px;}
   .concept-living .trace-record-source{font-size:7px;}
   .concept-living .bridge-recovery{white-space:normal;width:min(90%,300px);}
-  .concept-living .bridge-stage.trace-stage{height:1090px;}
+  .concept-living .bridge-stage.trace-stage{height:1145px;}
 }
 @media(prefers-reduced-motion:reduce){
   .concept-living .bridge-webgl,.concept-living .bridge-static-path,
