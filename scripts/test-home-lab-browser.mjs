@@ -101,6 +101,9 @@ try {
         const connector=page.locator('#connector');
         assert.equal(await connector.locator('.bridge-stage').count(),1,
           'Connector has one wide 3D evidence stage, not a rotating card carousel');
+        assert.equal(await connector.locator('.trace-terminal-screen').count(),1);
+        assert.equal(await connector.locator('.trace-journal-head').count(),1);
+        assert.equal(await connector.locator('[data-trace-play]').count(),1);
         assert.equal(await connector.locator('.bridge-glass').count(),2,
           'Terminal and journal are separate frosted-glass stations');
         assert.equal(await connector.locator('.frost-card').count(),0,
@@ -120,6 +123,19 @@ try {
           assert.equal(await connector.getAttribute('data-stage'),String(index));
           assert.equal(await controls.nth(index).getAttribute('aria-pressed'),'true');
           assert.equal(await connector.locator('[data-bridge-title]').innerText(),title);
+          const rows=connector.locator('[data-trace-records] .trace-record');
+          assert.equal(await rows.count(),3,'Every chapter has three concrete evidence examples');
+          const expected=[
+            ['Selected terminal','Broker & server','Capture-only intent'],
+            ['Opening fill','First protective stop','Later SL / TP edits'],
+            ['Execution evidence','Plan & setup','Decision pattern'],
+            ['Connection interrupted','Broker-history fill','Unobserved modifications']
+          ][index];
+          assert.deepEqual(await rows.locator('.trace-record-copy b').allTextContents(),expected,
+            'The illustrated record changes with the chapter, not only the paragraph');
+          assert.equal(await connector.locator('[data-core-kicker]').count(),1);
+          assert.equal(await connector.locator('.trace-core-plate').count(),1,
+            'A dimensional glass Connector is the centre of the stage');
           assert.ok(await controls.nth(index).evaluate(el=>{
             const r=el.getBoundingClientRect();
             return r.left>=-1 && r.right<=innerWidth+1;
@@ -150,8 +166,42 @@ try {
             assert.equal(response.status(),200,'Self-hosted pinned renderer asset is available: '+item);
           }
         }
+        const layout=await connector.locator('.trace-stage').evaluate(scene=>{
+          const box=scene.getBoundingClientRect();
+          const rect=selector=>scene.querySelector(selector).getBoundingClientRect();
+          const source=rect('.bridge-terminal');
+          const journal=rect('.bridge-journal');
+          const core=rect('.bridge-centerpiece');
+          const recovery=rect('.bridge-recovery');
+          const stacked=innerWidth<=900;
+          return {
+            cardsWithinWidth:source.left>=box.left-4 && journal.right<=box.right+4,
+            mobileSequence:!stacked||(
+              source.bottom<=core.top-8 &&
+              core.bottom<=journal.top-8 &&
+              journal.bottom<=recovery.top-8
+            ),
+            recoveryInside:recovery.bottom<=box.bottom+10,
+            measurements:{
+              source:[Math.round(source.top-box.top),Math.round(source.bottom-box.top)],
+              core:[Math.round(core.top-box.top),Math.round(core.bottom-box.top)],
+              journal:[Math.round(journal.top-box.top),Math.round(journal.bottom-box.top)],
+              recovery:[Math.round(recovery.top-box.top),Math.round(recovery.bottom-box.top)],
+              sceneHeight:Math.round(box.height),
+              sceneWidth:Math.round(box.width)
+            }
+          };
+        });
+        assert.ok(layout.cardsWithinWidth && layout.mobileSequence && layout.recoveryInside,
+          'Source, Connector, evidence archive and recovery must not overlap at '+width+': '+JSON.stringify(layout));
+        const play=connector.locator('[data-trace-play]');
+        await play.click();
+        assert.equal(await play.getAttribute('aria-pressed'),'true','Guided Connector playback starts on demand');
+        await connector.locator('[data-bridge-chapter="1"]').click();
+        assert.equal(await play.getAttribute('aria-pressed'),'false',
+          'Manual chapter selection stops guided playback');
         await connector.screenshot({
-          path:'artifacts/home-lab/connector-evidence-bridge-'+width+'.png',
+          path:'artifacts/home-lab/connector-living-trace-'+width+'.png',
           animations:'disabled'
         });
         assert.ok(await page.locator('.living-section-id').first().evaluate(el=>
@@ -454,7 +504,7 @@ try {
     // The public landing route deliberately hides the design-lab switcher.
     // Inspect this route too: gallery sticky controls can cover section captures.
     if(width===390 || width===1440){
-      const live=await page.goto(base+'/home-lab/live.html?concept=06&v=06-18',
+      const live=await page.goto(base+'/home-lab/live.html?concept=06&v=06-19',
         {waitUntil:'domcontentloaded'});
       assert.equal(live?.status(),200,'Live Concept 06 page is reachable');
       await page.locator('#connector .bridge-stage').waitFor();
@@ -584,6 +634,8 @@ try {
   assert.equal(await motionMethod.getAttribute('data-living-auto-state'),'hover-paused',
     'Only hovered step or explanation pauses the walkthrough');
   await motion.mouse.move(2,2);
+  assert.equal(await motion.locator('#connector .trace-record-list').count(),1,
+    'The real evidence specimen stays present in animation mode');
   const chapters=motion.locator('#connector button[data-bridge-chapter]');
   await chapters.first().focus();
   await motion.keyboard.press('End');
@@ -614,7 +666,7 @@ try {
   assert.equal(await motion.locator('#connector').getAttribute('data-bridge-station'),'journal');
   assert.match(await motion.locator('#connector [data-bridge-note]').innerText(),/broker-provided facts/i);
   await motion.locator('#connector').screenshot({
-    path:'artifacts/home-lab/connector-evidence-bridge-motion-1280.png',
+    path:'artifacts/home-lab/connector-living-trace-motion-1280.png',
     animations:'disabled'
   });
   await motion.close();

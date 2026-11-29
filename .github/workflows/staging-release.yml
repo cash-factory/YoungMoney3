@@ -121,14 +121,14 @@ jobs:
             echo "Public design lab and both assets are reachable from the staging URL."
             if [[ -f public/home-lab/live.html ]]; then
               # Cloudflare HTML asset canonicalization can issue a redirect from .html. Follow it.
-              curl --location --fail --silent --show-error --retry 3 "$URL/live.html?concept=06" -o "$RUNNER_TEMP/living-desk-home.html"
+              curl --location --fail --silent --show-error --retry 3 -H "Cache-Control: no-cache" "$URL/live.html?concept=06&v=06-19&build=$GITHUB_SHA" -o "$RUNNER_TEMP/living-desk-home.html"
               grep -q 'YoungMoney FX — Make every trade teach you something' "$RUNNER_TEMP/living-desk-home.html"
               grep -q 'ymfx:landing:enter' "$RUNNER_TEMP/living-desk-home.html"
               grep -q 'concept-06-curation.css?v=06-13' "$RUNNER_TEMP/living-desk-home.html"
               # Confirm this exact revision was served, not a successful deploy
               # returning the previous site's cached HTML or missing new assets.
               for file in concept-06-annotations.css concept-06-refinement.css concept-06-evolution.css concept-06-evolution.js concept-06-precision.css concept-06-curation.css concept-06-connector.css concept-06-frost.css concept-06-bridge.css concept-06-bridge3d.js concept-06-connector.js vendor/three-r187/three.module.js vendor/three-r187/three.core.js arts/connector-atmosphere.svg concept-06.js concept-06-review.js arts/manifesto-decision-study.svg arts/phase-plan.svg arts/phase-review.svg; do
-                curl --location --fail --silent --show-error --retry 3 -H 'Cache-Control: no-cache' "$URL/$file?v=06-18" -o "$RUNNER_TEMP/${file##*/}"
+                curl --location --fail --silent --show-error --retry 3 -H 'Cache-Control: no-cache' "$URL/$file?v=06-19" -o "$RUNNER_TEMP/${file##*/}"
               done
               grep -q 'annotated creative pass' "$RUNNER_TEMP/concept-06-annotations.css"
               grep -q 'living-refined-ribbon' "$RUNNER_TEMP/concept-06-refinement.css"
@@ -139,7 +139,7 @@ jobs:
               grep -q 'living-tour-progress' "$RUNNER_TEMP/concept-06.js"
               grep -q 'living-manifesto' "$RUNNER_TEMP/concept-06-evolution.js"
               grep -q 'Unify' "$RUNNER_TEMP/concept-06-precision.css" || grep -q 'continuous grid' "$RUNNER_TEMP/concept-06-precision.css"
-              grep -q 'HOME 06.18' "$RUNNER_TEMP/living-desk-home.html"
+              grep -q 'HOME 06.19' "$RUNNER_TEMP/living-desk-home.html"
               grep -q 'GUIDE COMPLETE' "$RUNNER_TEMP/concept-06.js"
               grep -q 'living-story-spotlight' "$RUNNER_TEMP/concept-06-review.js"
               grep -q 'topicArtUrl' "$RUNNER_TEMP/concept-06-review.js"
@@ -148,19 +148,22 @@ jobs:
               grep -q 'photographic editorial headers' "$RUNNER_TEMP/concept-06-curation.css"
               grep -q 'YM/FX · CONTEXT IMAGE' "$RUNNER_TEMP/concept-06-review.js"
               grep -q 'concept-06-connector.css?v=06-13' "$RUNNER_TEMP/living-desk-home.html"
-              grep -q 'concept-06-connector.js?v=06-18' "$RUNNER_TEMP/living-desk-home.html"
+              grep -q 'concept-06-connector.js?v=06-19' "$RUNNER_TEMP/living-desk-home.html"
               grep -q 'concept-06-frost.css?v=06-17' "$RUNNER_TEMP/living-desk-home.html"
               cmp public/home-lab/concept-06-frost.css "$RUNNER_TEMP/concept-06-frost.css"
               cmp public/home-lab/concept-06-connector.js "$RUNNER_TEMP/concept-06-connector.js"
-              grep -q 'concept-06-bridge.css?v=06-18' "$RUNNER_TEMP/living-desk-home.html"
-              grep -q 'The Evidence Bridge' "$RUNNER_TEMP/concept-06-bridge.css"
+              grep -q 'data-trace-records' "$RUNNER_TEMP/concept-06-connector.js"
+              grep -q 'trace-stage' "$RUNNER_TEMP/concept-06-bridge.css"
+              grep -q 'const aperture=nodes\[1\]' "$RUNNER_TEMP/concept-06-bridge3d.js"
+              grep -q 'concept-06-bridge.css?v=06-19' "$RUNNER_TEMP/living-desk-home.html"
+              grep -q 'THE LIVING TRACE' "$RUNNER_TEMP/concept-06-bridge.css"
               grep -q 'Three.js r187' "$RUNNER_TEMP/concept-06-bridge3d.js"
               grep -q 'REVISION' "$RUNNER_TEMP/three.core.js"
               grep -q "three.core.js" "$RUNNER_TEMP/three.module.js"
               cmp public/home-lab/concept-06-bridge.css "$RUNNER_TEMP/concept-06-bridge.css"
               cmp public/home-lab/concept-06-bridge3d.js "$RUNNER_TEMP/concept-06-bridge3d.js"
               grep -q 'The decision behind the result' "$RUNNER_TEMP/manifesto-decision-study.svg"
-              echo "Verified homepage 06.18 assets and one-pass guide were served by the intended staging origin."
+              echo "Verified homepage 06.19 assets and one-pass guide were served by the intended staging origin."
               echo "Living Desk root document and verified authentication bridge are available."
             fi
             if [[ -f public/home-lab/concept-06-review.js ]]; then
