@@ -120,7 +120,8 @@ jobs:
             grep -q 'YM/FX HOME LAB' "$RUNNER_TEMP/home-lab.css"
             echo "Public design lab and both assets are reachable from the staging URL."
             if [[ -f public/home-lab/live.html ]]; then
-              curl --fail --silent --show-error --retry 3 "$URL/live.html?concept=06" -o "$RUNNER_TEMP/living-desk-home.html"
+              # Cloudflare HTML asset canonicalization can issue a redirect from .html. Follow it.
+              curl --location --fail --silent --show-error --retry 3 "$URL/live.html?concept=06" -o "$RUNNER_TEMP/living-desk-home.html"
               grep -q 'YoungMoney FX — Make every trade teach you something' "$RUNNER_TEMP/living-desk-home.html"
               grep -q 'ymfx:landing:enter' "$RUNNER_TEMP/living-desk-home.html"
               echo "Living Desk root document and verified authentication bridge are available."
