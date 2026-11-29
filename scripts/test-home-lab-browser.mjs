@@ -96,6 +96,29 @@ try {
           const bull=image.getBoundingClientRect();
           return bull.width>=body.width*1.05 && bull.width<body.width*1.6;
         }), 'Bull is incrementally larger without becoming a full-width replacement hero');
+        assert.equal(await page.locator('.living-connector').count(),1,
+          'Dedicated Connector walkthrough follows the decision method');
+        assert.equal(await page.locator('[data-connector-stage]').count(),5,
+          'Connector presents five selectable connected-evidence stages');
+        assert.ok(await page.locator('.living-connector').evaluate(section=>
+          section.previousElementSibling?.id==='method'),'Connector is placed after Four Moments');
+        const backdropResponse=await page.request.get('/home-lab/arts/connector-atmosphere.svg');
+        assert.equal(backdropResponse.status(),200,'Self-hosted workstation backdrop loads');
+        assert.match(await backdropResponse.text(),/<svg/,'Background is a valid SVG asset');
+        await page.locator('[data-connector-stage="2"]').click();
+        assert.equal(await page.locator('.living-connector').getAttribute('data-connector-focus'),'evidence');
+        assert.match(await page.locator('[data-connector-title]').innerText(),/record stays the record/i);
+        await page.locator('[data-connector-next]').click();
+        assert.match(await page.locator('[data-connector-title]').innerText(),/thinking behind/i);
+        await page.locator('[data-connector-stage="4"]').click();
+        assert.match(await page.locator('[data-connector-detail]').innerText(),/PC cannot capture while it is offline/i);
+        assert.ok(await page.locator('.living-section-id').first().evaluate(el=>
+          parseFloat(getComputedStyle(el).fontSize)>=11),'Section number plaques are visibly enlarged');
+        if(width>=940) assert.ok(await page.locator('.living-outro-inner').evaluate(el=>{
+          const p=el.querySelector('p').getBoundingClientRect();
+          const actions=el.querySelector(':scope > div').getBoundingClientRect();
+          return actions.left>=p.right-2 && Math.abs(actions.top-p.top)<110;
+        }),'Final CTAs sit beside the closing paragraph on desktop');
         assert.equal(await page.locator('.living-explorer-detail-image').count(),1,
           'Selected detail area has one large contextual image');
         // The full-panel artwork is intentionally lazy-loaded; reveal the
@@ -301,8 +324,13 @@ try {
             descriptionBelow:d.top>=a.bottom-2,
           };
         });
-        assert.match(topicLayout.photo,/images\.unsplash\.com\/photo-/,
-          'Each topic has a photographic editorial header');
+        assert.ok(await page.locator('.living-explorer-topic-media').evaluate(el=>{
+          const state=el.dataset.photoState;
+          const fallback=getComputedStyle(el.querySelector('.living-explorer-topic-image')).opacity;
+          return /images\.unsplash\.com\/photo-/.test(el.dataset.photoUrl||'') &&
+            ['loading','ready','fallback'].includes(state) &&
+            (state==='fallback'||Number(fallback)===0);
+        }), 'Explorer never flashes a different SVG while an editorial photo is loading');
         assert.ok(topicLayout.titleInside,'Topic title overlays its photograph');
         assert.ok(topicLayout.markerUpperLeft,'Topic section marker sits at the image upper-left');
         assert.ok(topicLayout.descriptionBelow,'Topic description remains readable below the photograph');
@@ -442,7 +470,7 @@ try {
     'Thin circular progress fills continuously while the guide is playing');
   assert.equal(await motion.locator('[data-living-cycle-status]').innerText(),
     'AUTO · READ AT YOUR PACE');
-  await motion.locator('.living-method-grid').hover();
+  await motion.locator('.living-method-panel-copy').hover();
   await motion.waitForFunction(()=>
     document.querySelector('.living-method')?.dataset.livingAutoState==='hover-paused',
     null,{timeout:4500});
@@ -480,6 +508,19 @@ try {
   await motionTour.click();
   assert.equal(await motionTour.getAttribute('aria-pressed'),'false',
     'The visitor can pause that guidance again');
+  await motion.locator('[data-living-phase="2"]').hover();
+  assert.equal(await motion.locator('[data-living-step-number]').innerText(),'03',
+    'Hovering Test selects that process stage immediately');
+  assert.equal(await motionMethod.getAttribute('data-living-auto-state'),'hover-paused',
+    'Only hovered step or explanation pauses the walkthrough');
+  await motion.mouse.move(2,2);
+  await motion.locator('.connector-story').scrollIntoViewIfNeeded();
+  const connector=motion.locator('.living-connector');
+  await connector.locator('[data-connector-stage="3"]').click();
+  assert.equal(await connector.locator('[data-connector-stage="3"]').getAttribute('aria-pressed'),'true');
+  assert.match(await connector.locator('[data-connector-title]').innerText(),/thinking behind/i);
+  assert.equal(await connector.locator('[data-connector-play]').getAttribute('aria-pressed'),'false',
+    'Manual Connector selection halts automatic storyboard');
   await motion.close();
 } finally {
   await browser.close();
