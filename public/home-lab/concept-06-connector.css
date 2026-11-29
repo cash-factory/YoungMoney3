@@ -1,0 +1,498 @@
+/* YM-FX HOME 06.12 / The Signal Corridor
+   Original glass art direction; limited to public Concept 06 only. */
+.concept-living .living-section-id {
+  font:750 12px/1.35 'IBM Plex Mono',monospace;
+  padding:11px 16px;
+  min-height:38px;
+  letter-spacing:.09em;
+  box-shadow:10px 8px 0 color-mix(in srgb,var(--accent) 22%,transparent);
+}
+.concept-living .living-connector {
+  --connector-ink:#f5f5f7;
+  --connector-muted:#a9afbc;
+  --connector-rule:rgba(228,234,246,.18);
+  --connector-red:#ef1740;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  scroll-margin-top:76px;
+  background:#0c0f15;
+  padding:clamp(83px,7.5vw,124px) clamp(20px,5vw,90px) clamp(75px,7vw,110px);
+  border-block:1px solid rgba(227,39,72,.26);
+  color:var(--connector-ink);
+}
+.concept-living .living-connector::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 72% 35%,rgba(175,23,55,.13),transparent 50%),
+    linear-gradient(90deg,rgba(236,241,255,.035) 1px,transparent 1px),
+    linear-gradient(rgba(236,241,255,.035) 1px,transparent 1px);
+  background-size:auto,60px 60px,60px 60px;
+}
+.concept-living .connector-ambient {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(ellipse at 20% 26%,rgba(118,129,148,.12),transparent 39%),
+    linear-gradient(165deg,transparent 35%,rgba(97,12,29,.09) 80%,transparent 100%);
+  pointer-events:none;
+}
+.concept-living .connector-heading,
+.concept-living .connector-story,
+.concept-living .connector-navigation,
+.concept-living .connector-foot {max-width:1570px;margin-inline:auto;}
+.concept-living .connector-heading-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.38fr) minmax(255px,.62fr);
+  gap:clamp(30px,5vw,90px);
+  align-items:end;
+  margin:20px 0 43px;
+}
+.concept-living .connector-heading h2 {
+  margin:0;
+  font:700 clamp(47px,5.4vw,88px)/.995 'Space Grotesk',sans-serif;
+  letter-spacing:-.075em;
+}
+.concept-living .connector-heading h2 em {
+  font:italic 400 1.09em/1.08 'Instrument Serif',serif;
+  color:#ff5964;
+  letter-spacing:-.019em;
+  word-spacing:.15em;
+  white-space:normal;
+}
+.concept-living .connector-heading p {
+  margin:0 0 9px;
+  padding-left:19px;
+  border-left:2px solid var(--connector-red);
+  color:var(--connector-muted);
+  font-size:clamp(13px,1.05vw,16px);
+  line-height:1.65;
+  max-width:47ch;
+}
+.concept-living .connector-story {
+  display:grid;
+  grid-template-columns:minmax(0,1.72fr) minmax(295px,.65fr);
+  gap:16px;
+  min-width:0;
+  align-items:stretch;
+}
+.concept-living .connector-glass {
+  background:linear-gradient(143deg,rgba(33,40,53,.72),rgba(17,21,30,.56) 66%,rgba(27,31,41,.58));
+  border:1px solid rgba(222,232,247,.19);
+  box-shadow:inset 0 1px rgba(250,252,255,.11),0 24px 60px rgba(0,0,0,.25);
+  -webkit-backdrop-filter:blur(22px) saturate(125%);
+  backdrop-filter:blur(22px) saturate(125%);
+}
+.concept-living .connector-stage-scene {
+  position:relative;
+  isolation:isolate;
+  min-width:0;
+  height:clamp(430px,37vw,576px);
+  overflow:hidden;
+  border-radius:16px;
+  border:1px solid rgba(208,218,236,.18);
+  background:
+    linear-gradient(180deg,rgba(10,13,19,.17),rgba(10,13,19,.63) 90%),
+    url('/home-lab/arts/connector-atmosphere.svg') center/cover no-repeat,
+    #10131b;
+  box-shadow:inset 0 1px rgba(255,255,255,.07),0 28px 80px rgba(0,0,0,.27);
+  transform:translateY(var(--connector-depth,0px));
+}
+.concept-living .connector-stage-scene::before {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  inset:0;
+  background:linear-gradient(90deg,rgba(6,9,14,.42),transparent 36% 77%,rgba(6,9,14,.18)),
+    radial-gradient(circle at 49% 65%,rgba(242,30,66,.11),transparent 43%);
+}
+.concept-living .connector-signal-orbit {
+  position:absolute;
+  pointer-events:none;
+  z-index:0;
+  left:22%;right:12%;bottom:12%;height:31%;
+  border:1px solid rgba(239,31,72,.25);
+  border-radius:50%;
+  transform:perspective(400px) rotateX(64deg);
+  box-shadow:0 0 40px rgba(236,30,69,.10),inset 0 0 24px rgba(236,30,69,.11);
+}
+.concept-living .connector-terminal,
+.concept-living .connector-engine,
+.concept-living .connector-ledger,
+.concept-living .connector-recovery {
+  position:absolute;z-index:2;min-width:0;border-radius:14px;
+  transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .5s,border-color .35s,box-shadow .4s;
+}
+.concept-living .connector-terminal {
+  width:30%;left:3.2%;top:26%;padding:16px;
+  transform:translateY(8px) rotate(-4deg);
+}
+.concept-living .connector-engine {
+  width:32%;left:34.1%;top:15%;padding:18px 16px 20px;
+  text-align:center;transform:translateY(9px);
+}
+.concept-living .connector-ledger {
+  width:30%;right:3%;top:27%;padding:16px;
+  transform:translateY(9px) rotate(3deg);
+}
+.concept-living .connector-recovery {
+  right:6%;bottom:10%;width:37%;padding:12px 15px;
+  display:flex;align-items:center;gap:10px;
+  transform:translateY(7px);
+}
+.concept-living .connector-glass-top {
+  display:flex;align-items:center;justify-content:space-between;gap:5px;
+  padding-bottom:13px;
+  border-bottom:1px solid rgba(228,235,250,.13);
+  font:650 clamp(7px,.58vw,9px)/1.4 'IBM Plex Mono',monospace;
+  letter-spacing:.05em;color:#d2d8e3;
+}
+.concept-living .connector-window-dots {display:inline-flex;align-items:center;gap:4px;}
+.concept-living .connector-window-dots i {
+  width:6px;height:6px;border-radius:50%;background:#ed2a51;
+}
+.concept-living .connector-window-dots i:nth-child(2){background:#8b93a4;}
+.concept-living .connector-window-dots i:nth-child(3){background:#5d6677;}
+.concept-living .connector-terminal-kicker {
+  display:block;color:#ff657a;font:650 8px/1.4 'IBM Plex Mono',monospace;
+  letter-spacing:.1em;margin-top:23px;
+}
+.concept-living .connector-terminal>strong {
+  display:block;font:700 clamp(17px,1.5vw,25px)/1.2 'Space Grotesk',sans-serif;
+  letter-spacing:-.04em;margin:7px 0 24px;
+}
+.concept-living .connector-mini-line {
+  display:flex;align-items:center;gap:8px;padding:11px 0;
+  border-top:1px solid rgba(255,255,255,.10);
+  font-size:clamp(9px,.77vw,12px);color:#d8dce6;
+}
+.concept-living .connector-mini-line i {
+  width:5px;height:5px;flex:none;border-radius:50%;background:#75d8ad;
+  box-shadow:0 0 0 4px rgba(115,210,168,.12);
+}
+.concept-living .connector-mini-line span {flex:1;min-width:0;}
+.concept-living .connector-mini-line b {color:#ff4f6a;font-size:13px;}
+.concept-living .connector-source-foot {
+  font:600 8px/1.6 'IBM Plex Mono',monospace;
+  color:#a2aabc;margin-top:14px;letter-spacing:.08em;
+}
+.concept-living .connector-engine .connector-glass-top {font-size:8px;}
+.concept-living .connector-engine-emblem {
+  width:clamp(76px,8.8vw,135px);height:clamp(76px,8.8vw,135px);
+  display:grid;place-items:center;margin:18px auto 11px;
+  border:1px solid rgba(249,69,102,.45);
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(245,35,73,.23),rgba(238,29,70,.03) 65%);
+  color:#ff516f;box-shadow:0 0 55px rgba(245,29,75,.16),inset 0 0 22px rgba(235,32,68,.13);
+}
+.concept-living .connector-engine-emblem svg {width:62%;height:62%;}
+.concept-living .connector-engine>strong {
+  display:block;font:700 clamp(15px,1.3vw,21px)/1.2 'Space Grotesk',sans-serif;
+  letter-spacing:-.037em;
+}
+.concept-living .connector-engine>p {
+  font-size:10px;color:#bfc7d4;line-height:1.5;margin:9px 0 18px;
+}
+.concept-living .connector-engine-state {
+  display:inline-flex;align-items:center;gap:7px;padding:8px 9px;
+  background:rgba(15,20,28,.67);border:1px solid rgba(237,243,252,.13);
+  border-radius:4px;color:#e4eaf0;font:650 8px 'IBM Plex Mono',monospace;
+}
+.concept-living .connector-engine-state i {
+  height:6px;width:6px;border-radius:50%;background:#8bd6b4;
+}
+.concept-living .connector-ledger>strong {
+  display:block;max-width:19ch;margin:21px 0 17px;
+  font:650 clamp(14px,1.22vw,21px)/1.2 'Space Grotesk',sans-serif;
+  letter-spacing:-.04em;
+}
+.concept-living .connector-ledger-line {
+  display:grid;grid-template-columns:5px minmax(0,1fr) auto;gap:8px;
+  align-items:center;padding:10px 0;
+  border-top:1px solid rgba(247,248,255,.10);
+  font-size:clamp(9px,.73vw,11px);color:#dce0eb;
+}
+.concept-living .connector-ledger-line i {width:5px;height:5px;background:#ed3259;transform:rotate(45deg);}
+.concept-living .connector-ledger-line b {font:600 9px 'IBM Plex Mono',monospace;color:#d7afbb;}
+.concept-living .connector-recovery-icon {
+  color:#ff4f73;
+  border:1px solid rgba(244,43,84,.43);
+  background:rgba(216,31,65,.11);
+  display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+  font-size:27px;flex:none;
+}
+.concept-living .connector-recovery b {
+  display:block;font:700 9px 'IBM Plex Mono',monospace;letter-spacing:.08em;
+}
+.concept-living .connector-recovery small {display:block;margin-top:3px;color:#bfc8d2;font-size:10px;}
+.concept-living .connector-recovery-dots {
+  display:flex;gap:3px;margin-left:auto;align-items:center;
+}
+.concept-living .connector-recovery-dots i {
+  width:5px;height:5px;border-radius:50%;background:#6bcba6;
+}
+.concept-living .connector-link {
+  position:absolute;z-index:1;color:rgba(253,55,100,.72);
+  width:14%;height:52px;top:49%;
+  filter:drop-shadow(0 0 8px rgba(242,30,68,.27));
+  pointer-events:none;
+}
+.concept-living .connector-link-a{left:28%;}
+.concept-living .connector-link-b{right:27%;}
+.concept-living .connector-scene-bottom {
+  position:absolute;left:23px;right:23px;bottom:17px;
+  display:flex;justify-content:space-between;gap:20px;
+  font:600 8px/1.5 'IBM Plex Mono',monospace;
+  letter-spacing:.05em;color:#c9cdd9;
+}
+.concept-living .connector-scene-bottom [data-connector-scene-status] {color:#fc647c;}
+.concept-living .living-connector[data-connector-focus="source"] .connector-terminal,
+.concept-living .living-connector[data-connector-focus="engine"] .connector-engine,
+.concept-living .living-connector[data-connector-focus="evidence"] .connector-ledger,
+.concept-living .living-connector[data-connector-focus="recovery"] .connector-recovery {
+  opacity:1;
+  border-color:rgba(255,88,119,.69);
+  box-shadow:inset 0 1px rgba(255,255,255,.18),0 12px 65px rgba(241,27,65,.16);
+  transform:translateY(-4px) rotate(0deg);
+}
+.concept-living .living-connector[data-connector-focus="source"] .connector-engine,
+.concept-living .living-connector[data-connector-focus="source"] .connector-ledger,
+.concept-living .living-connector[data-connector-focus="engine"] .connector-terminal,
+.concept-living .living-connector[data-connector-focus="engine"] .connector-ledger,
+.concept-living .living-connector[data-connector-focus="evidence"] .connector-terminal,
+.concept-living .living-connector[data-connector-focus="evidence"] .connector-engine,
+.concept-living .living-connector[data-connector-focus="recovery"] .connector-terminal,
+.concept-living .living-connector[data-connector-focus="recovery"] .connector-ledger {
+  opacity:.76;
+}
+.concept-living .connector-narrative {
+  border-radius:16px;
+  min-width:0;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(22px,2vw,32px);
+  background:linear-gradient(145deg,rgba(33,37,47,.84),rgba(15,18,26,.80));
+  color:#f6f7fa;
+}
+.concept-living .connector-narrative-top {
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font:750 9px 'IBM Plex Mono',monospace;letter-spacing:.07em;color:#b7becb;
+}
+.concept-living .connector-narrative-top [data-connector-count] {color:#ff6880;}
+.concept-living .connector-narrative-body {padding:27px 0 15px;}
+.concept-living .connector-eyebrow {
+  font:750 10px 'IBM Plex Mono',monospace;letter-spacing:.07em;color:#ff6579;
+}
+.concept-living .connector-narrative h3 {
+  font:700 clamp(25px,2.5vw,39px)/1.11 'Space Grotesk',sans-serif;
+  letter-spacing:-.052em;margin:19px 0 15px;max-width:21ch;
+}
+.concept-living .connector-narrative-body>p {
+  font-size:13px;color:#c3c8d2;line-height:1.77;max-width:47ch;
+}
+.concept-living .connector-points {display:flex;flex-wrap:wrap;gap:7px;margin-top:24px;}
+.concept-living .connector-points span {
+  font:650 9px/1.4 'IBM Plex Mono',monospace;
+  border:1px solid rgba(231,237,247,.17);
+  padding:9px 10px;border-radius:4px;background:rgba(255,255,255,.035);
+}
+.concept-living .connector-narrative-note {
+  border-top:1px solid rgba(222,233,246,.16);
+  margin:0;padding:18px 0 20px;
+  color:#b9c0ce;font-size:11px;line-height:1.65;
+}
+.concept-living .connector-actions {
+  display:flex;flex-direction:column;align-items:stretch;gap:12px;
+}
+.concept-living .connector-actions button {
+  display:flex;justify-content:space-between;gap:12px;
+  border:1px solid rgba(255,117,134,.8);
+  border-radius:8px;background:var(--connector-red);
+  color:#fff;padding:15px 16px;font:700 12px 'DM Sans',sans-serif;
+  cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s;
+}
+.concept-living .connector-actions button:hover {
+  background:#fa2650;transform:translateY(-2px);
+  box-shadow:0 9px 28px rgba(242,30,67,.24);
+}
+.concept-living .connector-actions a {
+  display:block;color:#d9dde7;font:650 12px 'DM Sans',sans-serif;
+  text-align:center;padding:10px 4px;
+}
+.concept-living .connector-actions a:hover {color:#fff;text-decoration:underline;}
+.concept-living .connector-navigation {
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;margin-top:15px;
+}
+.concept-living .connector-step {
+  display:grid;grid-template-columns:30px minmax(0,1fr);
+  grid-template-rows:1fr 3px;align-items:center;
+  gap:14px 9px;
+  min-height:83px;padding:18px 15px 13px;
+  border:1px solid rgba(219,229,243,.14);
+  border-radius:9px;background:rgba(38,42,54,.51);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  color:#b8becb;text-align:left;
+  transition:background .28s,border-color .28s,transform .28s;
+}
+.concept-living .connector-step:hover,.concept-living .connector-step:focus-visible {
+  color:#fff;transform:translateY(-3px);
+  border-color:rgba(245,69,102,.58);
+}
+.concept-living .connector-step.is-active {
+  color:#fff;background:rgba(90,27,45,.52);
+  border-color:rgba(253,75,111,.76);
+}
+.concept-living .connector-step-id {font:700 10px 'IBM Plex Mono',monospace;color:#ff5c76;}
+.concept-living .connector-step-name {
+  font:700 clamp(13px,1.2vw,17px) 'Space Grotesk',sans-serif;
+  letter-spacing:-.03em;white-space:normal;
+}
+.concept-living .connector-step-track {
+  grid-column:1/-1;display:block;height:2px;border-radius:2px;
+  overflow:hidden;background:rgba(255,255,255,.12);
+}
+.concept-living .connector-step-track i {display:block;width:0;height:100%;background:#ff5b77;}
+.concept-living .connector-running .connector-step.is-active .connector-step-track i {
+  animation:connector-read 5.5s linear forwards;
+}
+@keyframes connector-read {to{width:100%;}}
+.concept-living .connector-foot {
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
+  margin-top:23px;
+}
+.concept-living .connector-foot>p {
+  color:#aeb6c2;font-size:12px;line-height:1.65;margin:0;max-width:76ch;
+}
+.concept-living .connector-foot>p strong {color:#f5f6f8;}
+.concept-living .connector-foot>button {
+  border:1px solid rgba(255,255,255,.25);border-radius:24px;
+  padding:11px 16px;white-space:nowrap;cursor:pointer;
+  background:rgba(255,255,255,.055);color:#f4f5f8;font:650 11px 'DM Sans',sans-serif;
+}
+.concept-living .connector-foot>button:hover{background:rgba(255,255,255,.1);}
+.concept-living .connector-foot [data-connector-play-icon]{display:inline-block;color:#ff647d;padding-right:5px;}
+/* Animate only meaningful focal details. No repeated full-container flashing. */
+@media (prefers-reduced-motion:no-preference) {
+  .concept-living .connector-visible .connector-engine-emblem {animation:connector-breathe 5s ease-in-out infinite;}
+  .concept-living .connector-visible .connector-recovery-dots i {animation:connector-pulse 2.2s infinite;}
+  .concept-living .connector-visible .connector-recovery-dots i:nth-child(2){animation-delay:.28s;}
+  .concept-living .connector-visible .connector-recovery-dots i:nth-child(3){animation-delay:.56s;}
+}
+@keyframes connector-breathe {50%{box-shadow:0 0 60px rgba(245,29,75,.28),inset 0 0 26px rgba(235,32,68,.21);}}
+@keyframes connector-pulse {50%{opacity:.28;}}
+/* CTA: final decision sits beside closing copy, not beneath it. */
+.concept-living .living-outro-inner {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(300px,.88fr);
+  column-gap:clamp(30px,5.5vw,95px);
+  align-items:center;
+}
+.concept-living .living-outro-inner>.living-section-id {grid-column:1/-1;justify-self:start;}
+.concept-living .living-outro-inner>h2 {grid-column:1/-1;max-width:15ch;}
+.concept-living .living-outro-inner>p {grid-column:1;max-width:47ch;margin:0;}
+.concept-living .living-outro-inner>div {grid-column:2;display:flex;align-items:center;gap:13px;flex-wrap:wrap;}
+.concept-living .living-outro-inner>div .living-main-cta {
+  padding:18px 24px;min-height:58px;border-radius:10px;
+  background:#ed0634;border:1px solid #ff7188;
+  color:#fff;font-size:14px;font-weight:750;
+  box-shadow:0 0 0 4px rgba(228,16,54,.09),0 17px 50px rgba(204,20,56,.25);
+  transition:transform .24s,box-shadow .24s,background .24s;
+}
+.concept-living .living-outro-inner>div .living-main-cta:hover {
+  transform:translateY(-3px);background:#ff1746;
+  box-shadow:0 0 0 5px rgba(228,16,54,.14),0 22px 48px rgba(204,20,56,.32);
+}
+.concept-living .living-outro-inner>div .living-top-link {
+  display:inline-flex;min-height:58px;align-items:center;
+  padding:16px 20px;border:1px solid color-mix(in srgb,var(--line) 65%,white 14%);
+  border-radius:10px;color:var(--ink);font-weight:700;font-size:13px;
+  background:color-mix(in srgb,var(--panel) 64%,transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  transition:background .22s,transform .22s;
+}
+.concept-living .living-outro-inner>div .living-top-link:hover {
+  background:color-mix(in srgb,var(--accent) 12%,var(--panel));transform:translateY(-3px);
+}
+@media(max-width:1160px){
+  .concept-living .connector-story {grid-template-columns:minmax(0,1fr) minmax(265px,.6fr);}
+  .concept-living .connector-terminal,.concept-living .connector-ledger {padding:12px;}
+  .concept-living .connector-engine {padding:12px;}
+}
+@media(max-width:940px){
+  .concept-living .connector-heading-grid {grid-template-columns:1fr;gap:14px;margin-bottom:25px;}
+  .concept-living .connector-heading h2 {font-size:clamp(47px,7.2vw,75px);}
+  .concept-living .connector-story {grid-template-columns:minmax(0,1fr);}
+  .concept-living .connector-stage-scene {height:485px;}
+  .concept-living .connector-terminal>strong {font-size:22px;}
+  .concept-living .connector-mini-line {font-size:11px;}
+  .concept-living .connector-ledger-line {font-size:11px;}
+  .concept-living .connector-narrative {min-height:290px;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.63fr);column-gap:22px;}
+  .concept-living .connector-narrative-top {grid-column:1/-1;}
+  .concept-living .connector-narrative-body {grid-column:1;grid-row:2/4;padding:22px 0 8px;}
+  .concept-living .connector-narrative-note {grid-column:2;grid-row:2;padding:20px 0 5px;}
+  .concept-living .connector-actions {grid-column:2;grid-row:3;align-self:end;}
+  .concept-living .living-outro-inner {grid-template-columns:minmax(0,1fr);}
+  .concept-living .living-outro-inner>p,.concept-living .living-outro-inner>div {grid-column:1;}
+  .concept-living .living-outro-inner>div{margin-top:25px;}
+}
+@media(max-width:650px){
+  .concept-living .living-section-id{font-size:11px;padding:10px 13px;min-height:36px;}
+  .concept-living .living-connector{padding-inline:18px;}
+  .concept-living .connector-heading h2{font-size:clamp(43px,9.2vw,65px);}
+  .concept-living .connector-heading h2 em{font-size:1.02em;}
+  .concept-living .connector-heading p{font-size:13px;}
+  .concept-living .connector-stage-scene{height:545px;}
+  .concept-living .connector-terminal{width:46%;left:3%;top:13%;padding:11px;transform:rotate(-2deg);}
+  .concept-living .connector-engine{width:44%;left:auto;right:3%;top:11%;padding:10px;}
+  .concept-living .connector-engine-emblem{width:76px;height:76px;margin:12px auto;}
+  .concept-living .connector-engine-state{font-size:6px;padding:6px;}
+  .concept-living .connector-engine>strong{font-size:15px;}
+  .concept-living .connector-engine>p{font-size:9px;}
+  .concept-living .connector-terminal-kicker{font-size:7px;margin-top:12px;}
+  .concept-living .connector-terminal>strong{font-size:16px;margin-bottom:14px;}
+  .concept-living .connector-mini-line{font-size:9px;padding:7px 0;gap:5px;}
+  .concept-living .connector-source-foot{font-size:7px;margin-top:8px;}
+  .concept-living .connector-ledger{width:54%;right:auto;left:4%;top:53%;padding:11px;transform:rotate(-2deg);}
+  .concept-living .connector-ledger>strong{font-size:15px;margin:10px 0;}
+  .concept-living .connector-ledger-line{font-size:9px;padding:6px 0;gap:5px;}
+  .concept-living .connector-recovery{width:42%;right:3%;bottom:19%;padding:9px;gap:5px;}
+  .concept-living .connector-recovery-icon{width:26px;height:26px;font-size:20px;}
+  .concept-living .connector-recovery b{font-size:7px;}
+  .concept-living .connector-recovery small{font-size:8px;}
+  .concept-living .connector-recovery-dots{display:none;}
+  .concept-living .connector-link{width:15%;height:40px;}
+  .concept-living .connector-link-a{top:31%;left:44%;}
+  .concept-living .connector-link-b{top:62%;right:39%;transform:rotate(80deg);}
+  .concept-living .connector-scene-bottom{left:12px;right:12px;bottom:14px;font-size:6.5px;gap:8px;}
+  .concept-living .connector-narrative{display:flex;min-height:0;padding:20px;}
+  .concept-living .connector-narrative-body{padding:22px 0 12px;}
+  .concept-living .connector-narrative h3{font-size:29px;}
+  .concept-living .connector-narrative-note{padding:14px 0;}
+  .concept-living .connector-navigation{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+  .concept-living .connector-step{min-height:71px;padding:12px 10px 9px;grid-template-columns:20px minmax(0,1fr);gap:7px;}
+  .concept-living .connector-step-id{font-size:9px;}
+  .concept-living .connector-step-name{font-size:12px;}
+  .concept-living .connector-foot{align-items:flex-start;flex-direction:column;}
+  .concept-living .living-outro-inner>div .living-main-cta,.concept-living .living-outro-inner>div .living-top-link{min-height:54px;}
+}
+@media(max-width:375px){
+  .concept-living .connector-recovery{bottom:17%;}
+  .concept-living .connector-glass-top{font-size:6px;}
+  .concept-living .connector-scene-bottom span:first-child{max-width:50%;}
+}
+@media(prefers-reduced-motion:reduce){
+  .concept-living .connector-stage-scene{transform:none!important;}
+  .concept-living .connector-step,.concept-living .connector-glass,
+  .concept-living .connector-actions button,.concept-living .living-outro-inner>div a {transition:none!important;animation:none!important;transform:none!important;}
+  .concept-living .connector-link circle{display:none!important;}
+  .concept-living .connector-engine-emblem,.concept-living .connector-recovery-dots i{animation:none!important;}
+}
+@media(forced-colors:active){
+  .concept-living .connector-glass,.concept-living .connector-step{border:1px solid CanvasText;}
+  .concept-living .connector-step.is-active{outline:2px solid Highlight;outline-offset:2px;}
+}
