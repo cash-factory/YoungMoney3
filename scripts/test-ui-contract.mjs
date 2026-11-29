@@ -220,7 +220,13 @@ test('every workspace page has its own text-free design image next to real headi
   assert.match(styling,/@media\s*\(max-width:639px\)/,'Mobile composition must preserve readable copy');
   assert.ok(read('src/pages/DashboardPage.tsx').includes('/assets/page-art/dashboard.svg'));
   assert.ok(read('src/pages/LandingPage.tsx').includes('/assets/page-art/welcome.svg'));
-  assert.ok(read('src/pages/AuthPage.tsx').includes('/assets/page-art/sign-in.svg'));
+  const auth=read('src/pages/AuthPage.tsx');
+  assert.ok(auth.includes('ym-auth-v2-study-chart')&&auth.includes('viewBox="0 0 520 180"'),
+    'Member access uses a custom SVG chart illustration instead of legacy generic art');
+  assert.ok(auth.includes('aria-hidden="true"')&&auth.includes('Continue your process.'),
+    'Illustrative chart stays decorative and the authentication heading remains HTML');
+  assert.ok(auth.includes('UsernameField')&&auth.includes('/api/auth/recover'),
+    'Redesigned registration preserves uniqueness checks and the recovery endpoint');
   assert.ok(read('src/pages/OnboardingPage.tsx').includes('/assets/page-art/workspace-setup.svg'));
 });
 

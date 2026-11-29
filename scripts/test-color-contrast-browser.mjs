@@ -84,7 +84,7 @@ async function sample(page, selector, name) {
       element.setAttribute('data-contrast-sample', String(index));
       if (gradient) element.setAttribute('data-contrast-gradient', '');
       return [{ label: input ? 'Input placeholder' : icon ? 'Icon ' + element.getAttribute('class') : element.textContent.trim().replace(/\s+/g, ' ').slice(0, 90),
-        colors, opacity, minimum, primary: element.matches('.ym-auth-form button[type="submit"],.ym-dash-new-trade'), box: { x: Math.max(0, box.x), y: Math.max(0, box.y), width: Math.min(innerWidth, box.right) - Math.max(0, box.left), height: Math.min(innerHeight, box.bottom) - Math.max(0, box.top) } }];
+        colors, opacity, minimum, primary: element.matches('.ym-auth-v2-submit,.ym-dash-new-trade'), box: { x: Math.max(0, box.x), y: Math.max(0, box.y), width: Math.min(innerWidth, box.right) - Math.max(0, box.left), height: Math.min(innerHeight, box.bottom) - Math.max(0, box.top) } }];
     });
   }, selector);
   assert.ok(records.length, name + ': no rendered foregrounds found');
@@ -131,7 +131,7 @@ async function setTheme(page, palette, mode) {
   await page.reload({ waitUntil: 'domcontentloaded' });
 }
 
-const authSelector = '.ym-auth-showcase h1,.ym-auth-showcase h2,.ym-auth-showcase h2 span,.ym-auth-showcase p,.ym-auth-showcase svg,.ym-auth-showcase .ym-auth-privacy,.ym-auth-form h2,.ym-auth-form p,.ym-auth-form label,.ym-auth-form input,.ym-auth-form button,.ym-auth-form button svg';
+const authSelector = '.ym-auth-v2-stage h1,.ym-auth-v2-stage h1 em,.ym-auth-v2-stage-body > p,.ym-auth-v2-stage-footer > span,.ym-auth-v2-heading h2,.ym-auth-v2-heading p,.ym-auth-v2-form-side .ym-auth-v2-field,.ym-auth-v2-form-side .ym-auth-v2-field input,.ym-auth-v2-modes button,.ym-auth-v2-submit';
 const landingSelector = '.ym-studio-landing h1,.ym-studio-landing h1 span,.ym-studio-landing h1 + p,.ym-studio-landing .text-gradient,.ym-studio-landing .text-gradient-amber,.ym-studio-landing .btn-primary';
 const footerSelector = '.ym-studio-landing footer p,.ym-studio-landing footer a,.ym-studio-landing footer span,.ym-studio-landing footer small';
 const browser = await chromium.launch({ headless: true, ...(process.env.YM3_CHROMIUM_EXECUTABLE ? { executablePath: process.env.YM3_CHROMIUM_EXECUTABLE } : {}) });
@@ -157,14 +157,14 @@ try {
       results.push(...await sample(page, footerSelector, 'footer/' + name));
       await page.evaluate(() => scrollTo(0, 0));
       await page.locator('.ym-studio-landing nav .btn-primary').click();
-      await page.getByRole('heading', { name: 'Welcome back', exact: true }).waitFor();
+      await page.getByRole('heading', { name: 'Continue your process.', exact: true }).waitFor();
       await stable(page);
       results.push(...await sample(page, authSelector, 'auth/' + name));
-      const primary = page.locator('.ym-auth-form button[type="submit"]');
+      const primary = page.locator('.ym-auth-v2-submit');
       await primary.hover();
-      results.push(...await sample(page, '.ym-auth-form button[type="submit"]', 'auth-hover/' + name));
+      results.push(...await sample(page, '.ym-auth-v2-submit', 'auth-hover/' + name));
       await page.mouse.move(0, 0); await primary.focus();
-      results.push(...await sample(page, '.ym-auth-form button[type="submit"]', 'auth-focus/' + name));
+      results.push(...await sample(page, '.ym-auth-v2-submit', 'auth-focus/' + name));
       if (process.env.YM3_CONTRAST_SHOTS === '1' && palette === 'craftylabs-studio') {
         await page.screenshot({ path: `${output}/auth-${mode}-${width}.png`, fullPage: true });
       }

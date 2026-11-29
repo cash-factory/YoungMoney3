@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { TrendingUp, Mail, Lock, User, Eye, EyeOff, AlertCircle, Loader2, BarChart3, Users, BookOpen, Sparkles, Shield, ArrowLeft } from 'lucide-react';
+import { Mail, Lock, User, Eye, EyeOff, AlertCircle, Loader2, Shield, ShieldCheck, ArrowLeft, ArrowRight, CircleCheck, KeyRound, Check, ArrowUpRight } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { useAuth } from '@/context/AuthContext';
 import { ColorPaletteControl } from '@/components/ColorPaletteControl';
 import { UsernameField } from '@/components/UsernameField';
 import {validUsername} from '@/lib/username';
+import './AuthPage.css';
 
 export function AuthPage({ onBack }: { onBack?: () => void }) {
   const { signIn, signUp } = useAuth();
@@ -58,8 +59,12 @@ export function AuthPage({ onBack }: { onBack?: () => void }) {
       const { error } = await signUp(email.trim(), password, displayName.trim(), inviteCode.trim(), username.trim().toLowerCase());
       if (error) {
         setError(error);
-        setLoading(false);
+      } else {
+        setSuccess('Registration submitted. If email confirmation is required, follow the instructions sent to your inbox.');
+        setPassword('');
+        setInviteCode('');
       }
+      setLoading(false);
     } else {
       const { error } = await signIn(email.trim(), password);
       if (error) {
@@ -69,214 +74,117 @@ export function AuthPage({ onBack }: { onBack?: () => void }) {
     }
   };
 
-  const features = [
-    { icon: BarChart3, title: 'Deep Analytics', desc: 'Track every dimension of your trading performance' },
-    { icon: Users, title: 'Private Workspace', desc: 'Keep your own trades, notes and reflections together' },
-    { icon: BookOpen, title: 'Structured Journaling', desc: 'Trade notes, checklists, reviews and mood tracking' },
-    { icon: Sparkles, title: 'Pattern Insights', desc: 'Rule-based observations from your trading history' },
-  ];
+
+  const changeMode = (next: 'signin' | 'signup' | 'recover') => {
+    if (loading || next === mode) return;
+    setMode(next);
+    setError(null);
+    setSuccess('');
+    setPassword('');
+    setConfirmPassword('');
+    setRecoveryCode('');
+    setShowPassword(false);
+  };
+  const copy = mode === 'signin'
+    ? { eyebrow: 'WELCOME BACK / 01', headline: 'Continue your process.', description: 'Your plans, executions, and reflections are ready where you left them.' }
+    : mode === 'signup'
+    ? { eyebrow: 'NEW WORKSPACE / 02', headline: 'Build your trading record.', description: 'Join a private space built around the decisions behind every trade.' }
+    : { eyebrow: 'ACCOUNT RECOVERY / 03', headline: 'Restore your access.', description: 'Enter the one-time recovery code supplied by your workspace administrator.' };
+  const passwordMin = mode === 'recover' ? 12 : 8;
 
   return (
-    <div className="min-h-screen flex">
-      {/* Left showcase panel */}
-      <div className="ym-auth-showcase hidden lg:flex lg:w-1/2 relative overflow-hidden">
-        <img src="/assets/page-art/journal.svg" className="ym-auth-showcase-art" alt="" aria-hidden="true" width="1200" height="680" loading="lazy" />
-        <div className="absolute inset-0 opacity-[0.07]" style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
-        }} />
-        <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-orange-400/20 blur-3xl animate-float-slow" />
-        <div className="absolute bottom-0 -left-32 w-96 h-96 rounded-full bg-amber-500/15 blur-3xl animate-drift" />
-        <div className="absolute top-1/2 left-1/2 w-80 h-80 rounded-full bg-red-500/10 blur-3xl animate-pulse-glow" />
-
-        <div className="relative z-10 flex flex-col justify-between p-12 xl:p-16 text-white">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20">
-              <TrendingUp size={28} />
+    <main className="ym-auth-v2">
+      <aside className="ym-auth-v2-stage" aria-label="Introducing YoungMoney FX">
+        <div className="ym-auth-v2-stage-header">
+          <span className="ym-auth-v2-wordmark"><BrandLogo /><span><b>YOUNGMONEY</b><small>FX / TRADING JOURNAL</small></span></span>
+          <span className="ym-auth-v2-stage-badge">PRIVATE WORKSPACE <span aria-hidden="true">●</span></span>
+        </div>
+        <div className="ym-auth-v2-stage-body">
+          <span className="ym-auth-v2-eyebrow"><i aria-hidden="true" /> THE WORK BEHIND THE TRADE</span>
+          <h1>Process is <em>your edge.</em></h1>
+          <p>One connected space to define a trade, preserve what happened, and turn experience into a better next decision.</p>
+          <div className="ym-auth-v2-study">
+            <div className="ym-auth-v2-study-head"><span><i aria-hidden="true"/> DECISION / 001</span><span>ILLUSTRATIVE EXAMPLE</span></div>
+            <div className="ym-auth-v2-study-chart" aria-hidden="true">
+              <svg viewBox="0 0 520 180" preserveAspectRatio="none" fill="none">
+                <path d="M0 45H520M0 90H520M0 135H520M75 0V180M170 0V180M265 0V180M360 0V180M455 0V180" stroke="currentColor" strokeOpacity=".11" />
+                <path d="M12 141L48 131L81 140L125 108L170 121L207 87L250 99L285 78L326 92L373 56L404 65L446 31L492 42L510 27" stroke="#fa274e" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"/>
+                <path d="M12 141L48 131L81 140L125 108L170 121L207 87L250 99L285 78L326 92L373 56L404 65L446 31L492 42L510 27V180H12Z" fill="#fa274e" fillOpacity=".06"/>
+                <path d="M12 45H510" stroke="#9cdcc4" strokeWidth="1" strokeDasharray="5 6"/>
+                <circle cx="510" cy="27" r="5" fill="#fa274e"/>
+              </svg>
+              <div><span>PLAN</span><span>CAPTURE</span><span>REVIEW</span></div>
             </div>
-            <div>
-              <h1 className="text-xl font-bold tracking-tight">Young-Money-Fx</h1>
-              <p className="ym-auth-privacy text-xs">Accountability, not competition</p>
+            <div className="ym-auth-v2-study-steps">
+              <div><span>01 / INTENTION</span><strong>Define the idea.</strong></div>
+              <div><span>02 / EVIDENCE</span><strong>Preserve the facts.</strong></div>
+              <div><span>03 / REFLECTION</span><strong>Refine the process.</strong></div>
             </div>
-          </div>
-
-          <div className="max-w-md">
-            <h2 className="text-4xl xl:text-5xl font-extrabold tracking-tight leading-[1.1]">
-              Trade with<br />
-              <span className="ym-auth-accent">radical honesty.</span>
-            </h2>
-            <p className="ym-auth-description mt-4 text-base leading-relaxed">
-              A private trading journal to log every trade, review every decision,
-              and build a consistent process without sharing your records.
-            </p>
-
-            <div className="mt-10 grid grid-cols-2 gap-4">
-              {features.map(f => (
-                <div key={f.title} className="p-4 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-colors">
-                  <f.icon size={20} className="ym-auth-accent mb-2" />
-                  <p className="text-sm font-semibold">{f.title}</p>
-                  <p className="ym-auth-feature-description text-xs mt-0.5 leading-snug">{f.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 ym-auth-privacy text-xs">
-            <Shield size={14} />
-            Your trading journal is private to your account.
           </div>
         </div>
-      </div>
+        <footer className="ym-auth-v2-stage-footer">
+          <span><ShieldCheck size={15} aria-hidden="true"/> Your records are private to your account.</span>
+          <span>PROCESS <i aria-hidden="true">↗</i> PRECISION <i aria-hidden="true">↗</i> GROWTH</span>
+        </footer>
+      </aside>
 
-      {/* Right auth form */}
-      <div className="ym-auth-form flex-1 flex items-center justify-center p-5 sm:p-8 bg-primary relative overflow-hidden">
-        <img src="/assets/page-art/sign-in.svg" className="ym-auth-form-art" alt="" aria-hidden="true" width="900" height="1200" />
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/4 right-1/4 w-64 h-64 rounded-full bg-orange-500/5 blur-3xl" />
-          <div className="absolute bottom-1/4 left-1/4 w-64 h-64 rounded-full bg-amber-500/5 blur-3xl" />
+      <section className="ym-auth-v2-form-side" aria-labelledby="ym-auth-title">
+        <div className="ym-auth-v2-toolbar">
+          {onBack ? <button type="button" onClick={onBack} className="ym-auth-v2-back"><ArrowLeft size={16} /> Back to YM-FX</button> : <span>YM-FX / MEMBER ACCESS</span>}
+          <ColorPaletteControl compact />
         </div>
-
-        <div className="relative z-10 w-full max-w-md">
-          <div className="mb-4 flex justify-end"><ColorPaletteControl compact /></div>
-          {onBack && (
-            <button onClick={onBack} className="btn-ghost mb-6 -ml-2 text-sm">
-              <ArrowLeft size={16} /> Back to home
-            </button>
-          )}
-
-          <div className="lg:hidden text-center mb-8">
-            <BrandLogo />
-            <h1 className="text-xl font-bold tracking-tight">Young-Money-Fx</h1>
+        <div className="ym-auth-v2-form-shell">
+          <div className="ym-auth-v2-mobile-brand"><BrandLogo /><b>YOUNGMONEY <span>FX</span></b></div>
+          <div className="ym-auth-v2-heading">
+            <span>{copy.eyebrow}</span>
+            <h2 id="ym-auth-title">{copy.headline}</h2>
+            <p>{copy.description}</p>
           </div>
-
-          <div className="mb-8">
-            <h2 className="text-2xl font-bold tracking-tight">
-              {mode === 'signin' ? 'Welcome back' : mode === 'signup' ? 'Create your account' : 'Recover your account'}
-            </h2>
-            <p className="text-sm text-muted mt-1">
-              {mode === 'signin'
-                ? 'Sign in with your account email and password. The pilot invite code is only for account creation.'
-                : mode === 'signup' ? 'Start journaling your trades with accountability' : 'Enter the one-time code provided by your workspace administrator.'}
-            </p>
-          </div>
-
-          {mode!=='recover' && <div className="flex gap-1 p-1 rounded-xl bg-secondary mb-6">
-            <button
-              onClick={() => { setMode('signin'); setError(null); }}
-              className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition-all ${mode === 'signin' ? 'bg-card text-primary shadow-sm' : 'text-muted hover:text-secondary'}`}
-            >
-              Sign In
-            </button>
-            <button
-              onClick={() => { setMode('signup'); setError(null); }}
-              className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition-all ${mode === 'signup' ? 'bg-card text-primary shadow-sm' : 'text-muted hover:text-secondary'}`}
-            >
-              Create Account
-            </button>
+          {mode !== 'recover' && <div className="ym-auth-v2-modes" aria-label="Account access">
+            <button type="button" className={mode === 'signin' ? 'is-active' : ''} aria-pressed={mode === 'signin'} onClick={() => changeMode('signin')}>Sign in</button>
+            <button type="button" className={mode === 'signup' ? 'is-active' : ''} aria-pressed={mode === 'signup'} onClick={() => changeMode('signup')}>Create account</button>
           </div>}
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {mode === 'signup' && (
-              <div>
-                <label className="block text-xs font-semibold text-secondary mb-1.5 uppercase tracking-wide">Display Name</label>
-                <div className="relative">
-                  <User size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
-                  <input
-                    className="input-field pl-10"
-                    placeholder="Your trader name"
-                    value={displayName}
-                    onChange={e => setDisplayName(e.target.value)}
-                    autoComplete="name"
-                  />
-                </div>
-              </div>
-            )}
-
-            {mode === 'signup' && <UsernameField id="signup-username" value={username} onChange={setUsername} label="Unique username" />}
-
-            {mode === 'signup' && (
-              <div>
-                <label className="block text-xs font-semibold text-secondary mb-1.5 uppercase tracking-wide">Pilot Invite Code</label>
-                <div className="relative">
-                  <Shield size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
-                  <input
-                    className="input-field pl-10"
-                    value={inviteCode}
-                    onChange={e => setInviteCode(e.target.value)}
-                    autoComplete="off"
-                    required
-                  />
-                </div>
-                <p className="mt-1 text-xs text-muted">Ask the workspace owner for the private pilot code.</p>
-              </div>
-            )}
-
-            <div>
-              <label className="block text-xs font-semibold text-secondary mb-1.5 uppercase tracking-wide">Email</label>
-              <div className="relative">
-                <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
-                <input
-                  type="email"
-                  className="input-field pl-10"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  autoComplete="email"
-                  required
-                />
-              </div>
-            </div>
-
-            {mode==='recover' && <label className="block text-xs font-semibold text-secondary">One-time recovery code<input className="input-field mt-1.5" value={recoveryCode} onChange={e=>setRecoveryCode(e.target.value)} autoComplete="off" placeholder="Enter the code provided by your administrator" required /></label>}
-            <div>
-              <label className="block text-xs font-semibold text-secondary mb-1.5 uppercase tracking-wide">{mode==='recover'?'New password':'Password'}</label>
-              <div className="relative">
-                <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  className="input-field pl-10 pr-10"
-                  placeholder="••••••••"
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
-                  autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(s => !s)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-secondary transition-colors"
-                >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
-              </div>
-            </div>
-
-            {mode==='recover' && <label className="block text-xs font-semibold text-secondary">Confirm new password<input type="password" className="input-field mt-1.5" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} autoComplete="new-password" required /></label>}
-            {success && <p role="status" className="rounded-lg border border-themed bg-secondary p-3 text-sm text-secondary">{success}</p>}
-            {error && (
-              <div className="flex items-center gap-2 p-3 rounded-lg bg-error-500/10 border border-error-500/20 text-sm text-error-500 animate-slide-up">
-                <AlertCircle size={16} className="flex-shrink-0" />
-                {error}
-              </div>
-            )}
-
-            <button type="submit" disabled={loading} className="btn-primary w-full justify-center py-2.5">
-              {loading ? <><Loader2 size={18} className="animate-spin" /> Please wait...</> : mode === 'signin' ? 'Sign In' : mode === 'signup' ? 'Create Account' : 'Reset password'}
+          <form className="ym-auth-v2-fields" onSubmit={handleSubmit}>
+            {mode === 'signup' && <>
+              <label htmlFor="ym-auth-display" className="ym-auth-v2-field">Display name
+                <span className="ym-auth-v2-field-inner"><User size={17} aria-hidden="true" /><input id="ym-auth-display" type="text" placeholder="Name shown in your journal" value={displayName} onChange={e => setDisplayName(e.target.value)} autoComplete="name" required maxLength={100}/></span>
+              </label>
+              <UsernameField id="signup-username" value={username} onChange={setUsername} label="Unique username" />
+              <label htmlFor="ym-auth-invite" className="ym-auth-v2-field">Private pilot invite code
+                <span className="ym-auth-v2-field-inner"><KeyRound size={17} aria-hidden="true"/><input id="ym-auth-invite" type="text" value={inviteCode} onChange={e => setInviteCode(e.target.value)} placeholder="Code from the workspace owner" autoComplete="off" required/></span>
+                <small>YM-FX is currently invite-only.</small>
+              </label>
+            </>}
+            <label htmlFor="ym-auth-email" className="ym-auth-v2-field">Email address
+              <span className="ym-auth-v2-field-inner"><Mail size={17} aria-hidden="true" /><input id="ym-auth-email" type="email" placeholder="you@example.com" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" required /></span>
+            </label>
+            {mode === 'recover' && <label htmlFor="ym-auth-code" className="ym-auth-v2-field">One-time recovery code
+              <span className="ym-auth-v2-field-inner"><KeyRound size={17} aria-hidden="true"/><input id="ym-auth-code" type="text" value={recoveryCode} onChange={e => setRecoveryCode(e.target.value)} placeholder="Administrator-issued code" autoComplete="off" required /></span>
+            </label>}
+            <label htmlFor="ym-auth-password" className="ym-auth-v2-field">{mode === 'recover' ? 'New password' : 'Password'}
+              <span className="ym-auth-v2-field-inner"><Lock size={17} aria-hidden="true" />
+                <input id="ym-auth-password" type={showPassword ? 'text' : 'password'} placeholder="Enter your password" value={password} onChange={e => setPassword(e.target.value)} autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} minLength={mode === 'signin' ? undefined : passwordMin} required aria-describedby={mode === 'signin' ? undefined : 'ym-auth-password-hint'} />
+                <button type="button" className="ym-auth-v2-eye" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} onClick={() => setShowPassword(value => !value)}>{showPassword ? <EyeOff size={18}/> : <Eye size={18}/>}</button>
+              </span>
+              {mode !== 'signin' && <small id="ym-auth-password-hint">{password.length >= passwordMin ? <><Check size={12} aria-hidden="true"/> Minimum length met</> : 'Use at least '+passwordMin+' characters.'}</small>}
+            </label>
+            {mode === 'recover' && <label htmlFor="ym-auth-confirm" className="ym-auth-v2-field">Confirm new password
+              <span className="ym-auth-v2-field-inner"><Lock size={17} aria-hidden="true"/><input id="ym-auth-confirm" type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} autoComplete="new-password" required placeholder="Repeat the new password" /></span>
+            </label>}
+            {success && <p role="status" className="ym-auth-v2-status is-success"><CircleCheck size={18} aria-hidden="true"/>{success}</p>}
+            {error && <p role="alert" className="ym-auth-v2-status is-error"><AlertCircle size={18} aria-hidden="true"/>{error}</p>}
+            <button type="submit" className="ym-auth-v2-submit" disabled={loading}>
+              {loading ? <><Loader2 size={17} className="animate-spin" aria-hidden="true"/> Verifying…</> : <>{mode === 'signin' ? 'Enter your workspace' : mode === 'signup' ? 'Create my account' : 'Reset my password'} <ArrowRight size={19} aria-hidden="true"/></>}
             </button>
           </form>
-
-          {mode==='signin' && <button type="button" onClick={()=>{setMode('recover');setError(null);setSuccess('');setPassword('');}} className="mt-4 block w-full text-center text-xs font-semibold text-orange-500 hover:underline">Have a recovery code?</button>}
-          <p className="text-xs text-muted text-center mt-5">
-            {mode === 'signin' ? "Don't have an account? " : mode==='signup' ? 'Already have an account? ' : 'Ready to sign in? '}
-            <button
-              onClick={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setError(null); setSuccess(''); setPassword(''); }}
-              className="text-orange-500 hover:underline font-medium"
-            >
-              {mode === 'signin' ? 'Sign up' : 'Sign in'}
-            </button>
-          </p>
+          {mode === 'signin' && <button type="button" className="ym-auth-v2-secondary" onClick={() => changeMode('recover')}>Have a recovery code? <ArrowUpRight size={15}/></button>}
+          {mode === 'recover' && <button type="button" className="ym-auth-v2-secondary" onClick={() => changeMode('signin')}><ArrowLeft size={15}/> Back to sign in</button>}
+          {mode === 'signup' && <p className="ym-auth-v2-account-switch">Already a member? <button type="button" onClick={() => changeMode('signin')}>Sign in</button></p>}
+          {mode === 'signin' && <p className="ym-auth-v2-account-switch">New to YM-FX? <button type="button" onClick={() => changeMode('signup')}>Join with an invitation</button></p>}
+          <div className="ym-auth-v2-security"><Shield size={15} aria-hidden="true"/> Protected account access. No trades are placed on this page.</div>
         </div>
-      </div>
-    </div>
+        <div className="ym-auth-v2-footer">YOUNGMONEY FX <span>/</span> THE WORK BEHIND THE TRADE</div>
+      </section>
+    </main>
   );
 }

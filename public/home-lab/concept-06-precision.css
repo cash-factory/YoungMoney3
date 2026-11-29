@@ -1,0 +1,172 @@
+/* YM-FX public homepage 06.9 — small guided interaction refinements.
+   The Shift's copy/layout and all broker records are unchanged. */
+
+/* One continuous grid across The Shift; the effect is strictly behind content. */
+.concept-living .living-manifesto {
+  background:transparent;
+  isolation:isolate;
+}
+.concept-living .living-manifesto > .living-shift-shell {
+  position:relative;
+  z-index:1;
+}
+.concept-living .living-manifesto > .living-grid-glow {
+  position:absolute !important;
+  inset:0;
+  z-index:0 !important;
+  pointer-events:none;
+}
+.concept-living .living-manifesto[data-grid-glow="on"] > .living-grid-glow {
+  opacity:.6;
+}
+.concept-living .living-grid-glow {
+  background-size:40px 40px,40px 40px,100% 100%;
+}
+
+/* Bigger hero bull, still embedded in and clipped to the existing copy region.
+   It never becomes a foreground element or reduces headline legibility. */
+@media(min-width:1081px) {
+  .concept-living .living-hero-copy > .living-bull-backdrop {
+    width:137%;
+    height:133%;
+    top:-20%;
+    left:-13%;
+    object-position:94% 47%;
+    --bull-opacity:.36;
+  }
+  .concept-living[data-living-theme="light"] .living-hero-copy > .living-bull-backdrop {
+    --bull-opacity:.19;
+  }
+}
+@media(min-width:651px) and (max-width:1080px) {
+  .concept-living .living-hero-copy > .living-bull-backdrop {
+    width:116%;
+    height:120%;
+    top:-15%;
+    right:-3%;
+    --bull-opacity:.25;
+  }
+}
+@media(max-width:650px) {
+  .concept-living .living-hero-copy > .living-bull-backdrop {
+    width:107%;
+    height:103%;
+    top:-5%;
+    right:-10%;
+    --bull-opacity:.17;
+  }
+}
+/* A roomier measured ribbon; the JS loop naturally recalculates phrase width. */
+.concept-living .living-slanted-group {
+  gap:clamp(25px,2.9vw,49px);
+  padding-inline:clamp(23px,2.7vw,45px);
+}
+.concept-living .living-slanted-group > i {
+  width:22px;
+}
+@media(max-width:700px) {
+  .concept-living .living-slanted-group {
+    gap:23px;
+    padding-inline:22px;
+  }
+}
+/* Exactly one circular 3.5s progress system: no unrelated orbit rotations.
+   The SVG indicator is synchronized with the actual pauseable JS deadline. */
+.concept-living .living-process-art {
+  isolation:isolate;
+}
+.concept-living .living-process-art .living-art-ring {
+  animation:none !important;
+}
+.concept-living .living-process-art .living-art-ring::before,
+.concept-living .living-process-art .living-art-ring::after {
+  display:none;
+}
+.concept-living .living-tour-svg {
+  position:absolute;
+  z-index:2;
+  display:block;
+  width:min(270px,76%);
+  height:auto;
+  max-height:92%;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  overflow:visible;
+  pointer-events:none;
+  color:var(--living-coral);
+}
+.concept-living .living-tour-svg .living-tour-track {
+  fill:none;
+  stroke:color-mix(in srgb,var(--accent) 19%,var(--line));
+  stroke-width:1.5;
+}
+.concept-living .living-tour-svg .living-tour-progress {
+  fill:none;
+  stroke:#ff3155;
+  stroke-width:2.25;
+  stroke-linecap:round;
+  transform:rotate(-90deg);
+  transform-origin:120px 120px;
+  transition:none;
+}
+.concept-living .living-tour-svg .living-tour-marker {
+  transform-origin:120px 120px;
+  transition:none;
+}
+.concept-living .living-tour-svg .living-tour-marker > circle {
+  fill:#ff3155;
+  stroke:var(--panel);
+  stroke-width:2;
+  filter:drop-shadow(0 0 5px rgba(255,49,85,.38));
+}
+.concept-living .living-art-core {
+  z-index:3;
+}
+.concept-living .living-method[data-living-auto-state="complete"] .living-tour-progress {
+  stroke:#9adbbd;
+}
+.concept-living .living-method[data-living-auto-state="complete"] .living-tour-marker > circle {
+  fill:#9adbbd;
+}
+@media(max-width:760px) {
+  .concept-living .living-tour-svg {
+    width:min(225px,78%);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .concept-living .living-tour-svg :is(.living-tour-progress,.living-tour-marker) {
+    transition:none !important;
+  }
+}
+/* Language of the terminal: entry / stop / target / R:R are never all white.
+   Semantics supplement existing textual labels and do not rely only on color. */
+.concept-living[data-living-theme="dark"] .chart-shell-living .chart-detail-row > div:nth-child(1) strong {
+  color:#b2dbe4;
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living .chart-detail-row > div:nth-child(2) strong {
+  color:#f39eaf;
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living .chart-detail-row > div:nth-child(3) strong {
+  color:#9ce0be;
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living .chart-detail-row > div:nth-child(4) strong {
+  color:#edd5a7;
+}
+.concept-living[data-living-theme="dark"] .chart-shell-living .chart-detail-row > div:nth-child(1) .chart-detail-label {color:#aac8d4;opacity:1;}
+.concept-living[data-living-theme="dark"] .chart-shell-living .chart-detail-row > div:nth-child(2) .chart-detail-label {color:#dda1b0;opacity:1;}
+.concept-living[data-living-theme="dark"] .chart-shell-living .chart-detail-row > div:nth-child(3) .chart-detail-label {color:#91cbb1;opacity:1;}
+.concept-living[data-living-theme="dark"] .chart-shell-living .chart-detail-row > div:nth-child(4) .chart-detail-label {color:#d5c4a1;opacity:1;}
+.concept-living[data-living-theme="dark"] .chart-shell-living .chart-note strong {color:#f2e9e9;}
+.concept-living[data-living-theme="dark"] .chart-shell-living .chart-note p {color:#b4c4cb;opacity:1;}
+.concept-living[data-living-theme="dark"] .chart-shell-living .chart-note-index {color:#bbd0dc;}
+.concept-living[data-living-theme="dark"] .chart-shell-living .chart-disclaimer {color:#bbc6cc;opacity:.84;}
+.concept-living[data-living-theme="light"] .chart-shell-living .chart-detail-row > div:nth-child(1) strong {color:#285c73;}
+.concept-living[data-living-theme="light"] .chart-shell-living .chart-detail-row > div:nth-child(2) strong {color:#9d2d48;}
+.concept-living[data-living-theme="light"] .chart-shell-living .chart-detail-row > div:nth-child(3) strong {color:#217660;}
+.concept-living[data-living-theme="light"] .chart-shell-living .chart-detail-row > div:nth-child(4) strong {color:#735525;}
+@media(forced-colors:active) {
+  .concept-living .living-tour-progress,
+  .concept-living .living-tour-track {stroke:CanvasText !important;}
+  .concept-living .living-tour-marker > circle {fill:Highlight !important;}
+}

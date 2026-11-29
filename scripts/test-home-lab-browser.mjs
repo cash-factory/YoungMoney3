@@ -344,10 +344,10 @@ try {
   assert.equal(await motion.locator('.living-pointer-dot').count(), 1,
     'The ring has one red centre dot');
   await motion.waitForFunction(()=>document.querySelector('.living-hero')?.dataset.gridGlow==='on');
-  assert.equal(await motion.locator('.living-grid-glow').count(),5,
-    'Red glow is constructed behind sections other than The Shift');
-  assert.equal(await motion.locator('.living-manifesto > .living-grid-glow').count(),0,
-    'The approved Shift section remains unchanged by pointer glow');
+  assert.equal(await motion.locator('.living-grid-glow').count(),6,
+    'One background-only red grid glow is constructed for every narrative section');
+  assert.equal(await motion.locator('.living-manifesto > .living-grid-glow').count(),1,
+    'The Shift shares the same underlying ambient grid without changing its content');
   assert.ok(await motion.locator('.living-hero > .living-grid-glow').evaluate(el=>{
     const style=getComputedStyle(el);
     return style.position==='absolute' && style.pointerEvents==='none' && style.zIndex==='0';
@@ -359,6 +359,12 @@ try {
   assert.equal(await motionMethod.getAttribute('data-living-auto-state'),'offscreen',
     'The walkthrough must not run while its panel is offscreen');
   await motion.locator('.living-method-panel').scrollIntoViewIfNeeded();
+  assert.equal(await motion.locator('.living-tour-progress').count(),1,
+    'The guided walkthrough has exactly one circular progress stroke');
+  assert.equal(await motion.locator('.living-tour-marker').count(),1,
+    'One dot travels around the circular timeline');
+  assert.equal(await motion.locator('.living-tour-progress').getAttribute('pathLength'),'100',
+    'Arc progress is normalized to a measurable full turn');
   assert.ok(await motion.locator('.living-method-steps').evaluate(el=>{
     const steps=[...el.querySelectorAll('button[data-living-phase]')];
     return steps.length===4 && Math.abs(steps[0].getBoundingClientRect().top-steps[3].getBoundingClientRect().top)<5;
@@ -367,6 +373,16 @@ try {
   await motion.waitForFunction(()=>
     document.querySelector('.living-method')?.dataset.livingAutoState==='playing',
     null,{timeout:6500});
+  assert.ok(await motion.locator('.living-tour-progress').evaluate(el=>
+    Math.abs(parseFloat(getComputedStyle(el).transitionDuration)-3.5)<.15),
+    'A full guided stage takes 3.5 seconds, synchronized to the ring loader');
+  const beforeArc=await motion.locator('.living-tour-progress').evaluate(el=>
+    parseFloat(getComputedStyle(el).strokeDashoffset));
+  await motion.waitForTimeout(300);
+  const afterArc=await motion.locator('.living-tour-progress').evaluate(el=>
+    parseFloat(getComputedStyle(el).strokeDashoffset));
+  assert.ok(afterArc < beforeArc,
+    'Thin circular progress fills continuously while the guide is playing');
   assert.equal(await motion.locator('[data-living-cycle-status]').innerText(),
     'AUTO · READ AT YOUR PACE');
   await motion.locator('.living-method-grid').hover();

@@ -2,7 +2,7 @@
    This is decorative and never intercepts controls or modifies chart data. */
 (() => {
   'use strict';
-  const selectors = '.living-hero, .living-method, .living-evidence, .living-platform, .living-outro';
+  const selectors = '.living-hero, .living-manifesto, .living-method, .living-evidence, .living-platform, .living-outro';
   function mount() {
     const host = document.querySelector('.concept-living');
     if (!host) return;
