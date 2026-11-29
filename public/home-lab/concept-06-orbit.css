@@ -609,3 +609,49 @@
   .concept-living .connector-orbit-lifecycle,
   .concept-living .connector-orbit-accounts{background:Canvas;border:1px solid CanvasText;}
 }
+
+/* The inherited reduced-motion rule removes transforms from all .connector-glass
+   elements. Restore *static* orbital positioning with zero transitions. A
+   no-motion layout must still be usable and must never shift a card offscreen. */
+@media(prefers-reduced-motion:reduce) {
+  .concept-living .connector-orbit-card.connector-glass[data-slot="0"] {
+    transform:translate(-50%,-50%) translate3d(0,0,70px) rotateY(0deg) scale(1)!important;
+  }
+  .concept-living .connector-orbit-card.connector-glass[data-slot="-1"] {
+    transform:translate(-50%,-50%) translate3d(-82%,20px,0) rotateY(22deg) scale(.79)!important;
+  }
+  .concept-living .connector-orbit-card.connector-glass[data-slot="1"] {
+    transform:translate(-50%,-50%) translate3d(82%,20px,0) rotateY(-22deg) scale(.79)!important;
+  }
+  .concept-living .connector-orbit-card.connector-glass[data-slot="-2"] {
+    transform:translate(-50%,-50%) translate3d(-140%,35px,-100px) rotateY(36deg) scale(.61)!important;
+  }
+  .concept-living .connector-orbit-card.connector-glass[data-slot="2"] {
+    transform:translate(-50%,-50%) translate3d(140%,35px,-100px) rotateY(-36deg) scale(.61)!important;
+  }
+}
+@media(max-width:1100px) and (prefers-reduced-motion:reduce) {
+  .concept-living .connector-orbit-card.connector-glass[data-slot="-1"] {
+    transform:translate(-50%,-50%) translate3d(-75%,18px,-30px) rotateY(23deg) scale(.76)!important;
+  }
+  .concept-living .connector-orbit-card.connector-glass[data-slot="1"] {
+    transform:translate(-50%,-50%) translate3d(75%,18px,-30px) rotateY(-23deg) scale(.76)!important;
+  }
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce) {
+  .concept-living .connector-orbit-card.connector-glass[data-slot="0"] {
+    transform:translate(-50%,-50%) translate3d(0,0,50px) rotateY(0deg) scale(1)!important;
+  }
+  .concept-living .connector-orbit-card.connector-glass[data-slot="-1"] {
+    transform:translate(-50%,-50%) translate3d(-70%,19px,-40px) rotateY(25deg) scale(.73)!important;
+  }
+  .concept-living .connector-orbit-card.connector-glass[data-slot="1"] {
+    transform:translate(-50%,-50%) translate3d(70%,19px,-40px) rotateY(-25deg) scale(.73)!important;
+  }
+  .concept-living .connector-orbit-card.connector-glass[data-slot="-2"] {
+    transform:translate(-50%,-50%) translate3d(-115%,25px,-130px) rotateY(33deg) scale(.56)!important;
+  }
+  .concept-living .connector-orbit-card.connector-glass[data-slot="2"] {
+    transform:translate(-50%,-50%) translate3d(115%,25px,-130px) rotateY(-33deg) scale(.56)!important;
+  }
+}
