@@ -181,11 +181,19 @@ try {
               core.bottom<=journal.top+30 &&
               journal.bottom<=recovery.top+20
             ),
-            recoveryInside:recovery.bottom<=box.bottom+10
+            recoveryInside:recovery.bottom<=box.bottom+10,
+            measurements:{
+              source:[Math.round(source.top-box.top),Math.round(source.bottom-box.top)],
+              core:[Math.round(core.top-box.top),Math.round(core.bottom-box.top)],
+              journal:[Math.round(journal.top-box.top),Math.round(journal.bottom-box.top)],
+              recovery:[Math.round(recovery.top-box.top),Math.round(recovery.bottom-box.top)],
+              sceneHeight:Math.round(box.height),
+              sceneWidth:Math.round(box.width)
+            }
           };
         });
         assert.ok(layout.cardsWithinWidth && layout.mobileSequence && layout.recoveryInside,
-          'Source, central Connector, evidence archive and recovery are spatially readable at '+width);
+          'Source, Connector, evidence archive and recovery must not overlap at '+width+': '+JSON.stringify(layout));
         const play=connector.locator('[data-trace-play]');
         await play.click();
         assert.equal(await play.getAttribute('aria-pressed'),'true','Guided Connector playback starts on demand');
