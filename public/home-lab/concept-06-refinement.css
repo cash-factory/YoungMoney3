@@ -162,6 +162,17 @@
 .concept-living[data-living-theme="light"] .chart-shell-living .living-recent-trade.is-current {
   background: #28151e;
 }
+/* The recent trade cards remain dark even in light mode: give their small
+   labels and semantic P&L their own high-contrast local palette. */
+.concept-living[data-living-theme="light"] .chart-shell-living .living-recent-trade :is(small, .living-recent-sub) {
+  color: #d0c0c8;
+}
+.concept-living[data-living-theme="light"] .chart-shell-living .living-recent-value b:not(.negative) {
+  color: #89e2bb;
+}
+.concept-living[data-living-theme="light"] .chart-shell-living .living-recent-value b.negative {
+  color: #ff91a5;
+}
 
 /* Width-aware marquee: each complete phrase sequence is repeated enough
    to cover ultrawide displays; travel equals exactly one phrase width. */
