@@ -448,3 +448,57 @@
   border:2px solid #e60012;border-radius:5px;
   box-shadow:0 5px 30px rgba(0,0,0,.45);
 }
+
+
+/* Homepage baseline / restored FINELINE grid and cursor illumination.
+   Keep this in the frozen public-home copy, never in the editable Home Lab.
+   The fine grid remains visible without pointer motion; cursor glow is an
+   enhancement for fine-pointer devices only. Both stay behind real content. */
+.concept-living .living-hero::after,
+.concept-living .living-manifesto::before,
+.concept-living .living-method::before,
+.concept-living .living-evidence::before,
+.concept-living .living-platform::before,
+.concept-living .living-outro::before {
+  background-image:
+    linear-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px);
+  background-size:60px 60px;
+  background-position:center top;
+  opacity:1;
+}
+.concept-living[data-living-theme="light"] .living-hero::after,
+.concept-living[data-living-theme="light"] .living-manifesto::before,
+.concept-living[data-living-theme="light"] .living-method::before,
+.concept-living[data-living-theme="light"] .living-evidence::before,
+.concept-living[data-living-theme="light"] .living-platform::before,
+.concept-living[data-living-theme="light"] .living-outro::before {
+  opacity:1;
+  background-image:
+    linear-gradient(rgba(23,27,35,.085) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(23,27,35,.085) 1px,transparent 1px);
+}
+.concept-living .living-grid-glow {
+  background-image:
+    linear-gradient(rgba(247,53,85,.60) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(247,53,85,.60) 1px,transparent 1px),
+    radial-gradient(circle 230px at var(--living-glow-x,50%) var(--living-glow-y,50%),rgba(235,36,69,.19),transparent 76%);
+  background-size:60px 60px,60px 60px,100% 100%;
+  background-position:center top,center top,center;
+  -webkit-mask-image:radial-gradient(circle 210px at var(--living-glow-x,50%) var(--living-glow-y,50%),#000 0%,rgba(0,0,0,.78) 43%,transparent 100%);
+  mask-image:radial-gradient(circle 210px at var(--living-glow-x,50%) var(--living-glow-y,50%),#000 0%,rgba(0,0,0,.78) 43%,transparent 100%);
+  transition:opacity .2s ease;
+}
+.concept-living[data-living-theme="light"] .living-grid-glow {
+  background-image:
+    linear-gradient(rgba(206,27,60,.50) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(206,27,60,.50) 1px,transparent 1px),
+    radial-gradient(circle 230px at var(--living-glow-x,50%) var(--living-glow-y,50%),rgba(215,29,64,.11),transparent 76%);
+}
+.concept-living :is(.living-hero,.living-method,.living-evidence,.living-platform,.living-outro)[data-grid-glow="on"] > .living-grid-glow,
+.concept-living .living-manifesto[data-grid-glow="on"] > .living-grid-glow {
+  opacity:.82;
+}
+@media (prefers-reduced-motion:reduce) {
+  .concept-living .living-grid-glow { transition:none; }
+}

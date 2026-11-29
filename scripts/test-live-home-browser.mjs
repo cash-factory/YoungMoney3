@@ -75,6 +75,49 @@ try {
     assert.deepEqual(errors,[],'No homepage-to-auth runtime errors at '+width);
     await page.close();
   }
+  // The existing reduced-motion screenshots cannot exercise a mouse-led glow.
+  // Cover both the always-visible fine grid and real pointer illumination.
+  const glowPage = await browser.newPage({
+    viewport:{width:1440,height:900}, reducedMotion:'no-preference'
+  });
+  const glowErrors = [];
+  glowPage.on('pageerror', error => glowErrors.push(error.message));
+  await glowPage.route('**/api/me', route => route.fulfill({
+    status:401, contentType:'application/json', body:'{"error":"Unauthenticated"}'
+  }));
+  await glowPage.goto(base+'/', {waitUntil:'domcontentloaded'});
+  const glowFrame = glowPage.frameLocator('iframe[title="YoungMoney FX — Trading journal homepage"]');
+  const hero = glowFrame.locator('.living-hero');
+  await hero.waitFor({timeout:20000});
+  const grid = await hero.evaluate(node => {
+    const style = getComputedStyle(node,'::after');
+    return { opacity:Number(style.opacity), background:style.backgroundImage, size:style.backgroundSize };
+  });
+  assert.ok(grid.opacity >= .95, 'Permanent background grid must be visibly enabled');
+  assert.match(grid.background,/linear-gradient/, 'Permanent background grid must have fineline geometry');
+  assert.match(grid.size,/60px 60px/, 'Permanent background grid keeps deliberate spacing');
+  assert.equal(await glowFrame.locator('.living-grid-glow').count(),6,
+    'Every Living Desk content section receives a decorative glow layer');
+  await hero.hover({position:{x:100,y:120}});
+  await glowFrame.locator('.living-hero[data-grid-glow="on"] > .living-grid-glow').waitFor({timeout:8000});
+  await glowPage.waitForFunction(() => {
+    const frame = document.querySelector('iframe[title="YoungMoney FX — Trading journal homepage"]');
+    const glow = frame?.contentDocument?.querySelector('.living-hero > .living-grid-glow');
+    return glow && Number(frame.contentWindow.getComputedStyle(glow).opacity) >= .78;
+  },null,{timeout:8000});
+  const lit = await glowFrame.locator('.living-hero > .living-grid-glow').evaluate(node => {
+    const style = getComputedStyle(node);
+    return {background:style.backgroundImage,size:style.backgroundSize,display:style.display};
+  });
+  assert.equal(lit.display,'block','Mouse-led glow must not be hidden on fine-pointer desktop');
+  assert.match(lit.background,/radial-gradient/, 'Glow includes a soft red halo');
+  assert.match(lit.size,/60px 60px/, 'Glowing grid must align with the static fine grid');
+  await glowFrame.locator('[data-living-theme-toggle]').click();
+  const lightGrid = await glowFrame.locator('.living-hero').evaluate(node => Number(getComputedStyle(node,'::after').opacity));
+  assert.ok(lightGrid >= .95, 'The fine grid must remain visible in light mode');
+  assert.deepEqual(glowErrors,[],'Grid and glow must not cause browser errors');
+  await glowPage.close();
+
   const classic = await browser.newPage();
   await classic.route('**/api/me', route => route.fulfill({status:401,contentType:'application/json',body:'{"error":"Unauthenticated"}'}));
   await classic.goto(base+'/?homepage=classic',{waitUntil:'domcontentloaded'});
