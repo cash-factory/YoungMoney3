@@ -173,10 +173,10 @@ try {
           const journal=rect('.bridge-journal');
           const core=rect('.bridge-centerpiece');
           const recovery=rect('.bridge-recovery');
-          const mobile=innerWidth<=680;
+          const stacked=innerWidth<=900;
           return {
             cardsWithinWidth:source.left>=box.left-4 && journal.right<=box.right+4,
-            mobileSequence:!mobile||(
+            mobileSequence:!stacked||(
               source.bottom<=core.top-8 &&
               core.bottom<=journal.top-8 &&
               journal.bottom<=recovery.top-8
