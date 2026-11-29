@@ -445,7 +445,19 @@
     linear-gradient(90deg,rgba(213,12,43,.47) 1px,transparent 1px),
     radial-gradient(circle at var(--living-glow-x,50%) var(--living-glow-y,50%),rgba(220,34,69,.09),transparent 180px);
 }
-.concept-living :is(.living-hero,.living-method,.living-evidence,.living-platform,.living-outro) > :not(.living-grid-glow) {
+/* Explicit foreground targets: do not turn .living-ambient or the giant YM
+   outro watermark into in-flow grid children. Both are positioned artwork. */
+.concept-living .living-hero > .living-ambient {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+}
+.concept-living .living-hero > :is(.living-hero-copy,.living-hero-visual),
+.concept-living .living-method > :is(.living-section-heading,.living-method-grid),
+.concept-living .living-evidence > :is(.living-section-heading,.living-story),
+.concept-living .living-platform > :is(.living-section-heading,.living-explorer),
+.concept-living .living-outro > .living-outro-inner {
   position:relative;
   z-index:1;
 }
