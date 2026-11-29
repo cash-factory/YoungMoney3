@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+import { chromium } from 'playwright';
+
+const base = (process.env.YM3_PREVIEW_URL || 'http://127.0.0.1:4173/').replace(/\/$/, '');
+const browser = await chromium.launch({headless:true});
+await mkdir('artifacts/home-lab', {recursive:true});
+try {
+  for (const width of [390, 768, 1440]) {
+    const page = await browser.newPage({
+      viewport:{width,height:900}, reducedMotion:'reduce'
+    });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const response = await page.goto(base+'/', {waitUntil:'domcontentloaded'});
+    assert.equal(response?.status(),200,'Public YM-FX homepage must load');
+    const embedded = page.locator('iframe[title="YoungMoney FX — Trading journal homepage"]');
+    await embedded.waitFor();
+    const frame = page.frameLocator('iframe[title="YoungMoney FX — Trading journal homepage"]');
+    await frame.locator('.concept-living[data-design="06"]').waitFor({timeout:20000});
+    assert.equal(await frame.locator('.lab-toolbar').count(),0,'Design lab controls must not be on the public homepage');
+    assert.equal(await frame.locator('.living-headline').count(),1,'Living Desk is the actual landing design');
+    assert.equal(await frame.locator('.living-bull-backdrop').count(),1,'Rising-bull backdrop must be present');
+    assert.equal(await frame.locator('.living-slanted-ribbon').count(),1,'One slanted ribbon separates the sections');
+    assert.equal(await frame.locator('[data-explorer-area]').count(),18,'18 workspace categories remain accessible');
+    assert.ok(await embedded.evaluate(el=>el.contentDocument.documentElement.scrollWidth<=el.contentWindow.innerWidth+2),
+      'Living Desk must fit the iframe viewport without horizontal overflow');
+    await frame.locator('[data-trade="1"]').click();
+    assert.equal(await frame.locator('[data-trade="1"]').getAttribute('aria-pressed'),'true','Trade preview selector works');
+    assert.match(await frame.locator('.market-svg').getAttribute('aria-label'),/EURUSD/,'Selected chart updates');
+    await frame.locator('[data-living-theme-toggle]').click();
+    assert.equal(await frame.locator('.concept-living').getAttribute('data-living-theme'),'light','Appearance control works');
+    await frame.locator('[data-explorer-area="3"]').click();
+    assert.equal(await frame.locator('[data-explorer-area="3"]').getAttribute('aria-pressed'),'true','Platform area selection works');
+    await page.screenshot({path:`artifacts/home-lab/live-home-${width}.png`,fullPage:false});
+    await frame.locator('.living-main-cta').first().click();
+    await embedded.waitFor({state:'detached',timeout:10000});
+    await page.locator('input[type="email"]').first().waitFor({timeout:15000});
+    assert.deepEqual(errors,[],'No homepage-to-auth runtime errors at '+width);
+    await page.close();
+  }
+  const classic = await browser.newPage();
+  await classic.goto(base+'/?homepage=classic',{waitUntil:'domcontentloaded'});
+  await classic.locator('.ym-studio-landing-nav').waitFor({timeout:15000});
+  assert.equal(await classic.locator('iframe').count(),0,'Classic rollback must render the native old homepage');
+  await classic.close();
+  console.log('Living Desk promoted to staging root: 3 viewport sizes, chart, themes, categories, authentication handoff, classic rollback.');
+} finally {
+  await browser.close();
+}
