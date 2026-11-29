@@ -1,0 +1,47 @@
+.concept-living .tape {color:#f6f2ee;background:#111114;padding-block:clamp(72px,8vw,128px)}
+.concept-living .tape::before {background:radial-gradient(ellipse at 70% 35%,#74223632,transparent 59%)}
+.tape-layout {--red:#ff4b65;--mono:'IBM Plex Mono',monospace;max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.28fr);gap:36px 7%;align-items:center}
+.tape-head h2 {font:500 clamp(58px,6.4vw,104px)/.95 'Space Grotesk',sans-serif;letter-spacing:-.075em;margin:32px 0 22px}
+.tape-head em {font:italic 400 1.12em/.9 'Instrument Serif',Georgia,serif;color:#ff637b;letter-spacing:-.05em}
+.tape-head p,.tape-readout p {font:400 16px/1.6 'DM Sans',sans-serif;color:#c8c4c8;max-width:40ch;margin:0}
+.tape-machine {position:relative;border:1px solid #5b5558;border-radius:18px;padding:clamp(13px,2.1vw,29px);background:linear-gradient(148deg,#39383c,#242327 36%,#1a191d 78%,#323035);box-shadow:inset 0 1px #ffffff26,0 28px 50px #0006,0 3px 0 #0b0b0d;min-width:0}
+.tape-plaque,.tape-controls,.tape-track {display:flex}
+.tape-plaque {align-items:center;justify-content:space-between;margin-bottom:15px;gap:10px}
+.tape-plaque strong {font:700 23px/1 'Space Grotesk',sans-serif;letter-spacing:-.09em;color:#dedbd9}
+.tape-plaque strong span {color:var(--red);margin-inline:2px}
+.tape-plaque > span,.tape-legend,.tape-track,.tape-readout > span {font:500 10px/1.4 var(--mono);letter-spacing:.06em}
+.tape-plaque > span {color:#d2c8ca}
+.tape-window {position:relative;isolation:isolate;container-type:inline-size;aspect-ratio:2.48;overflow:hidden;border:1px solid #575055;border-radius:8px;background:linear-gradient(125deg,#392f35,#100e12 48%,#332329);box-shadow:inset 0 6px 16px #0009}
+.tape-window::after {content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(116deg,transparent 20%,#fff1 36%,transparent 36.4%,#fff1 38%,transparent 55%);z-index:3}
+.tape-ruler {position:absolute;inset:5% 4% auto;height:4px;background:repeating-linear-gradient(90deg,#bbb6 0 1px,transparent 1px 2%);}
+.tape-reel {position:absolute;z-index:1;top:12%;width:29%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#1c1418 0 2px,#3a262b 2.5px 3.5px);border:1px solid #999195;box-shadow:0 5px 10px #000a,inset 0 0 0 3px #b9b3b5}
+.tape-reel-left {left:10%}.tape-reel-right {right:10%}
+.tape-wheel {position:absolute;inset:4%;border-radius:50%;background:conic-gradient(from 15deg,#757278,#e9e4df 16%,#737176 32%,#b9b3ad 54%,#f7f0e8 72%,#706c72 88%,#757278);box-shadow:inset 0 0 0 1px #eee8;mask-image:radial-gradient(circle at 50% 22%,transparent 0 12%,black 13%),radial-gradient(circle at 74% 65%,transparent 0 12%,black 13%),radial-gradient(circle at 26% 65%,transparent 0 12%,black 13%);mask-composite:intersect;transform:rotate(var(--angle,0deg))}
+.tape-reel b {position:absolute;inset:38%;border-radius:50%;border:2px solid #312c30;background:radial-gradient(circle,#171517 0 18%,#d4ceca 20% 24%,#807980 40%,#403c40 60%,#aba5a2 63%);box-shadow:0 2px 3px #0009}
+
+.tape-guide {position:absolute;left:23%;right:23%;bottom:17%;height:2px;background:var(--red);box-shadow:0 0 9px #ff365a}
+.tape-guide::before,.tape-guide::after {content:'';position:absolute;width:22%;height:2px;background:#f26074;bottom:0}
+.tape-guide::before {right:100%;transform:rotate(53deg);transform-origin:right}
+.tape-guide::after {left:100%;transform:rotate(-53deg);transform-origin:left}
+.tape-headblock {position:absolute;left:46%;width:8%;bottom:12%;height:11%;border:1px solid #958c90;border-radius:4px;background:linear-gradient(#a59da0,#373236 45%,#201f22);box-shadow:0 3px 5px #0009}
+.tape-legend {position:absolute;bottom:4%;color:#c3babb;font-size:clamp(8px,1.5cqw,11px)}.tape-legend:nth-last-child(2){left:5%}.tape-legend:last-child{right:5%}
+.tape-track {margin:13px 0 18px;align-items:stretch;background:#110f12;border:1px solid #50444b;border-radius:4px;color:#f9c9d1;overflow:hidden}
+.tape-track span {flex:1;padding:10px 4px;text-align:center;align-content:center;border-right:1px solid #ffffff18;letter-spacing:0}
+.tape-track span:last-child {border-right:0}
+.tape[data-stage="1"] {--angle:74deg}.tape[data-stage="2"] {--angle:235deg}.tape[data-stage="3"] {--angle:308deg}
+.tape[data-stage="1"] .tape-guide {background:linear-gradient(90deg,var(--red) 35%,transparent 35% 65%,var(--red) 65%);box-shadow:none}
+.tape[data-stage="1"] .tape-track span:nth-child(3),.tape[data-stage="2"] .tape-track span:nth-child(3),.tape[data-stage="3"] .tape-track span:nth-child(3){background:repeating-linear-gradient(-45deg,#5c424933 0 3px,transparent 3px 8px);color:#efe1d8}
+.tape-controls {gap:5px}
+.tape-controls button {flex:1;min-width:0;min-height:45px;border:1px solid #615d62;border-bottom:3px solid #100f12;border-radius:5px;background:linear-gradient(#4a464c,#302d32);box-shadow:0 2px 2px #0008,inset 0 1px #fff2;color:#efe9eb;font:550 clamp(11px,1.15vw,15px)/1.15 'DM Sans',sans-serif;cursor:pointer}
+.tape-controls button[aria-pressed=true] {border-color:#ff7990 #b73e55 #702735;background:linear-gradient(#a33149,#762239);color:white}
+.tape button:focus-visible {outline:2px solid white;outline-offset:2px}
+.tape-readout {grid-column:2;grid-row:2;border-left:2px solid var(--red);padding-left:20px}
+.tape-readout > span {text-transform:uppercase;color:#ff91a4}
+.tape-readout h3 {font:400 clamp(29px,3vw,43px)/1.02 'Instrument Serif',Georgia,serif;margin:8px 0;color:#fff}
+.tape-readout p {max-width:70ch}
+.tape-action {grid-column:1;grid-row:2;align-self:start}
+.tape-action button {display:inline-flex;align-items:center;gap:18px;border:0;border-radius:30px;background:#f3ece8;color:#211a1d;padding:12px 18px;font:650 15px/1.4 'DM Sans',sans-serif;cursor:pointer}
+.tape-action b {color:#a3223f;font-size:20px}
+@media(prefers-reduced-motion:no-preference){.tape-wheel {transition:transform .85s cubic-bezier(.2,.65,.2,1)}}
+@media(max-width:800px){.tape-layout {grid-template-columns:1fr;gap:24px}.tape-head h2 br {display:none}.tape-head h2 {margin:24px 0 14px}.tape-head p {max-width:48ch}.tape-readout,.tape-action{grid-column:auto;grid-row:auto}.tape-machine {width:100%}.tape-controls button {font-size:13px}.tape-readout {min-height:140px}}
+@media(max-width:420px){.tape-controls {gap:3px}.tape-controls button {font-size:11px;padding-inline:2px}.tape-track {font-size:9px}.tape-plaque > span {font-size:8px}.tape-head h2 {font-size:55px}}
