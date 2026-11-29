@@ -89,6 +89,9 @@
   width:min(270px,76%);
   height:auto;
   max-height:92%;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
   overflow:visible;
   pointer-events:none;
   color:var(--living-coral);
