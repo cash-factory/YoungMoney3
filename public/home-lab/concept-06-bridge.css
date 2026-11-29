@@ -717,6 +717,37 @@
   .concept-living .bridge-recovery{white-space:normal;width:min(90%,300px);}
   .concept-living .bridge-stage.trace-stage{height:1145px;}
 }
+
+/* Tablet has neither desktop's horizontal room nor mobile's narrow story.
+   The narrative crosses the canvas diagonally without object collisions. */
+@media(min-width:681px) and (max-width:900px){
+  .concept-living .bridge-stage.trace-stage{height:1210px;margin-top:27px;}
+  .concept-living .bridge-terminal{
+    top:65px;left:4%;right:auto;width:min(46%,340px);
+    padding:15px 17px;
+    transform:none!important;
+  }
+  .concept-living .trace-terminal-identity{margin:15px 0 13px;}
+  .concept-living .trace-terminal-screen{padding:12px;}
+  .concept-living .trace-field{padding:8px 0;}
+  .concept-living .trace-card-subtitle{margin-top:10px;}
+  .concept-living .bridge-centerpiece{top:420px;left:53%;width:230px;}
+  .concept-living .bridge-journal{
+    top:695px;right:4%;left:auto;width:min(60%,415px);
+    padding:18px 20px;transform:none!important;
+  }
+  .concept-living .trace-record{padding:10px 0;}
+  .concept-living .trace-signal-legend{display:none;}
+  .concept-living .bridge-recovery{bottom:48px;}
+  .concept-living .bridge-static-path{display:none;}
+  .concept-living .bridge-world::after{
+    content:"";position:absolute;
+    left:50%;top:305px;width:2px;height:560px;
+    background:linear-gradient(to bottom,transparent,rgba(242,59,90,.47) 33%,rgba(242,59,90,.55) 64%,transparent);
+    box-shadow:0 0 20px rgba(255,64,106,.18);
+  }
+}
+
 @media(prefers-reduced-motion:reduce){
   .concept-living .bridge-webgl,.concept-living .bridge-static-path,
   .concept-living .bridge-glass,.concept-living .bridge-recovery,
