@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="550" viewBox="0 0 1000 550" role="img" aria-label="ANALYTICS thematic editorial illustration — fictional design artwork">
+<title>ANALYTICS — YM-FX editorial workspace illustration</title><desc>Decorative conceptual artwork, not a live chart, performance result, broker data, or product screenshot.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#19191f"/><stop offset=".5" stop-color="#12161d"/><stop offset="1" stop-color="#29131c"/></linearGradient>
+<radialGradient id="redGlow" cx="73%" cy="56%" r="65%"><stop stop-color="#f02447" stop-opacity=".26"/><stop offset=".58" stop-color="#9c1432" stop-opacity=".06"/><stop offset="1" stop-color="#171921" stop-opacity="0"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a4a2a9"/><stop offset=".5" stop-color="#292c35"/><stop offset="1" stop-color="#0c1118"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#282730"/><stop offset=".6" stop-color="#181c24"/><stop offset="1" stop-color="#10161e"/></linearGradient>
+<linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2c2b35"/><stop offset=".6" stop-color="#080c11"/><stop offset="1" stop-color="#621528"/></linearGradient>
+<filter id="cardShadow" x="-20%" y="-30%" width="150%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="10" result="blur"/><feOffset in="blur" dy="11" result="shadow"/><feComponentTransfer in="shadow" result="shadow2"><feFuncA type="linear" slope=".42"/></feComponentTransfer><feMerge><feMergeNode in="shadow2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="softGlow"><feGaussianBlur stdDeviation="2"/></filter>
+</defs>
+<rect width="1000" height="550" fill="url(#bg)"/><rect width="1000" height="550" fill="url(#redGlow)"/>
+<g stroke="#b5bfc9" stroke-opacity=".045"><path d="M0 0V550"/><path d="M50 0V550"/><path d="M100 0V550"/><path d="M150 0V550"/><path d="M200 0V550"/><path d="M250 0V550"/><path d="M300 0V550"/><path d="M350 0V550"/><path d="M400 0V550"/><path d="M450 0V550"/><path d="M500 0V550"/><path d="M550 0V550"/><path d="M600 0V550"/><path d="M650 0V550"/><path d="M700 0V550"/><path d="M750 0V550"/><path d="M800 0V550"/><path d="M850 0V550"/><path d="M900 0V550"/><path d="M950 0V550"/><path d="M1000 0V550"/><path d="M0 0H1000"/><path d="M0 50H1000"/><path d="M0 100H1000"/><path d="M0 150H1000"/><path d="M0 200H1000"/><path d="M0 250H1000"/><path d="M0 300H1000"/><path d="M0 350H1000"/><path d="M0 400H1000"/><path d="M0 450H1000"/><path d="M0 500H1000"/><path d="M0 550H1000"/></g>
+<path d="M0 433Q500 414 1000 430V550H0Z" fill="#090e13" fill-opacity=".5"/>
+<path d="M0 434H1000" stroke="#ed3553" stroke-opacity=".18" stroke-width="2"/>
+<g transform="translate(222 80) rotate(3 330 200)" filter="url(#cardShadow)">
+<rect x="15" y="16" width="630" height="353" rx="20" fill="#020407" stroke="#646873" stroke-width="7"/>
+<rect x="31" y="37" width="599" height="302" rx="4" fill="#0e141c"/>
+<path d="M40 91H619M40 159H619M40 227H619M40 296H619M127 45V330M224 45V330M321 45V330M418 45V330M515 45V330" stroke="#9caebb" stroke-opacity=".095"/>
+<text x="61" y="72" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#edf3f5">MEASURE THE PATTERN</text>
+<text x="540" y="73" font-family="Arial,sans-serif" font-size="11" font-weight="750" fill="#f44868">ILLUSTRATIVE</text>
+<rect x="87" y="221" width="19" height="42" rx="3" fill="#ed3153" opacity=".5"/><rect x="136" y="243" width="19" height="20" rx="3" fill="#98b6c4" opacity=".5"/><rect x="185" y="196" width="19" height="67" rx="3" fill="#98b6c4" opacity=".5"/><rect x="234" y="218" width="19" height="45" rx="3" fill="#ed3153" opacity=".5"/><rect x="283" y="240" width="19" height="23" rx="3" fill="#98b6c4" opacity=".5"/><rect x="332" y="193" width="19" height="70" rx="3" fill="#98b6c4" opacity=".5"/><rect x="381" y="215" width="19" height="48" rx="3" fill="#ed3153" opacity=".5"/><rect x="430" y="237" width="19" height="26" rx="3" fill="#98b6c4" opacity=".5"/>
+<path d="M-22 359L668 359L738 398Q747 411 719 415H-60Q-83 411-75 398Z" fill="url(#metal)" stroke="#757681" stroke-opacity=".6" stroke-width="3"/>
+<path d="M263 372H397" stroke="#1c2026" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g transform="translate(100 370)"><path d="M0 85H155" stroke="#41454e" stroke-width="9"/><rect x="0" y="18" width="155" height="62" rx="8" fill="#10131b" stroke="#f23556" stroke-opacity=".48" stroke-width="2"/><path d="M22 35H137M22 48H107M22 60H126" stroke="#b6c2d0" stroke-opacity=".38" stroke-width="5" stroke-linecap="round"/></g>
+<rect width="1000" height="550" fill="none" stroke="#dd405e" stroke-opacity=".25" stroke-width="2"/>
+<g font-family="Arial,sans-serif" font-weight="750" letter-spacing="2.1">
+<rect x="28" y="24" width="171" height="34" rx="5" fill="#11141b" stroke="#ee3758" stroke-opacity=".55"/>
+<text x="43" y="47" fill="#f6c4ce" font-size="13">YM / FX    •    04</text>
+<text x="28" y="524" fill="#c8d2dc" font-size="13" opacity=".72">ANALYTICS</text>
+<text x="972" y="524" text-anchor="end" fill="#c8d2dc" font-size="10" opacity=".55">ILLUSTRATIVE ART</text>
+</g>
+</svg>
