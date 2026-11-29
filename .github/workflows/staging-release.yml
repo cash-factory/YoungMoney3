@@ -119,6 +119,12 @@ jobs:
             grep -q 'YM-FX Home Lab' "$RUNNER_TEMP/home-lab.js"
             grep -q 'YM/FX HOME LAB' "$RUNNER_TEMP/home-lab.css"
             echo "Public design lab and both assets are reachable from the staging URL."
+            if [[ -f public/home-lab/live.html ]]; then
+              curl --fail --silent --show-error --retry 3 "$URL/live.html?concept=06" -o "$RUNNER_TEMP/living-desk-home.html"
+              grep -q 'YoungMoney FX — Make every trade teach you something' "$RUNNER_TEMP/living-desk-home.html"
+              grep -q 'ymfx:landing:enter' "$RUNNER_TEMP/living-desk-home.html"
+              echo "Living Desk root document and verified authentication bridge are available."
+            fi
             if [[ -f public/home-lab/concept-06-review.js ]]; then
               for file in concept-06-review.js concept-06-review.css visual-atlas.svg; do
                 curl --fail --silent --show-error --retry 3 "$URL/$file" -o "$RUNNER_TEMP/$file"
