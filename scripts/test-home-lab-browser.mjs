@@ -98,6 +98,9 @@ try {
             style.backgroundImage.includes('radial-gradient') &&
             el.querySelectorAll('.level').length === 3;
         }), 'The rose-gradient chart retains all three semantic trading levels');
+        assert.equal(await page.locator('.chart-shell-living .chart-watermark').evaluate(el=>
+          getComputedStyle(el).position), 'absolute',
+          'YM/FX chart watermark overlays the graph rather than displacing the plot');
         assert.equal(await page.locator('.chart-shell-living > .living-recent').count(),1,
           'Line chart and recent trades now form one integrated panel');
         await page.locator('[data-living-phase="2"]').click();
