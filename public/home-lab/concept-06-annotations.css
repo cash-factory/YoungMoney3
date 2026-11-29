@@ -1,0 +1,244 @@
+/* Concept 06 / annotated creative pass, isolated from the authenticated workspace.
+   Keeps the former hero/charts intact and refines sections 01–04. */
+
+/* 01 — make the shift an editorial composition with a single purposeful picture. */
+.concept-living .living-manifesto {
+  padding: clamp(70px, 7vw, 116px) clamp(20px, 5vw, 90px);
+  background:
+    radial-gradient(ellipse at 76% 45%, rgba(225, 18, 46, .07), transparent 50%),
+    var(--bg);
+}
+.concept-living .living-shift-shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(36px, 5.5vw, 98px);
+  max-width: 1510px;
+  margin: auto;
+}
+.concept-living .living-shift-copy { min-width: 0; max-width: 720px; }
+.concept-living .living-shift-kicker {
+  margin: clamp(32px, 4vw, 55px) 0 17px;
+  color: var(--living-coral);
+  font: 750 10px/1.5 'IBM Plex Mono',monospace;
+  letter-spacing: .14em;
+}
+.concept-living .living-shift-copy h2 {
+  font: 650 clamp(43px,4.4vw,78px)/1.035 'Space Grotesk',sans-serif;
+  letter-spacing: -.072em;
+  max-width: 13.8ch;
+  margin: 0 0 30px;
+  text-wrap: balance;
+}
+.concept-living .living-shift-copy h2 em {
+  font: italic 400 1.10em/1 'Instrument Serif',serif;
+  color: var(--living-coral);
+  letter-spacing: -.028em;
+}
+.concept-living .living-shift-lead {
+  max-width: 52ch;
+  font-size: clamp(14px,1.2vw,17px);
+  line-height: 1.78;
+  color: var(--muted);
+  margin: 0 0 35px;
+}
+.concept-living .living-shift-principles {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 13px;
+}
+.concept-living .living-shift-principles > div {
+  min-width: 0;
+  padding: 23px 20px;
+  border: 1px solid var(--line);
+  border-top: 2px solid color-mix(in srgb,var(--accent) 80%,var(--line));
+  background: color-mix(in srgb,var(--panel) 84%,var(--bg));
+}
+.concept-living .living-shift-principles span {
+  display: block;
+  color: var(--living-coral);
+  letter-spacing: .12em;
+  font: 750 9px/1.6 'IBM Plex Mono',monospace;
+  margin: 0 0 17px;
+}
+.concept-living .living-shift-principles strong {
+  display: block;
+  font: 650 clamp(16px,1.4vw,20px)/1.2 'Space Grotesk',sans-serif;
+  color: var(--ink);
+  letter-spacing: -.04em;
+  margin-bottom: 9px;
+}
+.concept-living .living-shift-principles p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.concept-living .living-shift-visual {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  background: #17171e;
+  border: 1px solid color-mix(in srgb,var(--accent) 26%,var(--line));
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 25px 80px rgba(0,0,0,.23);
+}
+.concept-living .living-shift-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000/770;
+  object-fit: contain;
+}
+.concept-living .living-shift-visual figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+  justify-content: space-between;
+  border-top: 1px solid #42353b;
+  padding: 17px 20px;
+  background: #151419;
+  color: #c7b7c0;
+  font: 650 9px/1.5 'IBM Plex Mono',monospace;
+  letter-spacing: .09em;
+}
+.concept-living .living-shift-visual figcaption span:first-child { color: #fa778b; }
+.concept-living[data-living-theme="light"] .living-shift-visual {
+  background: #17171e;
+  border-color: #ba8791;
+  box-shadow: 0 24px 64px rgba(67,29,36,.14);
+}
+
+/* All section number plaques have a slightly larger, deeper offset rectangle. */
+.concept-living :is(.living-section-id,.living-explorer-kicker,.living-explorer-detail-kicker) {
+  box-shadow: 10px 8px 0 color-mix(in srgb,var(--accent) 24%,transparent);
+}
+.concept-living[data-living-theme="light"] :is(.living-section-id,.living-explorer-kicker,.living-explorer-detail-kicker) {
+  box-shadow: 10px 8px 0 rgba(166,21,42,.16);
+}
+
+/* 03 — step selectors are typographic controls; only the selected large story
+   panel has an illustration. No redundant decorative SVG downloads. */
+.concept-living .living-story-step > .living-story-card-art { display: none !important; }
+.concept-living .living-story-step {
+  background: color-mix(in srgb,var(--panel) 93%,var(--bg));
+  min-height: 195px;
+  padding: clamp(18px,1.8vw,26px);
+}
+.concept-living .living-story-card-copy {
+  max-width: 100%;
+}
+.concept-living .living-story-step strong {
+  max-width: 19ch;
+  text-wrap: balance;
+}
+.concept-living .living-story-step:is(:hover,:focus-visible) {
+  border-color: color-mix(in srgb,var(--accent) 80%,var(--line));
+}
+.concept-living .living-story-step.is-current {
+  background: var(--panel);
+  border-color: var(--accent);
+  box-shadow: inset 4px 0 var(--accent);
+}
+
+/* 04 — high-contrast indexed navigation for every category, including the
+   light theme. Product icons remain consistently scarlet. */
+.concept-living .living-explorer-area .living-explorer-area-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 22px;
+  border-radius: 4px;
+  color: #fff;
+  background: #b90925;
+  font: 750 9px/1 'IBM Plex Mono',monospace;
+}
+.concept-living .living-explorer-area .living-area-icon,
+.concept-living .living-explorer-area.is-current .living-area-icon,
+.concept-living .living-explorer-area:hover .living-area-icon {
+  color: var(--accent);
+}
+.concept-living .living-explorer-area {
+  grid-template-columns: 23px 22px minmax(0,1fr) 20px;
+}
+.concept-living[data-living-theme="light"] .living-explorer-area .living-explorer-area-number {
+  color: #fff;
+  background: #a80b27;
+}
+
+/* 02 — a single stable asset per phase, behind legible copy. Remove nested
+   scene transitions and keep the graphic itself at a consistent position. */
+.concept-living .living-method-panel-copy {
+  isolation: isolate;
+  background: var(--panel);
+}
+.concept-living .living-method-panel-copy > .living-phase-art {
+  inset: auto;
+  top: 12%;
+  right: -2%;
+  width: 76%;
+  height: 78%;
+  max-width: none;
+  object-fit: contain;
+  object-position: right center;
+  opacity: .29;
+  mix-blend-mode: normal;
+  filter: none;
+  transform: none;
+  animation: none !important;
+  -webkit-mask-image: linear-gradient(90deg,transparent 0%,rgba(0,0,0,.27) 36%,#000 82%);
+  mask-image: linear-gradient(90deg,transparent 0%,rgba(0,0,0,.27) 36%,#000 82%);
+}
+.concept-living .living-method-panel-copy > :not(.living-phase-art) {
+  position: relative;
+  z-index: 2;
+}
+.concept-living .living-phase-shift .living-method-panel-copy,
+.concept-living .living-phase-shift .living-process-art,
+.concept-living .living-phase-shift .living-method-panel-copy > .living-phase-art {
+  animation: none !important;
+}
+.concept-living[data-living-theme="light"] .living-method-panel-copy > .living-phase-art {
+  opacity: .20;
+  filter: none;
+  mix-blend-mode: multiply;
+}
+.concept-living .living-method[data-living-auto-state="complete"] [data-living-cycle-status] {
+  color: var(--living-coral);
+}
+.concept-living .living-method[data-living-auto-state="complete"] .living-method-play::after {
+  transform: scaleX(1);
+  animation: none !important;
+}
+@media (max-width: 1100px) {
+  .concept-living .living-shift-shell { grid-template-columns: 1fr; }
+  .concept-living .living-shift-copy { max-width: 850px; }
+  .concept-living .living-shift-copy h2 { max-width: 17ch; }
+  .concept-living .living-shift-visual { max-width: 900px; }
+}
+@media (max-width: 650px) {
+  .concept-living .living-manifesto { padding-block: 72px; }
+  .concept-living .living-shift-copy h2 { font-size: clamp(39px,10vw,56px); }
+  .concept-living .living-shift-principles { grid-template-columns: 1fr; }
+  .concept-living .living-shift-principles > div { padding: 17px; }
+  .concept-living .living-shift-visual figcaption { padding: 14px; }
+  .concept-living .living-method-panel-copy > .living-phase-art {
+    top: 18%; width: 88%; height: 66%; right: -15%; opacity: .17;
+  }
+  .concept-living .living-story-step { min-height: 171px; }
+  .concept-living .living-explorer-area { grid-template-columns: 23px 22px minmax(0,1fr) 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .concept-living .living-shift-visual,
+  .concept-living .living-story-step { transition: none !important; }
+}
+@media (forced-colors: active) {
+  .concept-living .living-shift-visual img,
+  .concept-living .living-method-panel-copy > .living-phase-art { display: none !important; }
+  .concept-living .living-explorer-area-number { forced-color-adjust: auto; border: 1px solid ButtonText; }
+}

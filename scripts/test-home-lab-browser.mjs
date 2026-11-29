@@ -73,6 +73,16 @@ try {
         assert.equal(marquee.arrowColor, 'rgb(27, 9, 16)', 'Ribbon separators are black rather than red stars');
         assert.equal(await page.locator('.living-pointer-ring').count(), 0,
           'Reduced-motion mode retains a normal system pointer');
+        assert.equal(await page.locator('.living-shift-visual img').count(),1,
+          'The shift section uses a single original editorial illustration');
+        assert.match(await page.locator('.living-shift-visual img').getAttribute('src'),
+          /manifesto-decision-study\.svg$/);
+        assert.ok(await page.locator('.living-shift-copy').getByText(/What you chose to do/i).count(),
+          'The new section contrasts result and decision evidence');
+        assert.ok(await page.locator('.living-section-id').first().evaluate(el=>{
+          const style=getComputedStyle(el);
+          return style.boxShadow.includes('10px 8px');
+        }), 'Small red section plaques have a stronger but restrained offset shadow');
         assert.equal(await page.locator('.living-explorer-detail-image').count(),1,
           'Selected detail area has one large contextual image');
         // The full-panel artwork is intentionally lazy-loaded; reveal the
@@ -227,6 +237,27 @@ try {
           'Removed requested bottom detail disclaimer');
         assert.equal(await page.locator('.living-area-icon').count(),18,
           'All 18 actual dashboard areas have relevant vector icons');
+        assert.ok(await page.locator('.living-explorer-area-number').first().evaluate(el=>
+          getComputedStyle(el).color==='rgb(255, 255, 255)' &&
+          getComputedStyle(el).backgroundColor!=='rgba(0, 0, 0, 0)'),
+          'White numbers remain visible on their scarlet backplates');
+        assert.ok(await page.locator('.living-area-icon').first().evaluate(el=>
+          getComputedStyle(el).color!==getComputedStyle(el.parentElement).color),
+          'Area icons have a distinct red identity');
+        if(width===1440) {
+          const distinct=await page.evaluate(async()=>{
+            const names=['trades','weekly-reviews','analytics','setups','risk-management','goals',
+              'testing-workspace','brokers-charting','copy-studio','media-library','notes',
+              'study-material','calendar'];
+            return Promise.all(names.map(async name=>{
+              const response=await fetch('/home-lab/arts/detail-'+name+'.svg');
+              const svg=await response.text();
+              return response.ok && !/M66 440L155|M90 400L170|M153 430L220/.test(svg);
+            }));
+          });
+          assert.ok(distinct.every(Boolean),
+            'Platform-specific artwork must not reuse the same generic rising trend path');
+        }
         assert.equal(await page.locator('.living-area-icon path').count(),18,
           'The icons must contain rendered SVG geometry, not just empty containers');
         assert.ok(await page.locator('.living-area-icon path').first().evaluate(el=>el.getTotalLength()>6),
@@ -242,10 +273,10 @@ try {
           return el.tagName==='IMG' && el.getAttribute('src')?.includes('phase-') &&
             r.left>=p.left-2 && r.right<=p.right+p.width*.2;
         }), 'Stage art is confined to its matching text section');
-        const artCards=page.locator('.living-story-card-art');
-        assert.equal(await artCards.count(),4,'Four editorial story cards display artwork');
-        assert.equal(new Set(await artCards.evaluateAll(els=>els.map(el=>el.getAttribute('src')))).size,4,
-          'All four illustrations are materially distinct');
+        assert.equal(await page.locator('.living-story-card-art').count(),0,
+          'Narrative step selectors contain text only, with no duplicate image downloads');
+        assert.equal(await page.locator('.living-story-spotlight > .living-story-art').count(),1,
+          'Only the expanded story uses a visual');
         assert.ok(await page.locator('.living-story-spotlight>.living-story-art').evaluate(el=>{
           const p=el.parentElement.getBoundingClientRect(),r=el.getBoundingClientRect();
           return el.tagName==='IMG' && r.left>p.left+p.width*.2;
@@ -281,14 +312,13 @@ try {
     'Fine-pointer visits receive exactly one ring');
   assert.equal(await motion.locator('.living-pointer-dot').count(), 1,
     'The ring has one red centre dot');
-  await motion.locator('[data-living-phase="1"]').click();
-  assert.match(await motion.locator('.living-phase-art').getAttribute('src'),/phase-capture\.svg/,
-    'Selected stage has its own contextual vector illustration');
   const motionMethod=motion.locator('.living-method');
   const motionTour=motion.locator('[data-living-cycle]');
   assert.equal(await motionTour.getAttribute('aria-pressed'),'true',
-    'The decision loop is enabled automatically for regular motion preference');
-  await motion.locator('.living-method-grid').scrollIntoViewIfNeeded();
+    'The walkthrough is enabled but not yet started before section entry');
+  assert.equal(await motionMethod.getAttribute('data-living-auto-state'),'offscreen',
+    'The walkthrough must not run while its panel is offscreen');
+  await motion.locator('.living-method-panel').scrollIntoViewIfNeeded();
   await motion.mouse.move(2,2);
   await motion.waitForFunction(()=>
     document.querySelector('.living-method')?.dataset.livingAutoState==='playing',
@@ -312,6 +342,13 @@ try {
     whenPaused,{timeout:12500});
   assert.notEqual(await motion.locator('[data-living-step-number]').innerText(),whenPaused,
     'Autoplay resumes the remaining reading interval after hover leaves');
+  await motion.locator('[data-living-phase="1"]').click();
+  assert.match(await motion.locator('.living-phase-art').getAttribute('src'),/phase-capture\.svg/,
+    'Selected stage switches one stable illustrative subject');
+  assert.equal(await motionTour.getAttribute('aria-pressed'),'false',
+    'Choosing a stage pauses the automated walkthrough to respect the user');
+  assert.equal(await motion.locator('.living-method-panel-copy > .living-phase-art').count(),1,
+    'Only one image is ever mounted in the method narrative');
   const arrow=motion.locator('.living-explorer-area .living-option-arrow').first();
   await motion.locator('[data-explorer-area="0"]').hover();
   assert.ok(await arrow.evaluate(el=>getComputedStyle(el).transform!=='none'),
@@ -321,11 +358,11 @@ try {
   assert.ok(await featureArrow.evaluate(el=>getComputedStyle(el).transform!=='none'),
     'Function arrow has matching hover motion');
   await motionTour.click();
-  assert.equal(await motionTour.getAttribute('aria-pressed'),'false',
-    'Manual pause stays available when autoplay is active');
-  await motionTour.click();
   assert.equal(await motionTour.getAttribute('aria-pressed'),'true',
-    'Users can opt back into the automatic slideshow');
+    'The visitor can restart guidance after a manual selection');
+  await motionTour.click();
+  assert.equal(await motionTour.getAttribute('aria-pressed'),'false',
+    'The visitor can pause that guidance again');
   await motion.close();
 } finally {
   await browser.close();

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="770" viewBox="0 0 1000 770" role="img" aria-labelledby="title description">
+<title id="title">The decision behind the result</title>
+<desc id="description">Editorial illustration of a plan card, execution record, and review note held together in one workspace.</desc>
+<defs>
+  <linearGradient id="stage" x1=".1" y1=".1" x2=".9" y2="1"><stop stop-color="#22232b"/><stop offset=".58" stop-color="#19191f"/><stop offset="1" stop-color="#2a141e"/></linearGradient>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#faf4f0"/><stop offset="1" stop-color="#dcd9d6"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff304b"/><stop offset="1" stop-color="#c50b23"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#e11430" stop-opacity=".22"/><stop offset="1" stop-color="#e11430" stop-opacity="0"/></radialGradient>
+  <filter id="shadow"><feDropShadow dx="0" dy="24" stdDeviation="30" flood-color="#000" flood-opacity=".35"/></filter>
+</defs>
+<rect width="1000" height="770" rx="26" fill="url(#stage)"/>
+<g stroke="#fff" stroke-opacity=".045" stroke-width="1"><path d="M0 150H1000M0 300H1000M0 450H1000M0 600H1000M140 0V770M300 0V770M460 0V770M620 0V770M780 0V770M940 0V770"/></g>
+<ellipse cx="706" cy="383" rx="330" ry="320" fill="url(#halo)"/>
+<!-- A thin outcome receipt, deliberately subordinate to the decision log. -->
+<g filter="url(#shadow)" transform="translate(68 148) rotate(-7 186 193)">
+  <rect width="390" height="353" rx="15" fill="#101217" stroke="#5a515b" stroke-width="2"/>
+  <rect width="390" height="50" rx="15" fill="#1b1c23"/>
+  <rect y="39" width="390" height="11" fill="#1b1c23"/>
+  <circle cx="27" cy="26" r="5" fill="#e61031"/>
+  <text x="47" y="31" fill="#d6cdd1" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="3">OUTCOME</text>
+  <text x="31" y="104" fill="#aaa7ad" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">A RESULT ALONE</text>
+  <text x="31" y="164" fill="#f6f2f0" font-family="Arial,sans-serif" font-weight="700" font-size="61">+$82.40</text>
+  <path d="M31 195H354" stroke="#5d5760"/>
+  <text x="31" y="231" fill="#d0c4cc" font-family="Arial,sans-serif" font-size="17">The number is real.</text>
+  <text x="31" y="259" fill="#d0c4cc" font-family="Arial,sans-serif" font-size="17">The explanation is missing.</text>
+  <path d="M31 302H355" stroke="#46444b" stroke-dasharray="3 10"/>
+  <text x="31" y="329" fill="#e84a60" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">ILLUSTRATIVE EXAMPLE</text>
+</g>
+<!-- A single large decision folio, with visibly separated evidence fields. -->
+<g filter="url(#shadow)" transform="translate(393 65) rotate(4 270 312)">
+  <rect width="532" height="621" rx="17" fill="url(#paper)"/>
+  <path d="M24 0V621" stroke="#e90e2c" stroke-width="8"/>
+  <rect x="47" y="36" width="435" height="57" rx="7" fill="#1b1a21"/>
+  <text x="67" y="70" fill="#fff9f5" font-family="Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="2">DECISION / 001</text>
+  <text x="48" y="142" fill="#373139" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2">01  THE PLAN</text>
+  <path d="M48 162H483" stroke="#b6acac"/>
+  <text x="48" y="204" fill="#50444b" font-family="Arial,sans-serif" font-size="22">Entry criteria</text>
+  <path d="M225 200H469" stroke="#7a6e78" stroke-opacity=".45" stroke-width="3"/>
+  <text x="48" y="254" fill="#50444b" font-family="Arial,sans-serif" font-size="22">Original stop</text>
+  <rect x="326" y="221" width="142" height="46" rx="5" fill="#e9bac1"/>
+  <text x="343" y="250" fill="#9c1630" font-family="Arial,sans-serif" font-size="19" font-weight="700">DEFINED</text>
+  <text x="48" y="322" fill="#373139" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2">02  EXECUTION RECORD</text>
+  <path d="M48 343H483" stroke="#b6acac"/>
+  <g stroke="#88838a" stroke-width="2" fill="none"><circle cx="72" cy="385" r="10"/><circle cx="72" cy="433" r="10"/><circle cx="72" cy="481" r="10"/><path d="M72 395V423M72 443V471"/></g>
+  <circle cx="72" cy="385" r="5" fill="#cc1838"/>
+  <circle cx="72" cy="433" r="5" fill="#cc1838"/>
+  <circle cx="72" cy="481" r="5" fill="#cc1838"/>
+  <text x="104" y="392" fill="#50444b" font-family="Arial,sans-serif" font-size="18">Opening evidence</text>
+  <text x="104" y="440" fill="#50444b" font-family="Arial,sans-serif" font-size="18">Protective change</text>
+  <text x="104" y="488" fill="#50444b" font-family="Arial,sans-serif" font-size="18">Closing evidence</text>
+  <rect x="42" y="524" width="450" height="70" rx="8" fill="#e4d8d7"/>
+  <path d="M63 547L76 560L99 536" fill="none" stroke="#c41838" stroke-width="4" stroke-linecap="round"/>
+  <text x="119" y="549" fill="#30282e" font-family="Arial,sans-serif" font-size="15" font-weight="700">03  REVIEW NOTE</text>
+  <text x="119" y="576" fill="#5d5058" font-family="Arial,sans-serif" font-size="15">Compare intention with the record.</text>
+</g>
+<rect x="48" y="675" width="298" height="47" rx="24" fill="#e40a2b"/>
+<text x="69" y="704" fill="#fff" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="1.5">PROCESS BEFORE P&amp;L</text>
+</svg>
