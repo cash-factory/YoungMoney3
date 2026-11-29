@@ -21,6 +21,8 @@
   let tourInterval = 0;
   let scrollRaf = 0;
   let autoEnabled = true;
+  let tourStarted = false;
+  let tourCompleted = false;
   let methodVisible = false;
   let hoverPaused = false;
   let keyboardPaused = false;
@@ -78,7 +80,13 @@
           '<div class="living-stage-caption"><span>MARKET EXAMPLES, NOT MARKET SIGNALS</span><span>EXPLORE THE RECORD ↗</span></div>',
         '</div>',
       '</section>',
-      '<section class="living-manifesto" data-living-reveal><span class="living-section-id">01 &nbsp; / &nbsp; THE SHIFT</span><div class="living-manifesto-grid"><h2>Trading improves when<br>the <em>decision</em> becomes visible.</h2><div><span class="living-rule"></span><p>Most platforms show the outcome. Your journal should help you understand the path that produced it.</p><p>Keep what the market did separate from what you thought, felt, planned and executed.</p></div></div></section>',
+      '<section class="living-manifesto" data-living-reveal aria-labelledby="living-shift-title"><div class="living-shift-shell">',
+        '<div class="living-shift-copy"><span class="living-section-id">01 &nbsp; / &nbsp; THE SHIFT</span>',
+        '<p class="living-shift-kicker">BEYOND THE RESULT</p><h2 id="living-shift-title">Trading improves when the <em>decision</em> becomes visible.</h2>',
+        '<p class="living-shift-lead">A profit figure can tell you how a trade ended. It cannot tell you whether your entry made sense, your limits were respected, or your next decision should change.</p>',
+        '<div class="living-shift-principles"><div><span>01 / OUTCOME</span><strong>What the market did</strong><p>Read the result without turning it into a story about skill.</p></div><div><span>02 / CONTEXT</span><strong>What you chose to do</strong><p>Compare your plan, the recorded execution and what you learned.</p></div></div>',
+        '</div><figure class="living-shift-visual"><img src="/home-lab/arts/manifesto-decision-study.svg" alt="Illustration of a written trade plan next to an independently recorded execution timeline and review note." loading="lazy" decoding="async"/><figcaption><span>THE INVISIBLE HALF OF A TRADE</span><span>PLAN / EXECUTION / REFLECTION</span></figcaption></figure>',
+        '</div></section>',
       '<section id="method" class="living-method">',
         '<div class="living-section-heading" data-living-reveal><span class="living-section-id">02 &nbsp; / &nbsp; A CONNECTED ROUTINE</span><div><h2>Four moments.<br><em>One better process.</em></h2><p>A simple loop that turns scattered trading activity into something you can learn from.</p></div></div>',
         '<div class="living-method-grid">',
@@ -114,7 +122,7 @@
       '[data-living-step-signal]':p.signal,'[data-living-step-title]':p.verb,'[data-living-step-detail]':p.detail,'[data-living-step-question]':p.short};
     Object.entries(setters).forEach(([sel,value])=>{const el=a.querySelector(sel);if(el)el.textContent=value;});
     const panel=a.querySelector('.living-method-panel');
-    if(panel){panel.dataset.phase=String(activePhase);panel.classList.remove('living-phase-shift');void panel.offsetWidth;panel.classList.add('living-phase-shift');}
+    if(panel)panel.dataset.phase=String(activePhase);
     const progress=host?.querySelector('.living-method-play');
     if(progress){
       progress.classList.remove('living-stage-timer');
@@ -144,7 +152,7 @@
     const button=host?.querySelector('[data-living-cycle]');
     const running=Boolean(tourInterval);
     if(method){
-      method.dataset.livingAutoState = !autoEnabled?'manual':
+      method.dataset.livingAutoState = tourCompleted?'complete':!autoEnabled?'manual':
         hoverPaused?'hover-paused':keyboardPaused?'focus-paused':
         !methodVisible?'offscreen':document.hidden?'hidden':running?'playing':'paused';
       method.classList.toggle('living-auto-playing',running);
@@ -153,11 +161,11 @@
     button.setAttribute('aria-pressed',String(autoEnabled));
     const label=button.querySelector('[data-living-cycle-label]');
     const symbol=button.querySelector('[data-living-cycle-symbol]');
-    if(label)label.textContent=autoEnabled?'Pause automatic loop':'Resume automatic loop';
+    if(label)label.textContent=autoEnabled?'Pause guided walkthrough':tourCompleted?'Replay walkthrough':'Resume guided walkthrough';
     if(symbol)symbol.textContent=autoEnabled?'Ⅱ':'▶';
     const status=host?.querySelector('[data-living-cycle-status]');
-    if(status)status.textContent=!autoEnabled?'MANUAL MODE':hoverPaused?'HOVER PAUSED':
-      keyboardPaused?'FOCUS PAUSED':!methodVisible?'AUTO · STARTS WHEN VISIBLE':
+    if(status)status.textContent=tourCompleted?'GUIDE COMPLETE · REPLAY ANYTIME':!autoEnabled?'MANUAL SELECTION':hoverPaused?'HOVER PAUSED':
+      keyboardPaused?'FOCUS PAUSED':!methodVisible?'GUIDE · BEGINS AT THIS SECTION':
       document.hidden?'PAUSED · TAB HIDDEN':running?'AUTO · READ AT YOUR PACE':'AUTO · PAUSED';
   }
   function pauseTour(){
@@ -175,10 +183,15 @@
   function scheduleTour(reset=false){
     if(tourInterval){clearTimeout(tourInterval);tourInterval=0;}
     if(reset)remainingReadMs=READ_MS;
-    if(!canAdvance()){updateTourUI();return;}
+    if(tourCompleted||!canAdvance()){updateTourUI();return;}
+    // Do not begin the guided sequence until its own panel is visible.
+    if(!tourStarted){tourStarted=true;paintPhase(0);remainingReadMs=READ_MS;}
     nextDeadline=performance.now()+remainingReadMs;
     tourInterval=setTimeout(()=>{
       tourInterval=0;
+      if(activePhase===phases.length-1){
+        tourCompleted=true;autoEnabled=false;updateTourUI();return;
+      }
       paintPhase(activePhase+1);
       scheduleTour(true);
     },remainingReadMs);
@@ -199,21 +212,21 @@
     autoEnabled=!reduce;
     host.querySelector('.living-method-play')?.classList.add('living-stage-timer');
     methodVisible=false;hoverPaused=false;keyboardPaused=false;
+    tourStarted=false;tourCompleted=false;
     remainingReadMs=READ_MS;
     host.addEventListener('click',event=>{
       const phase=event.target.closest('[data-living-phase]');
-      if(phase){paintPhase(Number(phase.dataset.livingPhase));scheduleTour(true);return;}
+      if(phase){autoEnabled=false;tourStarted=true;tourCompleted=false;paintPhase(Number(phase.dataset.livingPhase));pauseTour();return;}
       const next=event.target.closest('[data-living-next]');
-      if(next){paintPhase(activePhase+1);scheduleTour(true);return;}
+      if(next){autoEnabled=false;tourStarted=true;tourCompleted=false;paintPhase(activePhase+1);pauseTour();return;}
       const mod=event.target.closest('[data-living-module]');
       if(mod){paintModule(Number(mod.dataset.livingModule));return;}
       const toggle=event.target.closest('[data-living-theme-toggle]');
       if(toggle){const light=host.dataset.livingTheme!=='light';host.dataset.livingTheme=light?'light':'dark';toggle.setAttribute('aria-pressed',String(light));toggle.setAttribute('aria-label','Switch this concept to '+(light?'dark':'light')+' appearance');toggle.querySelector('span').textContent=light?'DARK VIEW':'LIGHT VIEW';return;}
       const cycle=event.target.closest('[data-living-cycle]');
       if(cycle){
-        autoEnabled=!autoEnabled;
-        if(autoEnabled)scheduleTour(true);
-        else pauseTour();
+        if(tourCompleted){tourCompleted=false;tourStarted=false;autoEnabled=true;paintPhase(0);scheduleTour(true);}
+        else {autoEnabled=!autoEnabled;if(autoEnabled)scheduleTour(true);else pauseTour();}
       }
     });
     const method=host.querySelector('.living-method');
@@ -241,10 +254,11 @@
       if('IntersectionObserver' in window){
         observer=new IntersectionObserver(entries=>{
           const entry=entries[0];if(!entry)return;
-          methodVisible=entry.isIntersecting&&entry.intersectionRatio>=.22;
+          // Enter when enough of the actual interactive panel, not just the heading, is visible.
+          methodVisible=entry.isIntersecting&&entry.intersectionRatio>=.35;
           if(methodVisible)scheduleTour();else pauseTour();
-        },{threshold:[0,.22,.45]});
-        observer.observe(method);
+        },{threshold:[0,.2,.35,.6]});
+        observer.observe(host.querySelector('.living-method-panel')||method);
       }else{methodVisible=true;scheduleTour();}
       tourCleanup=()=>{
         pauseTour();
