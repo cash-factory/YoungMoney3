@@ -14,10 +14,8 @@
 }
 .ym-auth-v2 * { box-sizing:border-box; }
 .ym-auth-v2-stage {
-  position:sticky;
-  top:0;
-  height:100dvh;
-  min-height:650px;
+  position:relative;
+  min-height:100dvh;
   overflow:hidden;
   display:flex;
   flex-direction:column;
@@ -251,9 +249,16 @@
   border-color:var(--brand);
   box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 12%,transparent);
 }
+.ym-auth-v2 .ym-username-input > svg {
+  position:static !important;
+  transform:none !important;
+  flex:none;
+  width:16px;
+  height:16px;
+}
 .ym-auth-v2 .ym-username-input input {
   border:0;box-shadow:none;outline:none;background:transparent;min-height:50px;
-  padding:0;color:var(--text-primary);width:100%;font-size:14px;
+  padding:0 !important;color:var(--text-primary);width:100%;font-size:14px;
 }
 .ym-auth-v2 .ym-username-result {margin:8px 0 0;font-size:11px;line-height:1.5;color:var(--text-secondary);}
 .ym-auth-v2 .ym-username-suggestions {margin-top:9px;}
