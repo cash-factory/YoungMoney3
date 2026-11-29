@@ -93,6 +93,7 @@
           '<defs><linearGradient id="connector-orbit-beam" x1="0" x2="1"><stop stop-color="#6e1a34" stop-opacity=".10"/><stop offset=".35" stop-color="#e83c62"/><stop offset=".7" stop-color="#ff7a91"/><stop offset="1" stop-color="#75223c" stop-opacity=".09"/></linearGradient><filter id="connector-orbit-glow"><feGaussianBlur stdDeviation="7"/></filter></defs>',
           '<path class="connector-orbit-path" d="M35 346 C220 188 305 465 490 327 S820 235 995 327 S1200 443 1405 319"/>',
           '<path class="connector-orbit-glow" d="M35 346 C220 188 305 465 490 327 S820 235 995 327 S1200 443 1405 319"/>',
+          '<path class="connector-orbit-progress" pathLength="100" d="M35 346 C220 188 305 465 490 327 S820 235 995 327 S1200 443 1405 319"/>',
           '<path class="connector-orbit-current" d="M35 346 C220 188 305 465 490 327 S820 235 995 327 S1200 443 1405 319"/>',
           '<path class="connector-orbit-lower" d="M135 496 C392 608 999 604 1296 493"/>',
           '<circle class="connector-orbit-particle" r="5"><animateMotion dur="7.2s" repeatCount="indefinite" path="M35 346 C220 188 305 465 490 327 S820 235 995 327 S1200 443 1405 319"/></circle>',
@@ -148,6 +149,7 @@
     const setStep=i=>{
       active=(i+stages.length)%stages.length;const s=stages[active];
       section.dataset.connectorFocus=s.focus;section.dataset.connectorStep=String(active);
+      section.style.setProperty('--connector-progress',String((active+1)*20));
       buttons.forEach((b,n)=>{b.classList.toggle('is-active',n===active);b.setAttribute('aria-pressed',String(n===active));});
       // Relative orbital positions keep the active story in front. The
       // other four remain physical, independently floating glass objects.
