@@ -280,10 +280,10 @@ test('connector enterprise V1 preserves read-only boundaries and real headings',
     'The asset-kit illustration must be text-free');
 });
 
-test('all homepage icons meet contrast targets in each of twelve light and dark palettes',()=>{
-  const css=read('src/index.css');
+test('all homepage icons meet contrast targets across sixteen light and dark palettes',()=>{
+  const css=read('src/index.css')+'\n'+read('src/premium-palettes.css');
   const ids=Array.from(theme.matchAll(/\{ id: '([^']+)', name:/g),m=>m[1]);
-  assert.equal(ids.length,12, 'Do not silently remove an existing palette');
+  assert.equal(ids.length,16, 'The twelve existing palettes and four new editions must remain available');
   const cssBlock=selector=>{
     const start=css.indexOf(selector+' {');
     assert.notEqual(start,-1,selector+' has no CSS declaration');
@@ -310,12 +310,13 @@ test('all homepage icons meet contrast targets in each of twelve light and dark 
   };
   const lightTint=tint('.ym-studio-landing');
   const darkTint=tint(':root.dark[data-palette] .ym-studio-landing');
+  const editionIds=new Set(['graphite-silver','polar-steel','olive-reserve','terracotta-atelier']);
   let tested=0;
   for(const id of ids){
     for(const mode of ['light','dark']){
       const selector=id==='original'
         ? (mode==='light'?':root':'.dark')
-        : (mode==='light'?':root[data-palette="'+id+'"]':'.dark[data-palette="'+id+'"]');
+        : (mode==='light'?':root[data-palette="'+id+'"]':(editionIds.has(id)?':root.dark[data-palette="'+id+'"]':'.dark[data-palette="'+id+'"]'));
       const brand=hexToken(selector,'brand');
       const card=hexToken(selector,'bg-card');
       const foreground=hexToken(selector,mode==='light'?'brand-dark':'brand-light');
@@ -326,7 +327,7 @@ test('all homepage icons meet contrast targets in each of twelve light and dark 
       tested+=1;
     }
   }
-  assert.equal(tested,24,'Check every light/dark combination, not only the default');
+  assert.equal(tested,32,'Check every light/dark combination, not only the default');
 });
 
 test('performance cards preserve currency, percent and decimal formatting',()=>{
