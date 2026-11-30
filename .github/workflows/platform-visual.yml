@@ -36,6 +36,7 @@ jobs:
           node scripts/test-page-results-browser.mjs --palettes
           node scripts/test-platform-browser.mjs
           node scripts/test-color-contrast-browser.mjs
+          node scripts/test-living-studio-colors-browser.mjs
           node scripts/test-guide-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
