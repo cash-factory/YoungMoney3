@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "node --test src/lib/*.test.ts scripts/test-passwords.mjs",
+    "test": "node --test src/lib/*.test.ts scripts/test-passwords.mjs && node scripts/test-public-assets.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc -p tsconfig.worker.json",
@@ -22,7 +22,8 @@
     "cf:staging:deploy": "npm run build && wrangler deploy --config wrangler.staging.jsonc",
     "test:staging": "node --test scripts/prepare-staging.test.mjs scripts/verify-staging-schema.test.mjs scripts/check-staging-health.test.mjs",
     "test:ui": "node --test scripts/test-ui-contract.mjs scripts/test-mt5-broker-search.mjs",
-    "cf:staging:verify": "node scripts/verify-staging-schema.mjs"
+    "cf:staging:verify": "node scripts/verify-staging-schema.mjs",
+    "test:assets": "node scripts/test-public-assets.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
