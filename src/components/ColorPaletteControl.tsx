@@ -42,7 +42,8 @@ export function ColorPaletteControl({ compact = false }: { compact?: boolean }) 
         <p className="px-2 pb-3 text-[11px] leading-relaxed text-muted">Your choice is saved on this device and applies to the entire site.</p>
         {[
           { title: 'Original collection', options: COLOR_PALETTES.filter(option => ['original', 'true-pink', 'tiffany', 'charcoal-violet', 'cyprus', 'turmeric'].includes(option.id)) },
-          { title: 'Signature collection', options: COLOR_PALETTES.filter(option => !['original', 'true-pink', 'tiffany', 'charcoal-violet', 'cyprus', 'turmeric'].includes(option.id)) },
+          { title: 'Signature collection', options: COLOR_PALETTES.filter(option => !['original', 'true-pink', 'tiffany', 'charcoal-violet', 'cyprus', 'turmeric', 'graphite-silver', 'polar-steel', 'olive-reserve', 'terracotta-atelier'].includes(option.id)) },
+          { title: 'Studio editions · New', options: COLOR_PALETTES.filter(option => ['graphite-silver', 'polar-steel', 'olive-reserve', 'terracotta-atelier'].includes(option.id)) },
         ].map(group => (
           <section key={group.title} className="mb-2">
             <p className="px-2 py-2 text-[10px] font-bold uppercase tracking-wider text-muted">{group.title}</p>
