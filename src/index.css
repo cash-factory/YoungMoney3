@@ -532,8 +532,8 @@
 .dark[data-palette="craftylabs-studio"] {
   --bg-primary:#101013; --bg-secondary:#151519; --bg-card:#1b1b20; --bg-elevated:#222228;
   --text-primary:#f4f3f4; --border:#33343d; --border-strong:#484952;
-  --brand:#e32636; --brand-light:#f04450; --brand-dark:#bc1c2d;
-  --brand-text:#ff8186; --button-bg:#bc1c2d; --button-hover-bg:#9c1728;
+  --brand:#e32636; --brand-light:#ff6968; --brand-dark:#bc1c2d;
+  --brand-text:#ff8882; --button-bg:#bc1c2d; --button-hover-bg:#9c1728;
   --accent:#e6e4e6; --ember:#dc2a3b;
   --shadow-color:240 9% 2%;
   --mesh-1:rgba(227,38,54,.047); --mesh-2:rgba(240,240,243,.009); --mesh-3:rgba(227,38,54,.020);
