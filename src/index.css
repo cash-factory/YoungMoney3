@@ -522,7 +522,7 @@
   --bg-primary:#f1efed; --bg-secondary:#e8e4e2; --bg-card:#fffefd; --bg-elevated:#f7f5f3;
   --text-primary:#1c1b22; --border:#d2cdd0; --border-strong:#bcb8bd;
   --brand:#be2334; --brand-light:#dc3847; --brand-dark:#9e192a;
-  --brand-text:#992234; --button-bg:#b71e30; --button-hover-bg:#981627;
+  --brand-text:#992234; --button-bg:#d22332; --button-hover-bg:#b51b29;
   --accent:#4c4b54; --ember:#d22d3c;
   --shadow-color:240 10% 8%;
   --mesh-1:rgba(190,35,52,.035); --mesh-2:rgba(16,16,19,.014); --mesh-3:rgba(190,35,52,.015);
@@ -533,7 +533,7 @@
   --bg-primary:#101013; --bg-secondary:#151519; --bg-card:#1b1b20; --bg-elevated:#222228;
   --text-primary:#f4f3f4; --border:#33343d; --border-strong:#484952;
   --brand:#e32636; --brand-light:#ff6968; --brand-dark:#bc1c2d;
-  --brand-text:#ff8882; --button-bg:#bc1c2d; --button-hover-bg:#9c1728;
+  --brand-text:#ff8882; --button-bg:#d22332; --button-hover-bg:#b51b29;
   --accent:#e6e4e6; --ember:#dc2a3b;
   --shadow-color:240 9% 2%;
   --mesh-1:rgba(227,38,54,.047); --mesh-2:rgba(240,240,243,.009); --mesh-3:rgba(227,38,54,.020);
