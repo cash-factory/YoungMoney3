@@ -23,6 +23,18 @@ Files in `public/` are served directly by the app. Keep their existing paths sta
 
 The staging branch contains the current application and its favicon. The reusable `public/visuals/` library is also archived on the default branch. Inline grain and fallback-chevron SVGs remain in `src/index.css` with their consuming styles.
 
+## Home Lab and Living Desk asset archive
+
+Both `public/home-lab/` (editable concepts) and `public/home-living/` (frozen public homepage) contain their own complete, version-controlled SVG illustration and interface asset libraries. The two copies are intentional: homepage design changes must not silently change the published Living Desk.
+
+The **18 licensed editorial photographs** used by the platform-area explorer are archived **once** in [`public/assets/editorial/`](../public/assets/editorial/), with category-specific WebP files and a machine-verifiable [source, size and SHA-256 catalogue](../public/assets/editorial/catalog.json). Both concepts refer to those same-origin files; the SVG illustrations under their respective `arts/` directories remain local fallbacks. Source-page links and the [Unsplash License](https://unsplash.com/license) are retained in the [Home Lab photo credits](../public/home-lab/PHOTO-SOURCES.md) and [Living Desk credits](../public/home-living/PHOTO-SOURCES.md).
+
+To verify the archive and its references, run `npm run test:assets`. The source IDs, permitted host, WebP validation and refresh procedure are documented in [`scripts/sync-editorial-assets.py`](../scripts/sync-editorial-assets.py). Do not automatically import remote user uploads, broker screenshots or private account media into this public repository.
+
+### Externally delivered dependencies (not project-owned art)
+
+The following are **not** silently copied into the repository: Google Fonts stylesheets and font binaries (Inter, JetBrains Mono, DM Sans, Space Grotesk, Instrument Serif and IBM Plex Mono); the TradingView advanced-chart embedding service; and npm packages such as Lucide/Recharts. They remain subject to their respective licenses, delivery systems and terms. In particular, the TradingView hosted widget is a third-party service, not redistributable project artwork. Audit these dependencies before any offline-only distribution; this photo archive does not claim the entire application can run offline.
+
 ## Documentation & downloads
 
 | Folder / file | Contents |
