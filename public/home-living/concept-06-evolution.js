@@ -12,7 +12,32 @@
       !window.matchMedia('(forced-colors: active)').matches;
     if (!enabled) return;
 
+    const stage = host.querySelector('.living-stage');
+    if (!stage) return;
     const sections = [...host.querySelectorAll(selectors)];
+    // The static grid is one element covering the full page. Align each
+    // localized pointer highlight to that same origin, across section seams.
+    let layoutFrame = 0;
+    const alignToPage = () => {
+      layoutFrame = 0;
+      if (!stage.isConnected) return;
+      const origin = stage.getBoundingClientRect();
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        section.style.setProperty('--living-grid-phase-x', (origin.left - rect.left).toFixed(2) + 'px');
+        section.style.setProperty('--living-grid-phase-y', (origin.top - rect.top).toFixed(2) + 'px');
+      });
+    };
+    const onLayout = () => {
+      if (!layoutFrame) layoutFrame = window.requestAnimationFrame(alignToPage);
+    };
+    alignToPage();
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(onLayout);
+      observer.observe(stage);
+      sections.forEach(section => observer.observe(section));
+    }
+    window.addEventListener('resize', onLayout, { passive: true });
     sections.forEach(section => {
       if (section.querySelector(':scope > .living-grid-glow')) return;
       const light = document.createElement('span');
