@@ -515,30 +515,30 @@
 }
 
 
-/* CraftyLabs Studio — inspired by the user's CraftyLabs refined-original boards.
-   Studio black, signal red, editorial white, heavyweight typography, pill
-   navigation and angled signal ribbon. All selectors stay palette-scoped. */
+/* The default Studio palette follows the frozen Living Desk homepage:
+   graphite, mineral white, restrained scarlet. Keep the saved palette ID
+   stable so a visitor's existing settings and all alternative themes survive. */
 :root[data-palette="craftylabs-studio"] {
-  --bg-primary:#f8f7f7; --bg-secondary:#f0ecec; --bg-card:#ffffff; --bg-elevated:#fffafa;
-  --text-primary:#191417; --border:#e3d9dd; --border-strong:#cbb8bf;
-  --brand:#ff2145; --brand-light:#ff4b68; --brand-dark:#cc1835;
-  --brand-text:#c51933; --button-bg:#e31d3b;
-  --accent:#302126; --ember:#d62d4b;
-  --shadow-color:346 27% 10%;
-  --mesh-1:rgba(255,33,69,.04); --mesh-2:rgba(20,12,15,.02); --mesh-3:rgba(255,33,69,.02);
-  --glass-bg:rgba(255,252,252,.91); --glass-border:rgba(81,32,44,.11);
-  --studio-stripe-ink:#080809;
+  --bg-primary:#f1efed; --bg-secondary:#e8e4e2; --bg-card:#fffefd; --bg-elevated:#f7f5f3;
+  --text-primary:#1c1b22; --border:#d2cdd0; --border-strong:#bcb8bd;
+  --brand:#be2334; --brand-light:#dc3847; --brand-dark:#9e192a;
+  --brand-text:#992234; --button-bg:#b71e30; --button-hover-bg:#981627;
+  --accent:#4c4b54; --ember:#d22d3c;
+  --shadow-color:240 10% 8%;
+  --mesh-1:rgba(190,35,52,.035); --mesh-2:rgba(16,16,19,.014); --mesh-3:rgba(190,35,52,.015);
+  --glass-bg:rgba(255,254,253,.90); --glass-border:rgba(47,45,52,.12);
+  --studio-stripe-ink:#101013;
 }
 .dark[data-palette="craftylabs-studio"] {
-  --bg-primary:#080809; --bg-secondary:#101012; --bg-card:#141416; --bg-elevated:#1b1b1f;
-  --text-primary:#fafafa; --border:#343136; --border-strong:#555058;
-  --brand:#ff2145; --brand-light:#ff4b68; --brand-dark:#d40c30;
-  --brand-text:#ff647d; --button-bg:#e31d3b;
-  --accent:#f1e9eb; --ember:#ff4564;
-  --shadow-color:350 34% 2%;
-  --mesh-1:rgba(255,33,69,.075); --mesh-2:rgba(250,250,250,.009); --mesh-3:rgba(255,33,69,.025);
-  --glass-bg:rgba(14,14,16,.93); --glass-border:rgba(255,255,255,.10);
-  --studio-stripe-ink:#080809;
+  --bg-primary:#101013; --bg-secondary:#151519; --bg-card:#1b1b20; --bg-elevated:#222228;
+  --text-primary:#f4f3f4; --border:#33343d; --border-strong:#484952;
+  --brand:#e32636; --brand-light:#f04450; --brand-dark:#bc1c2d;
+  --brand-text:#ff8186; --button-bg:#bc1c2d; --button-hover-bg:#9c1728;
+  --accent:#e6e4e6; --ember:#dc2a3b;
+  --shadow-color:240 9% 2%;
+  --mesh-1:rgba(227,38,54,.047); --mesh-2:rgba(240,240,243,.009); --mesh-3:rgba(227,38,54,.020);
+  --glass-bg:rgba(24,24,29,.92); --glass-border:rgba(244,243,244,.09);
+  --studio-stripe-ink:#101013;
 }
 :root[data-palette] .ym-workspace .ym-sidebar {
   border-right:1px solid var(--border-strong);
