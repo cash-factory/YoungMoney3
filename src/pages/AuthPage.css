@@ -327,3 +327,37 @@
   .ym-auth-v2-modes button.is-active,.ym-auth-v2-submit {outline:2px solid Highlight;}
   .ym-auth-v2-stage {border-right:1px solid CanvasText;}
 }
+
+
+/* Living Desk brand harmonization — default site identity only. Other
+   explicitly selected palettes retain their own color semantics. */
+:root[data-palette="craftylabs-studio"] .ym-auth-v2 {
+  --ym-red:var(--brand);
+  --ym-red-soft:#f26a70;
+}
+:root[data-palette="craftylabs-studio"] .ym-auth-v2-stage {
+  background:
+    radial-gradient(ellipse at 83% 78%,color-mix(in srgb,var(--ym-red) 14%,transparent),transparent 41%),
+    linear-gradient(145deg,#101013 0%,#17171d 64%,#0c0c10 100%);
+  border-right-color:color-mix(in srgb,var(--ym-red) 24%,transparent);
+}
+:root[data-palette="craftylabs-studio"] .ym-auth-v2-stage::after {
+  background:color-mix(in srgb,var(--ym-red) 14%,transparent);
+}
+:root[data-palette="craftylabs-studio"] .ym-auth-v2-wordmark small,
+:root[data-palette="craftylabs-studio"] .ym-auth-v2-eyebrow,
+:root[data-palette="craftylabs-studio"] .ym-auth-v2-study-steps span {
+  color:#f18b8d;
+}
+:root[data-palette="craftylabs-studio"] .ym-auth-v2-stage-body h1 em {
+  color:#f26a70;
+}
+:root[data-palette="craftylabs-studio"] .ym-auth-v2-stage-footer i {
+  color:var(--ym-red);
+}
+:root[data-palette="craftylabs-studio"] .ym-auth-v2-study {
+  background:linear-gradient(145deg,rgba(27,27,32,.93),rgba(16,16,20,.97));
+}
+:root[data-palette="craftylabs-studio"] .ym-auth-v2-study-chart {
+  background:radial-gradient(ellipse at 73% 56%,color-mix(in srgb,var(--ym-red) 8%,transparent),transparent 65%);
+}
