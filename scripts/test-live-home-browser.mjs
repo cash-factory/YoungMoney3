@@ -96,6 +96,8 @@ try {
   assert.ok(grid.opacity >= .95, 'Permanent background grid must be visibly enabled');
   assert.match(grid.background,/linear-gradient/, 'Permanent background grid must have fineline geometry');
   assert.match(grid.size,/60px 60px/, 'Permanent background grid keeps deliberate spacing');
+  const darkLine = await hero.evaluate(node => getComputedStyle(node).getPropertyValue('--living-grid-line').trim());
+  assert.match(darkLine,/4[.]8%/, 'Dark grid must remain background-level contrast, not a bold pattern');
   assert.equal(await glowFrame.locator('.living-grid-glow').count(),6,
     'Every Living Desk content section receives a decorative glow layer');
   await hero.hover({position:{x:100,y:120}});
@@ -115,6 +117,8 @@ try {
   await glowFrame.locator('[data-living-theme-toggle]').click();
   const lightGrid = await glowFrame.locator('.living-hero').evaluate(node => Number(getComputedStyle(node,'::after').opacity));
   assert.ok(lightGrid >= .95, 'The fine grid must remain visible in light mode');
+  const lightLine = await glowFrame.locator('.living-hero').evaluate(node => getComputedStyle(node).getPropertyValue('--living-grid-line').trim());
+  assert.match(lightLine,/[.]038/, 'Light grid must remain a subtle background texture');
   assert.deepEqual(glowErrors,[],'Grid and glow must not cause browser errors');
   await glowPage.close();
 

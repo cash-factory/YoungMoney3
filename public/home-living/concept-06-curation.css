@@ -452,8 +452,10 @@
 
 /* Homepage baseline / restored FINELINE grid and cursor illumination.
    Keep this in the frozen public-home copy, never in the editable Home Lab.
-   The fine grid remains visible without pointer motion; cursor glow is an
-   enhancement for fine-pointer devices only. Both stay behind real content. */
+   The underlying grid is a nearly imperceptible background texture. The
+   cursor glow remains a localized accent on fine-pointer devices only. */
+.concept-living { --living-grid-line: color-mix(in srgb,var(--ink) 4.8%,transparent); }
+.concept-living[data-living-theme="light"] { --living-grid-line: rgba(23,27,35,.038); }
 .concept-living .living-hero::after,
 .concept-living .living-manifesto::before,
 .concept-living .living-method::before,
@@ -461,8 +463,8 @@
 .concept-living .living-platform::before,
 .concept-living .living-outro::before {
   background-image:
-    linear-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px),
-    linear-gradient(90deg,color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px);
+    linear-gradient(var(--living-grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--living-grid-line) 1px,transparent 1px);
   background-size:60px 60px;
   background-position:center top;
   opacity:1;
@@ -475,8 +477,8 @@
 .concept-living[data-living-theme="light"] .living-outro::before {
   opacity:1;
   background-image:
-    linear-gradient(rgba(23,27,35,.085) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(23,27,35,.085) 1px,transparent 1px);
+    linear-gradient(var(--living-grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--living-grid-line) 1px,transparent 1px);
 }
 .concept-living .living-grid-glow {
   background-image:
