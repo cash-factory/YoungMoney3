@@ -164,10 +164,10 @@ export function Mt5Connections() {
   const selected = trades.find(t=>t.id===imported);
   const matches = trades.filter(t=>selected && source(t)!=='mt5' && selected.pair===t.pair && t.account_id===selected.account_id && t.direction===selected.direction);
   return <main className="ym-connection-hub space-y-5">
-    <SectionHeader title="MT5 Connections" subtitle="Your connected computers and broker accounts — one place to manage them." />
+    <SectionHeader title="MT5 Connections" subtitle="Pair a Windows PC, connect your MT5 accounts and check trade capture." />
     <div className="ym-connection-summary-meta">
       <span className="ym-check-time" role="status" aria-live="off">
-        {lastCheckedAt ? 'Last checked ' + new Date(lastCheckedAt).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}) : 'Checking connection status…'}
+        {lastCheckedAt ? 'Last checked ' + new Date(lastCheckedAt).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}) : error ? 'Connection status unavailable' : 'Checking connection status…'}
       </span>
       <button type="button" className="btn-secondary" disabled={!!busyAction}
         onClick={()=>void run(refresh,'Account status refreshed.','refresh-status')}>
@@ -175,9 +175,9 @@ export function Mt5Connections() {
       </button>
     </div>
     <div className="ym-connection-summary" aria-label="Connection overview">
-      <div><Monitor size={17}/><span><strong>{devices.length}</strong><small>Paired PCs</small></span></div>
-      <div><Link2 size={17}/><span><strong>{activeLinks.filter(l=>l.status==='connected').length}</strong><small>Linked accounts</small></span></div>
-      <div data-attention={notMonitoringCount>0}><AlertTriangle size={17}/><span><strong>{notMonitoringCount}</strong><small>Not monitoring</small></span></div>
+      <div><Monitor size={17}/><span><strong>{loaded ? devices.length : '—'}</strong><small>Paired PCs</small></span></div>
+      <div><Link2 size={17}/><span><strong>{loaded ? activeLinks.filter(l=>l.status==='connected').length : '—'}</strong><small>Linked accounts</small></span></div>
+      <div data-attention={notMonitoringCount>0}><AlertTriangle size={17}/><span><strong>{loaded ? notMonitoringCount : '—'}</strong><small>Not monitoring</small></span></div>
     </div>
     {feedback && <div role={feedback.kind==='error'?'alert':'status'} className="ym-action-feedback" data-kind={feedback.kind}>
       {feedback.kind==='success'?<CheckCircle2 size={19}/>:feedback.kind==='error'?<AlertTriangle size={19}/>:<RefreshCw className="animate-spin" size={17}/>}
@@ -187,6 +187,13 @@ export function Mt5Connections() {
     {setupHint && <div className="ym-action-feedback" data-kind="info" role="status"><CircleHelp size={17}/><span>{setupHint}</span><button type="button" aria-label="Dismiss" onClick={()=>setSetupHint('')}><X size={16}/></button></div>}
     {error && !feedback && <div className="ym-action-feedback" data-kind="error" role="alert"><AlertTriangle size={16}/>{error}</div>}
     {capturePaused && <div className="ym-action-feedback" data-kind="warning" role="alert"><AlertTriangle size={17}/>Capture paused by your staging administrator.</div>}
+    <section className="ym-signal-launch" aria-labelledby="signal-launch-title">
+      <div className="ym-signal-launch-copy">
+        <h2 id="signal-launch-title">Signal Desk for Windows</h2>
+        <p>Install Signal Desk on the PC running MT5. Use a pairing code to connect it to this journal.</p>
+      </div>
+      <a className="ym-signal-launch-link" href="/connector-download.html"><Laptop size={17} aria-hidden="true"/> Get Signal Desk <ArrowRight size={16} aria-hidden="true"/></a>
+    </section>
     <details className="ym-connection-path">
       <summary><CircleHelp size={16} aria-hidden="true"/> How to confirm a working connection</summary>
       <ol>
@@ -197,20 +204,11 @@ export function Mt5Connections() {
       </ol>
       <p>Copying requires separate account-specific consent. Pairing or monitoring never enables order execution.</p>
     </details>
-    <section className="ym-signal-launch" aria-label="Windows connector download">
-      <div className="ym-signal-launch-copy">
-        <span className="ym-signal-launch-kicker">SIGNAL DESK / THE WINDOWS CONNECTOR</span>
-        <h2>A calmer way to connect your trading world.</h2>
-        <p>One place to add MT5 accounts, verify capture and recover after a disconnection. Guided steps and clear account status are built in.</p>
-        <div className="ym-signal-launch-features"><span>Guided setup</span><span>Account-level control</span><span>Verified capture</span></div>
-      </div>
-      <a className="ym-signal-launch-link" href="/connector-download.html"><Laptop size={17}/> Get Signal Desk <ArrowRight size={16}/></a>
-    </section>
     {outdatedCapturePc && <div className="ym-action-feedback" data-kind="warning" role="status"><AlertTriangle size={17}/><span>A newer connector may be available for your linked MT5 account. Check the latest published version and checksum before updating; retain the same Windows user to preserve pairing and pending capture records. Do not unpair or remove the account. <a href="/connector-download.html" rel="noopener noreferrer" className="underline font-semibold">View latest connector</a>.</span></div>}
 
     <section className="card ym-connection-section ym-account-discovery" aria-labelledby="mt5-discovery-title">
       <header className="ym-connection-heading">
-        <div><p className="ym-connection-eyebrow">01 / ACCOUNT DISCOVERY</p><h2 id="mt5-discovery-title">Find accounts from Signal Desk</h2>
+        <div><h2 id="mt5-discovery-title">Find accounts from Signal Desk</h2>
           <p className="ym-discovery-intro">Create an account in the Windows connector, sign in to MT5, then scan the selected PC here. You choose which verified account to monitor; copying requires separate approval.</p>
         </div>
         <button type="button" className="btn-secondary" onClick={startAccountSetup} aria-expanded={showAccountGuide} aria-controls="ym-mt5-howto"><Laptop size={16}/> {showAccountGuide?'Hide account guide':'How to add an account'}</button>
@@ -229,7 +227,7 @@ export function Mt5Connections() {
           <span role="status">{devices.length===0?'No PC paired yet':`${devices.length} paired PC${devices.length===1?'':'s'} available`}</span>
         </div>
       </div>}
-      {devices.length===0&&<div className="ym-connection-empty"><Monitor size={25}/><strong>No paired computer yet</strong><p>Pair the Windows connector before scanning for MT5 accounts.</p></div>}
+      {loaded && devices.length===0&&<div className="ym-connection-empty"><Monitor size={25}/><strong>No paired computer yet</strong><p>Pair the Windows connector before scanning for MT5 accounts.</p></div>}
       <div className="ym-discovery-devices">
         {devices.map(pc=>{
           const available=discoveries.filter(a=>a.device===pc.id);
@@ -267,13 +265,13 @@ export function Mt5Connections() {
     </section>
     <section className="card ym-connection-section" aria-labelledby="paired-pc-title">
       <header className="ym-connection-heading">
-        <div><p className="ym-connection-eyebrow">02 / YOUR DEVICES</p><h2 id="paired-pc-title">Paired PCs</h2></div>
+        <div><h2 id="paired-pc-title">Paired PCs</h2></div>
         <div className="ym-connection-actions">
           <button type="button" className="btn-primary" disabled={capturePaused||!!busyAction} onClick={startAccountSetup}>Add in connector <ArrowRight size={15}/></button>
           <button type="button" className="btn-secondary" disabled={capturePaused||!!busyAction} onClick={()=>{
             if(devices.length && !window.confirm('Pair a different computer? If it is this same PC, reopen its existing connector instead.'))return;
             void run(async()=>setCode((await action('pair')).code),'Pairing code created. Enter it in the connector within five minutes.','pair');
-          }}>Pair another PC</button>
+          }}>{devices.length ? 'Pair another PC' : 'Pair this PC'}</button>
         </div>
       </header>
       {code && <div className="ym-connection-code" role="status"><span>Enter this code in your connector within five minutes</span><strong className="select-all">{code}</strong><button type="button" className="btn-secondary" onClick={()=>{void navigator.clipboard.writeText(code).then(()=>announceAction('success','Pairing code copied.')).catch(()=>announceAction('error','Clipboard unavailable. Select and copy the code manually.'));}}>Copy code</button></div>}
@@ -338,7 +336,7 @@ export function Mt5Connections() {
     </section>
     <section id="ym-linked-accounts" className="card ym-connection-section" aria-labelledby="linked-accounts-title">
       <header className="ym-connection-heading">
-        <div><p className="ym-connection-eyebrow">03 / BROKER CONNECTIONS</p><h2 id="linked-accounts-title">Linked accounts <span className="ym-section-count">{visibleLinks.length}</span></h2></div>
+        <div><h2 id="linked-accounts-title">Linked accounts <span className="ym-section-count">{visibleLinks.length}</span></h2></div>
         {selectedPc && <button type="button" className="btn-secondary" onClick={()=>{setSelectedPcId(null);setSelectedAccountId(null);}}>Show all PCs <X size={14}/></button>}
       </header>
       {selectedPc && <p className="ym-context-short">Showing accounts on <strong>{pairedPcName(selectedPc)}</strong>.</p>}
