@@ -54,29 +54,11 @@
   // 18 distinct free-to-use editorial photographs, not representations of
   // YM-FX screens or evidence. Source pages and license: PHOTO-SOURCES.md.
   // Local self-hosted SVGs remain visible if a photograph cannot load.
-  const topicPhotoIds = Object.freeze([
-    'photo-1752225494606-ae09aca08bea', // Journal — dark desk and notebooks
-    'photo-1768055105681-7d2096c5165f', // Trades — market-monitor workspace
-    'photo-1768055104910-8c8d213835fb', // Weekly reviews — checklist
-    'photo-1748439435495-722cc1728b7e', // Analytics — financial screens
-    'photo-1772588627475-fd08b4e4d7ce', // Playbook — blank notebook
-    'photo-1768055104929-cf2317674a80', // Setups — chart analysis
-    'photo-1768055104923-a6f76e7478c7', // Risk management — calculation
-    'photo-1692158962119-8103c7d78c86', // Goals — written plan
-    'photo-1762427354397-854a52e0ded7', // Market sessions — market research
-    'photo-1759752393850-828c6550a48f', // Testing workspace — desk study
-    'photo-1723465554601-4f86477a0ce3', // Brokers & charting — monitors
-    'photo-1648913133706-57b52812afde', // Copy Studio — multiple devices
-    'photo-1778146476147-5f8d4bd03c79', // AI insights — analysis workstation
-    'photo-1681838514946-a446603b100a', // Media library — creator workspace
-    'photo-1781690643160-73d0743dfbde', // Notes — lamplit writing
-    'photo-1770003354577-82b2a2d09d19', // Study material — books at desk
-    'photo-1768428581300-157f55d32cc2', // MT5 connections — laptop
-    'photo-1787062421104-ef07371ef394'  // Calendar — planner
-  ]);
+  // Deterministic locally archived WebP assets; each photo's source and
+  // SHA-256 are recorded at /assets/editorial/catalog.json.
   const topicPhotoUrl = index =>
-    'https://images.unsplash.com/'+topicPhotoIds[index]+'?auto=format&fit=crop&w=1100&h=700&q=77';
-  const topicPhotoCss = index => 'url("'+topicPhotoUrl(index)+'")';
+    '/assets/editorial/'+detailIllustrations[index]+'.webp';
+    const topicPhotoCss = index => 'url("'+topicPhotoUrl(index)+'")';
   const loadedPhotos=new Set();
   let photoRequest=0;
   const stories = [

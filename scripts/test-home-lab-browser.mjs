@@ -328,7 +328,7 @@ try {
         assert.ok(await page.locator('.living-explorer-topic-media').evaluate(el=>{
           const state=el.dataset.photoState;
           const fallback=getComputedStyle(el.querySelector('.living-explorer-topic-image')).opacity;
-          return /images\.unsplash\.com\/photo-/.test(el.dataset.photoUrl||'') &&
+          return /\/assets\/editorial\/journal[.]webp$/.test(el.dataset.photoUrl||'') &&
             ['loading','ready','fallback'].includes(state) &&
             (state==='fallback'||Number(fallback)===0);
         }), 'Explorer never flashes a different SVG while an editorial photo is loading');

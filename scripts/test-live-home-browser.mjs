@@ -40,6 +40,14 @@ try {
     assert.equal(await frame.locator('.concept-living').getAttribute('data-living-theme'),'light','Appearance control works');
     await frame.locator('[data-explorer-area="3"]').click();
     assert.equal(await frame.locator('[data-explorer-area="3"]').getAttribute('aria-pressed'),'true','Platform area selection works');
+    assert.equal(await frame.locator('.living-explorer-topic-media').getAttribute('data-photo-url'),
+      '/assets/editorial/analytics.webp',
+      'Explorer must request its committed same-origin photograph, not a remote CDN URL');
+    await frame.locator('.living-explorer-topic-media[data-photo-state="ready"]').waitFor({timeout:15000});
+    const photoBackground = await frame.locator('.living-explorer-topic-media').evaluate(el =>
+      getComputedStyle(el, '::before').backgroundImage);
+    assert.match(photoBackground,/\/assets\/editorial\/analytics[.]webp/,
+      'Browser must render the committed local editorial photo');
     await page.screenshot({path:`artifacts/home-lab/live-home-${width}.png`,fullPage:false});
     await frame.locator('.living-main-cta').first().click();
     await embedded.waitFor({state:'detached',timeout:10000});

@@ -33,7 +33,7 @@ export function LivingDeskLandingPage({ onEnter }: { onEnter: () => void }) {
   return (
     <iframe
       ref={frame}
-      src="/home-living/live.html?concept=06&v=06-19"
+      src="/home-living/live.html?concept=06&v=06-19-assets-1"
       title="YoungMoney FX — Trading journal homepage"
       className="fixed inset-0 block h-full w-full border-0"
       loading="eager"
