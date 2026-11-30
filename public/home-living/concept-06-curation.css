@@ -450,43 +450,58 @@
 }
 
 
-/* Homepage baseline / restored FINELINE grid and cursor illumination.
-   Keep this in the frozen public-home copy, never in the editable Home Lab.
-   The underlying grid is a nearly imperceptible background texture. The
-   cursor glow remains a localized accent on fine-pointer devices only. */
-.concept-living { --living-grid-line: color-mix(in srgb,var(--ink) 4.8%,transparent); }
-.concept-living[data-living-theme="light"] { --living-grid-line: rgba(23,27,35,.038); }
+/* Living Desk / a single continuous FINELINE coordinate system.
+   One pattern is painted across the ENTIRE page, rather than being restarted
+   and re-centered in individual sections. Grid geometry never enters layout. */
+.concept-living {
+  --living-grid-cell:52px;
+  --living-grid-line:color-mix(in srgb,var(--ink) 4.8%,transparent);
+}
+.concept-living[data-living-theme="light"] {
+  --living-grid-line:rgba(23,27,35,.038);
+}
+.concept-living .living-stage {
+  position:relative;
+  isolation:isolate;
+}
+.concept-living .living-stage::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background-image:
+    linear-gradient(var(--living-grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--living-grid-line) 1px,transparent 1px);
+  background-size:var(--living-grid-cell) var(--living-grid-cell);
+  background-position:0 0;
+  background-repeat:repeat;
+}
+/* Retire only the old per-section grids; keep other artwork and surfaces. */
 .concept-living .living-hero::after,
 .concept-living .living-manifesto::before,
 .concept-living .living-method::before,
 .concept-living .living-evidence::before,
 .concept-living .living-platform::before,
 .concept-living .living-outro::before {
-  background-image:
-    linear-gradient(var(--living-grid-line) 1px,transparent 1px),
-    linear-gradient(90deg,var(--living-grid-line) 1px,transparent 1px);
-  background-size:60px 60px;
-  background-position:center top;
-  opacity:1;
+  background-image:none !important;
+  opacity:0 !important;
 }
-.concept-living[data-living-theme="light"] .living-hero::after,
-.concept-living[data-living-theme="light"] .living-manifesto::before,
-.concept-living[data-living-theme="light"] .living-method::before,
-.concept-living[data-living-theme="light"] .living-evidence::before,
-.concept-living[data-living-theme="light"] .living-platform::before,
-.concept-living[data-living-theme="light"] .living-outro::before {
-  opacity:1;
-  background-image:
-    linear-gradient(var(--living-grid-line) 1px,transparent 1px),
-    linear-gradient(90deg,var(--living-grid-line) 1px,transparent 1px);
-}
+/* The localized glow remains behind content, but its 52px cells share the
+   page's origin. JS calculates each section's offset only on layout changes. */
 .concept-living .living-grid-glow {
   background-image:
     linear-gradient(rgba(247,53,85,.60) 1px,transparent 1px),
     linear-gradient(90deg,rgba(247,53,85,.60) 1px,transparent 1px),
     radial-gradient(circle 230px at var(--living-glow-x,50%) var(--living-glow-y,50%),rgba(235,36,69,.19),transparent 76%);
-  background-size:60px 60px,60px 60px,100% 100%;
-  background-position:center top,center top,center;
+  background-size:
+    var(--living-grid-cell) var(--living-grid-cell),
+    var(--living-grid-cell) var(--living-grid-cell),
+    100% 100%;
+  background-position:
+    var(--living-grid-phase-x,0px) var(--living-grid-phase-y,0px),
+    var(--living-grid-phase-x,0px) var(--living-grid-phase-y,0px),
+    0 0;
   -webkit-mask-image:radial-gradient(circle 210px at var(--living-glow-x,50%) var(--living-glow-y,50%),#000 0%,rgba(0,0,0,.78) 43%,transparent 100%);
   mask-image:radial-gradient(circle 210px at var(--living-glow-x,50%) var(--living-glow-y,50%),#000 0%,rgba(0,0,0,.78) 43%,transparent 100%);
   transition:opacity .2s ease;
@@ -502,5 +517,8 @@
   opacity:.82;
 }
 @media (prefers-reduced-motion:reduce) {
-  .concept-living .living-grid-glow { transition:none; }
+  .concept-living .living-grid-glow {transition:none;}
+}
+@media (forced-colors:active) {
+  .concept-living .living-stage::before {display:none;}
 }

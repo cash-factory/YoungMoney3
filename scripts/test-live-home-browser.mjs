@@ -89,17 +89,48 @@ try {
   const glowFrame = glowPage.frameLocator('iframe[title="YoungMoney FX — Trading journal homepage"]');
   const hero = glowFrame.locator('.living-hero');
   await hero.waitFor({timeout:20000});
-  const grid = await hero.evaluate(node => {
-    const style = getComputedStyle(node,'::after');
-    return { opacity:Number(style.opacity), background:style.backgroundImage, size:style.backgroundSize };
+  const stage = glowFrame.locator('.living-stage');
+  const grid = await stage.evaluate(node => {
+    const style = getComputedStyle(node,'::before');
+    const sectionClasses = ['living-hero','living-manifesto','living-method','living-evidence','living-platform','living-outro'];
+    const localGrids = sectionClasses.map(name => {
+      const section = node.querySelector('.'+name);
+      const pseudo = getComputedStyle(section,name==='living-hero'?'::after':'::before');
+      return {name,background:pseudo.backgroundImage,opacity:Number(pseudo.opacity)};
+    });
+    const footer = node.querySelector('.living-footer');
+    return {
+      opacity:Number(style.opacity),
+      background:style.backgroundImage,
+      size:style.backgroundSize,
+      localGrids,
+      coversFooter:node.getBoundingClientRect().bottom >= footer.getBoundingClientRect().bottom-1
+    };
   });
-  assert.ok(grid.opacity >= .95, 'Permanent background grid must be visibly enabled');
-  assert.match(grid.background,/linear-gradient/, 'Permanent background grid must have fineline geometry');
-  assert.match(grid.size,/60px 60px/, 'Permanent background grid keeps deliberate spacing');
+  assert.ok(grid.opacity >= .95, 'One page-wide background grid is visible');
+  assert.match(grid.background,/linear-gradient/, 'Page grid must have fineline geometry');
+  assert.match(grid.size,/52px 52px/, 'Grid squares become slightly smaller: 52px');
+  assert.ok(grid.coversFooter, 'One grid plane covers the full document, including footer');
+  assert.equal(grid.localGrids.length,6);
+  assert.ok(grid.localGrids.every(x=>x.background==='none' && x.opacity===0),
+    'Section-specific grid overlays must be retired; none may restart at a boundary');
   const darkLine = await hero.evaluate(node => getComputedStyle(node).getPropertyValue('--living-grid-line').trim());
   assert.match(darkLine,/4[.]8%/, 'Dark grid must remain background-level contrast, not a bold pattern');
   assert.equal(await glowFrame.locator('.living-grid-glow').count(),6,
-    'Every Living Desk content section receives a decorative glow layer');
+    'Each section retains an independent, background-only cursor glow');
+  const phases = await stage.evaluate(node => {
+    const origin = node.getBoundingClientRect();
+    return [...node.querySelectorAll('.living-hero,.living-manifesto,.living-method,.living-evidence,.living-platform,.living-outro')].map(section=>{
+      const rect=section.getBoundingClientRect(),style=getComputedStyle(section);
+      return {
+        dx:Math.abs(parseFloat(style.getPropertyValue('--living-grid-phase-x'))-(origin.left-rect.left)),
+        dy:Math.abs(parseFloat(style.getPropertyValue('--living-grid-phase-y'))-(origin.top-rect.top))
+      };
+    });
+  });
+  assert.equal(phases.length,6);
+  assert.ok(phases.every(p=>p.dx<1 && p.dy<1),
+    'Every cursor-highlight grid uses the same full-page origin, including across section breaks');
   await hero.hover({position:{x:100,y:120}});
   await glowFrame.locator('.living-hero[data-grid-glow="on"] > .living-grid-glow').waitFor({timeout:8000});
   await glowPage.waitForFunction(() => {
@@ -113,10 +144,10 @@ try {
   });
   assert.equal(lit.display,'block','Mouse-led glow must not be hidden on fine-pointer desktop');
   assert.match(lit.background,/radial-gradient/, 'Glow includes a soft red halo');
-  assert.match(lit.size,/60px 60px/, 'Glowing grid must align with the static fine grid');
+  assert.match(lit.size,/52px 52px/, 'Glowing grid must align with the smaller full-page cells');
   await glowFrame.locator('[data-living-theme-toggle]').click();
-  const lightGrid = await glowFrame.locator('.living-hero').evaluate(node => Number(getComputedStyle(node,'::after').opacity));
-  assert.ok(lightGrid >= .95, 'The fine grid must remain visible in light mode');
+  const lightGrid = await stage.evaluate(node => Number(getComputedStyle(node,'::before').opacity));
+  assert.ok(lightGrid >= .95, 'The continuous page grid must remain visible in light mode');
   const lightLine = await glowFrame.locator('.living-hero').evaluate(node => getComputedStyle(node).getPropertyValue('--living-grid-line').trim());
   assert.match(lightLine,/[.]038/, 'Light grid must remain a subtle background texture');
   assert.deepEqual(glowErrors,[],'Grid and glow must not cause browser errors');
