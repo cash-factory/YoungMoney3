@@ -73,7 +73,7 @@ test('four Studio Editions supply accessible semantic tokens for both appearance
   const entry=read('src/main.tsx');
   assert.ok(entry.includes("import './premium-palettes.css';"),'The new palettes must be loaded in the running application');
   const editions=['graphite-silver','polar-steel','olive-reserve','terracotta-atelier'];
-  const paletteIds=Array.from(theme.matchAll(/\\{ id: '([^']+)', name:/g),match=>match[1]);
+  const paletteIds=Array.from(theme.matchAll(/\{ id: '([^']+)', name:/g),match=>match[1]);
   assert.equal(new Set(paletteIds).size,paletteIds.length,'Palette IDs must remain unique');
   assert.equal(paletteIds.length,16,'Keep the twelve existing themes plus four editions');
   const luminance=hex=>hex.match(/[a-f0-9]{2}/gi).map(value=>parseInt(value,16)/255)
@@ -88,7 +88,7 @@ test('four Studio Editions supply accessible semantic tokens for both appearance
       const start=css.indexOf(selector+' {');
       assert.ok(start>=0,'Missing light/dark edition '+selector);
       const body=css.slice(start+selector.length+2,css.indexOf('}',start));
-      const tokens=Object.fromEntries([...body.matchAll(/(--[\\w-]+):\\s*(#[a-f0-9]{6})/gi)].map(match=>[match[1],match[2]]));
+      const tokens=Object.fromEntries([...body.matchAll(/(--[\w-]+):\s*(#[a-f0-9]{6})/gi)].map(match=>[match[1],match[2]]));
       for(const token of ['--bg-primary','--bg-card','--text-primary','--text-secondary','--text-muted','--brand','--brand-text','--button-bg','--accent']) {
         assert.ok(tokens[token],'Missing '+token+' for '+selector);
       }
