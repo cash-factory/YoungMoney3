@@ -164,6 +164,19 @@
   box-shadow:0 4px 16px rgb(115 35 57 / .13);
 }
 
+/* The default Studio uses the same charcoal/scarlet tonal treatment as
+   Living Desk. Keep other named palettes' existing calendar treatment. */
+:root[data-palette="craftylabs-studio"] .ym-workspace .ym-calendar-today {
+  color:var(--brand-text) !important;
+  background:linear-gradient(125deg,var(--bg-card),color-mix(in srgb,var(--brand) 8%,var(--bg-card))) !important;
+  border-color:color-mix(in srgb,var(--brand) 29%,var(--border)) !important;
+  box-shadow:0 3px 12px color-mix(in srgb,var(--brand) 7%,transparent);
+}
+:root[data-palette="craftylabs-studio"] .ym-workspace .ym-calendar-today:hover {
+  background:linear-gradient(125deg,var(--bg-card),color-mix(in srgb,var(--brand) 13%,var(--bg-card))) !important;
+  box-shadow:0 4px 16px color-mix(in srgb,var(--brand) 11%,transparent);
+}
+
 /* 9–10 / The same small tonal cue for strategy and linked account cards. */
 .ym-workspace .ym-strategy-record .ym-strategy-title,
 .ym-workspace .ym-broker-account-card .ym-account-card-title{
