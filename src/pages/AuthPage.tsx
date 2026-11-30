@@ -108,10 +108,10 @@ export function AuthPage({ onBack }: { onBack?: () => void }) {
             <div className="ym-auth-v2-study-chart" aria-hidden="true">
               <svg viewBox="0 0 520 180" preserveAspectRatio="none" fill="none">
                 <path d="M0 45H520M0 90H520M0 135H520M75 0V180M170 0V180M265 0V180M360 0V180M455 0V180" stroke="currentColor" strokeOpacity=".11" />
-                <path d="M12 141L48 131L81 140L125 108L170 121L207 87L250 99L285 78L326 92L373 56L404 65L446 31L492 42L510 27" stroke="#fa274e" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"/>
-                <path d="M12 141L48 131L81 140L125 108L170 121L207 87L250 99L285 78L326 92L373 56L404 65L446 31L492 42L510 27V180H12Z" fill="#fa274e" fillOpacity=".06"/>
+                <path d="M12 141L48 131L81 140L125 108L170 121L207 87L250 99L285 78L326 92L373 56L404 65L446 31L492 42L510 27" stroke="var(--ym-chart-accent, #fa274e)" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"/>
+                <path d="M12 141L48 131L81 140L125 108L170 121L207 87L250 99L285 78L326 92L373 56L404 65L446 31L492 42L510 27V180H12Z" fill="var(--ym-chart-accent, #fa274e)" fillOpacity=".06"/>
                 <path d="M12 45H510" stroke="#9cdcc4" strokeWidth="1" strokeDasharray="5 6"/>
-                <circle cx="510" cy="27" r="5" fill="#fa274e"/>
+                <circle cx="510" cy="27" r="5" fill="var(--ym-chart-accent, #fa274e)"/>
               </svg>
               <div><span>PLAN</span><span>CAPTURE</span><span>REVIEW</span></div>
             </div>

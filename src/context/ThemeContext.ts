@@ -15,7 +15,7 @@ export const COLOR_PALETTES: { id: ColorPalette; name: string; detail: string; s
   { id: 'black-opal', name: 'Black Opal', detail: 'Ink · jade · antique brass', swatch: '#69c6a1', accents: ['#101d1a','#69c6a1','#dfbc78'] },
   { id: 'royal-amethyst', name: 'Royal Amethyst', detail: 'Aubergine · lilac · glacier', swatch: '#bb9cfb', accents: ['#21172e','#bb9cfb','#96d9e9'] },
   { id: 'champagne-noir', name: 'Champagne Noir', detail: 'Onyx · champagne · rose quartz', swatch: '#dfbd86', accents: ['#201b1c','#dfbd86','#e9aeb3'] },
-  { id: 'craftylabs-studio', name: 'CraftyLabs Studio', detail: 'Living Desk palette · graphite · scarlet · mineral white', swatch: '#e32636', accents: ['#101013','#e32636','#f4f3f4'] },
+  { id: 'craftylabs-studio', name: 'CraftyLabs Studio', detail: 'Living Desk palette · graphite · scarlet · mineral white', swatch: '#e60012', accents: ['#101013','#e60012','#f4f3f4'] },
 ];
 interface ThemeCtx { theme: Theme; palette: ColorPalette; toggle: () => void; setPalette: (palette: ColorPalette) => void; }
 
