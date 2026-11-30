@@ -1,0 +1,164 @@
+[
+  {
+    "index": 0,
+    "category": "journal",
+    "path": "/assets/editorial/journal.webp",
+    "unsplash_photo_id": "photo-1752225494606-ae09aca08bea",
+    "sha256": "be68a0a5016942fcbc35782e7f8247d78d14cabe3acfc60423b49303090813f9",
+    "bytes": 146574,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  },
+  {
+    "index": 1,
+    "category": "trades",
+    "path": "/assets/editorial/trades.webp",
+    "unsplash_photo_id": "photo-1768055105681-7d2096c5165f",
+    "sha256": "e2e0ac2b3bc9a12f614481e9871f0fbd299e35443f477811a3bde768ea6caf59",
+    "bytes": 73648,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  },
+  {
+    "index": 2,
+    "category": "weekly-reviews",
+    "path": "/assets/editorial/weekly-reviews.webp",
+    "unsplash_photo_id": "photo-1768055104910-8c8d213835fb",
+    "sha256": "02a22f6c0fd450c1a72fbfdae9c857c8a9f1c613890929b87f0e1b96aa782f4e",
+    "bytes": 49462,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  },
+  {
+    "index": 3,
+    "category": "analytics",
+    "path": "/assets/editorial/analytics.webp",
+    "unsplash_photo_id": "photo-1748439435495-722cc1728b7e",
+    "sha256": "88a9ee1ce76197c24e4336d021bfd6636b84b4d9276fa96c5fcf4ee5eaf1f27f",
+    "bytes": 227780,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  },
+  {
+    "index": 4,
+    "category": "playbook",
+    "path": "/assets/editorial/playbook.webp",
+    "unsplash_photo_id": "photo-1772588627475-fd08b4e4d7ce",
+    "sha256": "f87e57690be757fc32e9aa674de2be98deedd2540758052d006598f5a9b0620d",
+    "bytes": 105568,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  },
+  {
+    "index": 5,
+    "category": "setups",
+    "path": "/assets/editorial/setups.webp",
+    "unsplash_photo_id": "photo-1768055104929-cf2317674a80",
+    "sha256": "974375a98461bd0bca6137002c42247dc4ebf980b61dfc201d1fea91ea294701",
+    "bytes": 74824,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  },
+  {
+    "index": 6,
+    "category": "risk-management",
+    "path": "/assets/editorial/risk-management.webp",
+    "unsplash_photo_id": "photo-1768055104923-a6f76e7478c7",
+    "sha256": "a1fc875ddac8c61d7b8d10521daf04c71dbaa33f37349fc303e2415691de44db",
+    "bytes": 64484,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  },
+  {
+    "index": 7,
+    "category": "goals",
+    "path": "/assets/editorial/goals.webp",
+    "unsplash_photo_id": "photo-1692158962119-8103c7d78c86",
+    "sha256": "202e26160683ab35c590919dac838e92074ec15f12af641d0cc8afbd5a4185d8",
+    "bytes": 134044,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  },
+  {
+    "index": 8,
+    "category": "market-sessions",
+    "path": "/assets/editorial/market-sessions.webp",
+    "unsplash_photo_id": "photo-1762427354397-854a52e0ded7",
+    "sha256": "350ba8a5975cba7079b4438ab43b5be9b63e1ef619ca8e059c120a3b0862f0db",
+    "bytes": 52898,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  },
+  {
+    "index": 9,
+    "category": "testing-workspace",
+    "path": "/assets/editorial/testing-workspace.webp",
+    "unsplash_photo_id": "photo-1759752393850-828c6550a48f",
+    "sha256": "41acfcdf0c33bfb2476defab8b7d6da86baf6cbf61414bb402943722a523b73b",
+    "bytes": 51542,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  },
+  {
+    "index": 10,
+    "category": "brokers-charting",
+    "path": "/assets/editorial/brokers-charting.webp",
+    "unsplash_photo_id": "photo-1723465554601-4f86477a0ce3",
+    "sha256": "7e2c023589b75c488ec1d06cf8dfe57ef5d27ed8068b911b9f2af8dcbf31fb9a",
+    "bytes": 100668,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  },
+  {
+    "index": 11,
+    "category": "copy-studio",
+    "path": "/assets/editorial/copy-studio.webp",
+    "unsplash_photo_id": "photo-1648913133706-57b52812afde",
+    "sha256": "fa396490791969269a4ce9593ec9480ebe0962ece2bb34623fda7ae683357442",
+    "bytes": 19954,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  },
+  {
+    "index": 12,
+    "category": "ai-insights",
+    "path": "/assets/editorial/ai-insights.webp",
+    "unsplash_photo_id": "photo-1778146476147-5f8d4bd03c79",
+    "sha256": "0d48c1b1bccbe7b704bc01e0ca615a7263fccb1be7e20744179222f1b5fbfc61",
+    "bytes": 122758,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  },
+  {
+    "index": 13,
+    "category": "media-library",
+    "path": "/assets/editorial/media-library.webp",
+    "unsplash_photo_id": "photo-1681838514946-a446603b100a",
+    "sha256": "2d93aeb6830344951504b328543fa7c689980e5d4768886de3bd692e24d826e3",
+    "bytes": 60376,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  },
+  {
+    "index": 14,
+    "category": "notes",
+    "path": "/assets/editorial/notes.webp",
+    "unsplash_photo_id": "photo-1781690643160-73d0743dfbde",
+    "sha256": "5cc116c20f3985da01d86d147613d4cf5f3fa023cd7116b8ad83c7f3fa69939f",
+    "bytes": 43820,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  },
+  {
+    "index": 15,
+    "category": "study-material",
+    "path": "/assets/editorial/study-material.webp",
+    "unsplash_photo_id": "photo-1770003354577-82b2a2d09d19",
+    "sha256": "ad34d6f2042a15204397030cbf977cf7b307dac49170f9bdd080ef7b03cefdd0",
+    "bytes": 107362,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  },
+  {
+    "index": 16,
+    "category": "mt5-connections",
+    "path": "/assets/editorial/mt5-connections.webp",
+    "unsplash_photo_id": "photo-1768428581300-157f55d32cc2",
+    "sha256": "1895eea715cd678a61a2cab5b93d17a7e0b98a4dc01729bf0c8ddde22a0d5d46",
+    "bytes": 130302,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  },
+  {
+    "index": 17,
+    "category": "calendar",
+    "path": "/assets/editorial/calendar.webp",
+    "unsplash_photo_id": "photo-1787062421104-ef07371ef394",
+    "sha256": "e6163df381319d804a8a0198a2ff01042e88d94f12dcb856c1955713af8c33ac",
+    "bytes": 114958,
+    "license": "Unsplash License \u2014 https://unsplash.com/license"
+  }
+]
