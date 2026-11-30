@@ -79,7 +79,7 @@ test('CraftyLabs Studio is the new default without removing True Pink or overrid
   assert.ok(palette.includes('setPalette(option.id)'), 'Users must still be able to select any palette');
 });
 
-test('CraftyLabs Studio is a distinct black, red and white editorial trading theme',()=>{
+test('Default CraftyLabs Studio follows the Living Desk graphite and scarlet design system',()=>{
   const css=read('src/index.css');
   const layout=read('src/components/Layout.tsx');
   const landing=read('src/pages/LandingPage.tsx');
@@ -88,13 +88,13 @@ test('CraftyLabs Studio is a distinct black, red and white editorial trading the
   const entries=Array.from(theme.matchAll(/\{ id: '([^']+)', name: '([^']+)', detail: '[^']+', swatch: '(#[0-9a-fA-F]{6})', accents: \['([^']+)','([^']+)','([^']+)'\] \}/g));
   assert.equal(entries.length,12,'New palette must be in addition to the existing eleven');
   assert.ok(theme.includes("id: 'craftylabs-studio', name: 'CraftyLabs Studio'"));
-  assert.ok(theme.includes("accents: ['#080808','#ff2145','#f8f8f8']"));
+  assert.ok(theme.includes("accents: ['#101013','#e32636','#f4f3f4']"));
   assert.ok(picker.includes('COLOR_PALETTES.length'),'Palette count should not be hard-coded');
   assert.ok(css.includes(':root[data-palette="craftylabs-studio"]'));
   assert.ok(css.includes('.dark[data-palette="craftylabs-studio"]'));
-  assert.ok(css.includes('--bg-primary:#080809'),'Dark surfaces should be near-black');
-  assert.ok(css.includes('--brand:#ff2145'),'Dark accent should be vivid signal red');
-  assert.ok(css.includes('--text-primary:#fafafa'),'Dark headings should remain legible');
+  assert.ok(css.includes('--bg-primary:#101013'),'Dark surfaces must match the Living Desk graphite background');
+  assert.ok(css.includes('--brand:#e32636'),'Dark accent should be scarlet, not vivid rose/fuchsia');
+  assert.ok(css.includes('--text-primary:#f4f3f4'),'Dark text should match the Living Desk editorial white');
   const refined=read('src/human-interface.css');
   assert.ok(layout.includes('className="ym-studio-stripe ym-editorial-ribbon"'),
     'Signed-in trader pages must retain their slim signature red ribbon');
