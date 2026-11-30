@@ -21,7 +21,8 @@ try {
     const page=await context.newPage();
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
-    await installDashboardFixtures(page);
+    const fixture = await installDashboardFixtures(page);
+    fixture.user.role = 'admin';
     for(const appearance of ['dark','light']) {
       await page.goto(base+'/#dashboard',{waitUntil:'domcontentloaded'});
       await page.evaluate(appearance=>{
@@ -46,7 +47,7 @@ try {
       assert.equal(sample.dark,appearance==='dark');
       assert.equal(sample.bg,appearance==='dark'?'#101013':'#f1efed',
         'Default background must match the Living Desk source palette');
-      assert.equal(sample.brand,appearance==='dark'?'#e32636':'#be2334',
+      assert.equal(sample.brand,appearance==='dark'?'#e60012':'#ce0713',
         'Default brand must be scarlet, not fuchsia');
       assert.equal(sample.secondary,appearance==='dark'?'#e6e4e6':'#4c4b54',
         'Secondary accent must be neutral, not violet');
@@ -56,6 +57,23 @@ try {
         'Palette must not introduce horizontal overflow at '+width);
       if(width===1440) {
         await page.screenshot({path:'artifacts/platform/living-studio-'+appearance+'.png',animations:'disabled'});
+      }
+      const action = page.locator('.ym-dash-new-trade');
+      await action.hover();
+      await page.waitForTimeout(350);
+      const hovered = await action.evaluate(el => {
+        const css = getComputedStyle(el);
+        return [css.color, css.backgroundColor];
+      });
+      assert.ok(contrast(...hovered) >= 4.5);
+      await page.keyboard.press('Tab');
+      await action.focus();
+      assert.ok(await action.evaluate(el => getComputedStyle(el).outlineStyle !== 'none'));
+      for (const route of ['journal','analytics','mt5','account-settings','admin-operations']) {
+        await page.goto(base + '/#' + route);
+        await page.locator('#workspace-content h1').first().waitFor();
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2),
+          route + ' must fit the viewport at ' + width);
       }
       // Calendar's default theme used to have a global hard-coded pink card.
       await page.goto(base+'/#calendar',{waitUntil:'domcontentloaded'});
@@ -98,7 +116,7 @@ try {
     stage:getComputedStyle(el.querySelector('.ym-auth-v2-stage')).backgroundImage,
     headline:getComputedStyle(el.querySelector('.ym-auth-v2-stage-body h1 em')).color
   }));
-  assert.equal(auth.brand,'#e32636','Auth accent follows the default palette');
+  assert.equal(auth.brand,'#e60012','Auth accent follows the default palette');
   assert.match(auth.stage,/#101013|rgb\(16,\s*16,\s*19\)/,
     'Auth uses the same graphite backdrop as the homepage');
   assert.notEqual(auth.headline,'rgb(255, 82, 110)',

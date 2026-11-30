@@ -122,6 +122,7 @@ async function sample(page, selector, name) {
 
 async function stable(page) {
   await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}' });
+  await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }
 async function setTheme(page, palette, mode) {

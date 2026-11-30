@@ -521,22 +521,22 @@
 :root[data-palette="craftylabs-studio"] {
   --bg-primary:#f1efed; --bg-secondary:#e8e4e2; --bg-card:#fffefd; --bg-elevated:#f7f5f3;
   --text-primary:#1c1b22; --border:#d2cdd0; --border-strong:#bcb8bd;
-  --brand:#be2334; --brand-light:#dc3847; --brand-dark:#9e192a;
-  --brand-text:#992234; --button-bg:#d22332; --button-hover-bg:#b51b29;
-  --accent:#4c4b54; --ember:#d22d3c;
+  --brand:#ce0713; --brand-light:#e60012; --brand-dark:#ab0711;
+  --brand-text:#ab0711; --button-bg:#e60012; --button-hover-bg:#ab0711;
+  --accent:#4c4b54; --ember:#ce0713;
   --shadow-color:240 10% 8%;
-  --mesh-1:rgba(190,35,52,.035); --mesh-2:rgba(16,16,19,.014); --mesh-3:rgba(190,35,52,.015);
+  --mesh-1:rgba(206,7,19,.035); --mesh-2:rgba(16,16,19,.014); --mesh-3:rgba(206,7,19,.015);
   --glass-bg:rgba(255,254,253,.90); --glass-border:rgba(47,45,52,.12);
   --studio-stripe-ink:#101013;
 }
 .dark[data-palette="craftylabs-studio"] {
   --bg-primary:#101013; --bg-secondary:#151519; --bg-card:#1b1b20; --bg-elevated:#222228;
   --text-primary:#f4f3f4; --border:#33343d; --border-strong:#484952;
-  --brand:#e32636; --brand-light:#ff6968; --brand-dark:#bc1c2d;
-  --brand-text:#ff8882; --button-bg:#d22332; --button-hover-bg:#b51b29;
-  --accent:#e6e4e6; --ember:#dc2a3b;
+  --brand:#e60012; --brand-light:#ff4939; --brand-dark:#ce0713;
+  --brand-text:#ff4939; --button-bg:#e60012; --button-hover-bg:#ab0711;
+  --accent:#e6e4e6; --ember:#e60012;
   --shadow-color:240 9% 2%;
-  --mesh-1:rgba(227,38,54,.047); --mesh-2:rgba(240,240,243,.009); --mesh-3:rgba(227,38,54,.020);
+  --mesh-1:rgba(230,0,18,.047); --mesh-2:rgba(240,240,243,.009); --mesh-3:rgba(230,0,18,.020);
   --glass-bg:rgba(24,24,29,.92); --glass-border:rgba(244,243,244,.09);
   --studio-stripe-ink:#101013;
 }
@@ -1427,6 +1427,7 @@
 }
 .ym-studio-landing .ym-footer-signoff span {padding:0 5px;color:var(--on-dark-accent);}
 .ym-studio-landing .ym-footer-links {padding-top:20px;border-top:1px solid rgba(255,255,255,.23);}
+:root[data-palette="craftylabs-studio"] .ym-footer-signoff span {color:var(--on-dark-text);}
 .ym-studio-landing .ym-footer-links a {color:var(--on-dark-secondary);opacity:1;text-decoration:none;transition:opacity .15s ease;}
 .ym-studio-landing .ym-footer-links a:hover,.ym-studio-landing .ym-footer-links a:focus-visible {opacity:1;text-decoration:underline;text-underline-offset:5px;}
 :root[data-palette] .ym-studio-landing .ym-studio-footer {

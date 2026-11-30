@@ -333,7 +333,8 @@
    explicitly selected palettes retain their own color semantics. */
 :root[data-palette="craftylabs-studio"] .ym-auth-v2 {
   --ym-red:var(--brand);
-  --ym-red-soft:#f26a70;
+  --ym-chart-accent:var(--ym-red);
+  --ym-red-soft:#ff4939;
 }
 :root[data-palette="craftylabs-studio"] .ym-auth-v2-stage {
   background:
@@ -347,10 +348,10 @@
 :root[data-palette="craftylabs-studio"] .ym-auth-v2-wordmark small,
 :root[data-palette="craftylabs-studio"] .ym-auth-v2-eyebrow,
 :root[data-palette="craftylabs-studio"] .ym-auth-v2-study-steps span {
-  color:#f18b8d;
+  color:#ff4939;
 }
 :root[data-palette="craftylabs-studio"] .ym-auth-v2-stage-body h1 em {
-  color:#f26a70;
+  color:#ff4939;
 }
 :root[data-palette="craftylabs-studio"] .ym-auth-v2-stage-footer i {
   color:var(--ym-red);
