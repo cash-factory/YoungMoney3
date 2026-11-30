@@ -7,7 +7,7 @@ const baseUrl = process.env.YM3_PREVIEW_URL || 'http://127.0.0.1:4173/';
 const screenshotDir = process.env.YM3_VISUAL_DIR || 'artifacts/landing-icons';
 const paletteSource = readFileSync('src/context/ThemeContext.ts','utf8');
 const palettes = Array.from(paletteSource.matchAll(/\{ id: '([^']+)', name:/g), match => match[1]);
-assert.equal(palettes.length, 12, 'Visual QA must cover every YoungMoney3 palette');
+assert.equal(palettes.length, 16, 'Visual QA must cover the twelve retained and four new YoungMoney3 palettes');
 
 const viewports = [
   {name:'phone-360', width:360, height:800},

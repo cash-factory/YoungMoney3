@@ -58,7 +58,7 @@ test('the original workspace hierarchy gains contextual desktop navigation and a
   assert.ok(css.includes('env(safe-area-inset-bottom)'), 'Mobile dock should honor phone safe area');
   assert.ok(css.includes('prefers-reduced-motion'), 'Motion preferences must remain respected');
 });
-test('all twelve themes retain independent light/dark surfaces and recognizable preview swatches',()=>{
+test('all legacy themes retain independent light/dark surfaces and recognizable preview swatches',()=>{
   const css=read('src/index.css');
   const paletteComponent=read('src/components/ColorPaletteControl.tsx');
   for(const id of ['true-pink','tiffany','charcoal-violet','cyprus','turmeric','obsidian','sapphire-night','black-opal','royal-amethyst','champagne-noir','craftylabs-studio']) {
@@ -68,6 +68,38 @@ test('all twelve themes retain independent light/dark surfaces and recognizable 
   assert.ok(paletteComponent.includes('aria-pressed={theme'), 'Light/dark controls should be accessible');
   assert.ok(paletteComponent.includes('activePalette.accents'), 'Palette previews should show distinct colour triples');
 });
+test('four Studio Editions supply accessible semantic tokens for both appearances',()=>{
+  const css=read('src/premium-palettes.css');
+  const entry=read('src/main.tsx');
+  assert.ok(entry.includes("import './premium-palettes.css';"),'The new palettes must be loaded in the running application');
+  const editions=['graphite-silver','polar-steel','olive-reserve','terracotta-atelier'];
+  const paletteIds=Array.from(theme.matchAll(/\{ id: '([^']+)', name:/g),match=>match[1]);
+  assert.equal(new Set(paletteIds).size,paletteIds.length,'Palette IDs must remain unique');
+  assert.equal(paletteIds.length,16,'Keep the twelve existing themes plus four editions');
+  const luminance=hex=>hex.match(/[a-f0-9]{2}/gi).map(value=>parseInt(value,16)/255)
+    .map(value=>value<=.04045?value/12.92:((value+.055)/1.055)**2.4)
+    .reduce((sum,value,index)=>sum+value*[.2126,.7152,.0722][index],0);
+  const contrast=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+  for(const id of editions) {
+    assert.ok(paletteIds.includes(id),'Missing edition '+id);
+    assert.ok(palette.includes("'"+id+"'"),'Edition must appear in the appearance picker: '+id);
+    for(const dark of [false,true]) {
+      const selector=(dark?':root.dark':':root')+'[data-palette="'+id+'"]';
+      const start=css.indexOf(selector+' {');
+      assert.ok(start>=0,'Missing light/dark edition '+selector);
+      const body=css.slice(start+selector.length+2,css.indexOf('}',start));
+      const tokens=Object.fromEntries([...body.matchAll(/(--[\w-]+):\s*(#[a-f0-9]{6})/gi)].map(match=>[match[1],match[2]]));
+      for(const token of ['--bg-primary','--bg-card','--text-primary','--text-secondary','--text-muted','--brand','--brand-text','--button-bg','--accent']) {
+        assert.ok(tokens[token],'Missing '+token+' for '+selector);
+      }
+      for(const textToken of ['--text-primary','--text-secondary','--text-muted','--brand-text']) {
+        assert.ok(contrast(tokens[textToken],tokens['--bg-card'])>=4.5,selector+' '+textToken+' must meet readable text contrast');
+      }
+      assert.ok(contrast('#ffffff',tokens['--button-bg'])>=4.5,selector+' primary buttons must support white labels');
+    }
+  }
+});
+
 test('CraftyLabs Studio is the new default without removing True Pink or overriding saved choices',()=>{
   const provider=read('src/context/ThemeProvider.tsx');
   assert.ok(theme.includes("export const DEFAULT_COLOR_PALETTE: ColorPalette = 'craftylabs-studio';"));
@@ -86,7 +118,7 @@ test('Default CraftyLabs Studio follows the Living Desk graphite and scarlet des
   const theme=read('src/context/ThemeContext.ts');
   const picker=read('src/components/ColorPaletteControl.tsx');
   const entries=Array.from(theme.matchAll(/\{ id: '([^']+)', name: '([^']+)', detail: '[^']+', swatch: '(#[0-9a-fA-F]{6})', accents: \['([^']+)','([^']+)','([^']+)'\] \}/g));
-  assert.equal(entries.length,12,'New palette must be in addition to the existing eleven');
+  assert.equal(entries.length,16,'The twelve existing themes and four Studio Editions must all remain available');
   assert.ok(theme.includes("id: 'craftylabs-studio', name: 'CraftyLabs Studio'"));
   assert.ok(theme.includes("accents: ['#101013','#e60012','#f4f3f4']"));
   assert.ok(picker.includes('COLOR_PALETTES.length'),'Palette count should not be hard-coded');
@@ -248,10 +280,10 @@ test('connector enterprise V1 preserves read-only boundaries and real headings',
     'The asset-kit illustration must be text-free');
 });
 
-test('all homepage icons meet contrast targets in each of twelve light and dark palettes',()=>{
-  const css=read('src/index.css');
+test('all homepage icons meet contrast targets across sixteen light and dark palettes',()=>{
+  const css=read('src/index.css')+'\n'+read('src/premium-palettes.css');
   const ids=Array.from(theme.matchAll(/\{ id: '([^']+)', name:/g),m=>m[1]);
-  assert.equal(ids.length,12, 'Do not silently remove an existing palette');
+  assert.equal(ids.length,16, 'The twelve existing palettes and four new editions must remain available');
   const cssBlock=selector=>{
     const start=css.indexOf(selector+' {');
     assert.notEqual(start,-1,selector+' has no CSS declaration');
@@ -278,12 +310,13 @@ test('all homepage icons meet contrast targets in each of twelve light and dark 
   };
   const lightTint=tint('.ym-studio-landing');
   const darkTint=tint(':root.dark[data-palette] .ym-studio-landing');
+  const editionIds=new Set(['graphite-silver','polar-steel','olive-reserve','terracotta-atelier']);
   let tested=0;
   for(const id of ids){
     for(const mode of ['light','dark']){
       const selector=id==='original'
         ? (mode==='light'?':root':'.dark')
-        : (mode==='light'?':root[data-palette="'+id+'"]':'.dark[data-palette="'+id+'"]');
+        : (mode==='light'?':root[data-palette="'+id+'"]':(editionIds.has(id)?':root.dark[data-palette="'+id+'"]':'.dark[data-palette="'+id+'"]'));
       const brand=hexToken(selector,'brand');
       const card=hexToken(selector,'bg-card');
       const foreground=hexToken(selector,mode==='light'?'brand-dark':'brand-light');
@@ -294,7 +327,7 @@ test('all homepage icons meet contrast targets in each of twelve light and dark 
       tested+=1;
     }
   }
-  assert.equal(tested,24,'Check every light/dark combination, not only the default');
+  assert.equal(tested,32,'Check every light/dark combination, not only the default');
 });
 
 test('performance cards preserve currency, percent and decimal formatting',()=>{

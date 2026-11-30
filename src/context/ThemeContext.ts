@@ -1,7 +1,7 @@
 import { createContext, useContext,  } from 'react';
 
 export type Theme = 'dark' | 'light';
-export type ColorPalette = 'obsidian' | 'sapphire-night' | 'black-opal' | 'royal-amethyst' | 'champagne-noir' | 'original' | 'true-pink' | 'tiffany' | 'charcoal-violet' | 'cyprus' | 'turmeric' | 'craftylabs-studio';
+export type ColorPalette = 'obsidian' | 'sapphire-night' | 'black-opal' | 'royal-amethyst' | 'champagne-noir' | 'original' | 'true-pink' | 'tiffany' | 'charcoal-violet' | 'cyprus' | 'turmeric' | 'craftylabs-studio' | 'graphite-silver' | 'polar-steel' | 'olive-reserve' | 'terracotta-atelier';
 export const DEFAULT_COLOR_PALETTE: ColorPalette = 'craftylabs-studio';
 export const COLOR_PALETTES: { id: ColorPalette; name: string; detail: string; swatch: string; accents?: [string, string, string] }[] = [
   { id: 'original', name: 'Original Ember', detail: 'The original YoungMoney3 look · ember · gold', swatch: '#f97316', accents: ['#0a0807','#f97316','#facc15'] },
@@ -16,6 +16,10 @@ export const COLOR_PALETTES: { id: ColorPalette; name: string; detail: string; s
   { id: 'royal-amethyst', name: 'Royal Amethyst', detail: 'Aubergine · lilac · glacier', swatch: '#bb9cfb', accents: ['#21172e','#bb9cfb','#96d9e9'] },
   { id: 'champagne-noir', name: 'Champagne Noir', detail: 'Onyx · champagne · rose quartz', swatch: '#dfbd86', accents: ['#201b1c','#dfbd86','#e9aeb3'] },
   { id: 'craftylabs-studio', name: 'CraftyLabs Studio', detail: 'Living Desk palette · graphite · scarlet · mineral white', swatch: '#e60012', accents: ['#101013','#e60012','#f4f3f4'] },
+  { id: 'graphite-silver', name: 'Graphite Silver', detail: 'Charcoal · satin silver · quiet contrast', swatch: '#bbcad4', accents: ['#101316','#bbcad4','#9dadb7'] },
+  { id: 'polar-steel', name: 'Polar Steel', detail: 'Midnight steel · glacial blue · brushed ice', swatch: '#95cbe0', accents: ['#101b25','#95cbe0','#d8b087'] },
+  { id: 'olive-reserve', name: 'Olive Reserve', detail: 'Forest olive · limestone · parchment', swatch: '#b8d392', accents: ['#171d17','#b8d392','#d2bd92'] },
+  { id: 'terracotta-atelier', name: 'Terracotta Atelier', detail: 'Smoked clay · warm porcelain · walnut', swatch: '#e5a78b', accents: ['#201a18','#e5a78b','#d9c09b'] },
 ];
 interface ThemeCtx { theme: Theme; palette: ColorPalette; toggle: () => void; setPalette: (palette: ColorPalette) => void; }
 

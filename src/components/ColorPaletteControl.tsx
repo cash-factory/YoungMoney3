@@ -33,6 +33,7 @@ export function ColorPaletteControl({ compact = false }: { compact?: boolean }) 
         <div className="mb-3 px-2 pt-1">
           <p className="text-sm font-semibold tracking-tight">Your visual workspace</p>
           <p className="mt-1 text-[11px] leading-relaxed text-muted">{COLOR_PALETTES.length} considered palettes. One familiar trading desk.</p>
+          <p className="mt-1 text-[11px] text-secondary">Currently using <strong className="font-semibold">{activePalette.name}</strong></p>
         </div>
         <div role="group" aria-label="Display mode" className="ym-appearance-modes mb-3 grid grid-cols-2 gap-1 rounded-lg bg-secondary p-1">
           <button type="button" aria-pressed={theme === 'light'} onClick={() => { if (theme !== 'light') toggle(); }} className="ym-mode-choice flex items-center justify-center gap-2 rounded-md px-3 py-2 text-xs font-semibold"><Sun size={15} /> Light</button>
@@ -41,8 +42,9 @@ export function ColorPaletteControl({ compact = false }: { compact?: boolean }) 
         <p className="border-t border-themed px-2 pb-1 pt-3 text-xs font-semibold text-secondary">Colour collection</p>
         <p className="px-2 pb-3 text-[11px] leading-relaxed text-muted">Your choice is saved on this device and applies to the entire site.</p>
         {[
+          { title: 'Studio editions · New', options: COLOR_PALETTES.filter(option => ['graphite-silver', 'polar-steel', 'olive-reserve', 'terracotta-atelier'].includes(option.id)) },
+          { title: 'Signature collection', options: COLOR_PALETTES.filter(option => !['original', 'true-pink', 'tiffany', 'charcoal-violet', 'cyprus', 'turmeric', 'graphite-silver', 'polar-steel', 'olive-reserve', 'terracotta-atelier'].includes(option.id)) },
           { title: 'Original collection', options: COLOR_PALETTES.filter(option => ['original', 'true-pink', 'tiffany', 'charcoal-violet', 'cyprus', 'turmeric'].includes(option.id)) },
-          { title: 'Signature collection', options: COLOR_PALETTES.filter(option => !['original', 'true-pink', 'tiffany', 'charcoal-violet', 'cyprus', 'turmeric'].includes(option.id)) },
         ].map(group => (
           <section key={group.title} className="mb-2">
             <p className="px-2 py-2 text-[10px] font-bold uppercase tracking-wider text-muted">{group.title}</p>
