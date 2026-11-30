@@ -1,0 +1,88 @@
+/* Studio Editions — restrained trading-desk themes.
+   All four palettes share the existing semantic design tokens. Positive/negative
+   trading outcomes remain controlled by trading-semantic.css, not by palettes. */
+
+/* 01 — Graphite Silver. Neutral, precise, architectural. */
+:root[data-palette="graphite-silver"] {
+  --bg-primary:#f3f4f5; --bg-secondary:#e8eaed; --bg-card:#ffffff; --bg-elevated:#f8f9fa;
+  --text-primary:#202830; --text-secondary:#4f5c66; --text-muted:#66717a;
+  --border:#d5dade; --border-strong:#b4bec5; --shadow-color:215 15% 10%;
+  --glass-bg:rgba(255,255,255,.88); --glass-border:rgba(56,74,90,.13);
+  --brand:#3e5363; --brand-light:#617586; --brand-dark:#2b404f; --brand-text:#344958;
+  --button-bg:#334a5a; --button-hover-bg:#273d4c; --accent:#647581; --ember:#a57b63;
+  --mesh-1:rgba(62,83,99,.055); --mesh-2:rgba(100,117,129,.035); --mesh-3:rgba(165,123,99,.018);
+}
+:root.dark[data-palette="graphite-silver"] {
+  --bg-primary:#101316; --bg-secondary:#171b1f; --bg-card:#1e2328; --bg-elevated:#273039;
+  --text-primary:#f2f4f5; --text-secondary:#c2cbd1; --text-muted:#a4b0b8;
+  --border:#343d44; --border-strong:#4b5964; --shadow-color:215 22% 2%;
+  --glass-bg:rgba(30,35,40,.88); --glass-border:rgba(216,225,232,.1);
+  --brand:#bbcad4; --brand-light:#d8e1e8; --brand-dark:#8aa5b6; --brand-text:#d8e2e9;
+  --button-bg:#415463; --button-hover-bg:#324653; --accent:#9dadb7; --ember:#d3a88b;
+  --mesh-1:rgba(187,202,212,.055); --mesh-2:rgba(157,173,183,.03); --mesh-3:rgba(211,168,139,.015);
+}
+
+/* 02 — Polar Steel. Desaturated blue, deep navy and brushed ice. */
+:root[data-palette="polar-steel"] {
+  --bg-primary:#f2f7fa; --bg-secondary:#e3edf3; --bg-card:#ffffff; --bg-elevated:#f9fcfe;
+  --text-primary:#1a2b38; --text-secondary:#4b6170; --text-muted:#637785;
+  --border:#c9dbe5; --border-strong:#a7c3d0; --shadow-color:205 32% 11%;
+  --glass-bg:rgba(255,255,255,.88); --glass-border:rgba(35,93,120,.12);
+  --brand:#246786; --brand-light:#3b86a7; --brand-dark:#194f69; --brand-text:#215e7b;
+  --button-bg:#235d78; --button-hover-bg:#194960; --accent:#a77a56; --ember:#c56e57;
+  --mesh-1:rgba(36,103,134,.075); --mesh-2:rgba(167,122,86,.035); --mesh-3:rgba(197,110,87,.02);
+}
+:root.dark[data-palette="polar-steel"] {
+  --bg-primary:#101b25; --bg-secondary:#172733; --bg-card:#1c303e; --bg-elevated:#243d4c;
+  --text-primary:#ecf6fa; --text-secondary:#c6d8df; --text-muted:#a7bfca;
+  --border:#365162; --border-strong:#4a6a7b; --shadow-color:207 50% 3%;
+  --glass-bg:rgba(28,48,62,.9); --glass-border:rgba(180,221,235,.12);
+  --brand:#95cbe0; --brand-light:#b4ddeb; --brand-dark:#63a5c0; --brand-text:#c3e5f0;
+  --button-bg:#2a647f; --button-hover-bg:#21526a; --accent:#d8b087; --ember:#e6a08a;
+  --mesh-1:rgba(149,203,224,.085); --mesh-2:rgba(216,176,135,.035); --mesh-3:rgba(230,160,138,.02);
+}
+
+/* 03 — Olive Reserve. Botanical restraint and limestone surfaces. */
+:root[data-palette="olive-reserve"] {
+  --bg-primary:#f6f6f0; --bg-secondary:#ebeee3; --bg-card:#fefefa; --bg-elevated:#f9faf5;
+  --text-primary:#262c22; --text-secondary:#56634c; --text-muted:#69745f;
+  --border:#d6decd; --border-strong:#b7c8ab; --shadow-color:92 19% 11%;
+  --glass-bg:rgba(254,254,250,.88); --glass-border:rgba(83,105,59,.13);
+  --brand:#53693b; --brand-light:#758a52; --brand-dark:#3e502b; --brand-text:#50643c;
+  --button-bg:#4a6235; --button-hover-bg:#384d2b; --accent:#8a754d; --ember:#b66c4c;
+  --mesh-1:rgba(83,105,59,.065); --mesh-2:rgba(138,117,77,.04); --mesh-3:rgba(182,108,76,.02);
+}
+:root.dark[data-palette="olive-reserve"] {
+  --bg-primary:#171d17; --bg-secondary:#202920; --bg-card:#273227; --bg-elevated:#2d3c2d;
+  --text-primary:#f3f5e9; --text-secondary:#d0dbc8; --text-muted:#b0c2a9;
+  --border:#3f523d; --border-strong:#536b4e; --shadow-color:95 30% 3%;
+  --glass-bg:rgba(39,50,39,.9); --glass-border:rgba(209,230,174,.1);
+  --brand:#b8d392; --brand-light:#d1e6ae; --brand-dark:#8fae6c; --brand-text:#d6e7bb;
+  --button-bg:#4d683b; --button-hover-bg:#3c522f; --accent:#d2bd92; --ember:#de997c;
+  --mesh-1:rgba(184,211,146,.075); --mesh-2:rgba(210,189,146,.035); --mesh-3:rgba(222,153,124,.018);
+}
+
+/* 04 — Terracotta Atelier. Warm clay, quiet paper and smoked walnut. */
+:root[data-palette="terracotta-atelier"] {
+  --bg-primary:#faf5f0; --bg-secondary:#f1e9e1; --bg-card:#fffefc; --bg-elevated:#fcf8f4;
+  --text-primary:#392b26; --text-secondary:#665249; --text-muted:#78665b;
+  --border:#e6d6cc; --border-strong:#cfb5a7; --shadow-color:24 25% 11%;
+  --glass-bg:rgba(255,254,252,.88); --glass-border:rgba(162,78,54,.12);
+  --brand:#a24e36; --brand-light:#bf6b50; --brand-dark:#7f3c2b; --brand-text:#93452f;
+  --button-bg:#94452e; --button-hover-bg:#793824; --accent:#967455; --ember:#c37753;
+  --mesh-1:rgba(162,78,54,.055); --mesh-2:rgba(150,116,85,.04); --mesh-3:rgba(195,119,83,.02);
+}
+:root.dark[data-palette="terracotta-atelier"] {
+  --bg-primary:#201a18; --bg-secondary:#2a211e; --bg-card:#332824; --bg-elevated:#3d2f29;
+  --text-primary:#f8ede5; --text-secondary:#dec8bc; --text-muted:#c1a99b;
+  --border:#57433a; --border-strong:#73564a; --shadow-color:17 36% 3%;
+  --glass-bg:rgba(51,40,36,.89); --glass-border:rgba(243,196,173,.11);
+  --brand:#e5a78b; --brand-light:#f3c4ad; --brand-dark:#c88368; --brand-text:#f2c1ac;
+  --button-bg:#96523b; --button-hover-bg:#7d442f; --accent:#d9c09b; --ember:#f09b75;
+  --mesh-1:rgba(229,167,139,.08); --mesh-2:rgba(217,192,155,.035); --mesh-3:rgba(240,155,117,.02);
+}
+
+/* Keep theme transitions visually predictable and respect reduced-motion preferences. */
+@media (prefers-reduced-motion:reduce) {
+  :root[data-palette] body { transition:none; }
+}
