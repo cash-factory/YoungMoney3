@@ -141,10 +141,21 @@ function AppContent() {
     );
   }
 
+  const query = new URLSearchParams(window.location.search);
+  const classic = query.get('homepage') === 'classic';
+  const classicStudy = classic && query.get('from') === 'home-lab';
+  if (showLanding && classicStudy) {
+    return <>
+      <nav aria-label="Home Lab navigation" className="bg-primary text-primary px-5 py-3 flex justify-between text-sm">
+        <a href="/home-lab/">← Home Lab</a><span>08 / YM-FX Classic</span>
+      </nav>
+      <LandingPage labStudy onEnter={() => setShowLanding(false)} />
+    </>;
+  }
   if (showLanding && !session) {
     // Staging: use the approved Living Desk; retain the legacy homepage for rollback/QA.
     const enter = () => setShowLanding(false);
-    return new URLSearchParams(window.location.search).get('homepage') === 'classic'
+    return classic
       ? <LandingPage onEnter={enter} />
       : <LivingDeskLandingPage onEnter={enter} />;
   }

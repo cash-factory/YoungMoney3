@@ -41,7 +41,7 @@ function useScrollReveal() {
   return ref;
 }
 
-export function LandingPage({ onEnter }: { onEnter: () => void }) {
+export function LandingPage({ onEnter, labStudy = false }: { onEnter: () => void; labStudy?: boolean }) {
   const { session } = useAuth();
   const [sampleReplay,setSampleReplay]=useState(false);
   const [showcaseAvailable,setShowcaseAvailable]=useState(false);
@@ -151,7 +151,7 @@ export function LandingPage({ onEnter }: { onEnter: () => void }) {
   return (
     <div ref={pageRef} className="ym-studio-landing min-h-screen bg-primary overflow-x-hidden">
       {/* ─── NAV ─── */}
-      <nav className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 py-3 transition-all duration-300"
+      <nav className={`${labStudy ? 'sticky' : 'fixed'} top-0 left-0 right-0 z-50 px-4 sm:px-6 py-3 transition-all duration-300`}
         style={{
           backgroundColor: scrollY > 40 ? 'var(--glass-bg)' : 'transparent',
           backdropFilter: scrollY > 40 ? 'blur(20px) saturate(180%)' : 'none',

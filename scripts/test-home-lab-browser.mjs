@@ -10,13 +10,24 @@ await mkdir('artifacts/home-lab',{recursive:true});
 try {
   for(const width of [390,768,1440]) {
     const page = await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+    if(['localhost','127.0.0.1'].includes(new URL(base).hostname)){
+      await page.route('**/api/me',route=>route.fulfill({status:401,json:{error:'Unauthenticated'}}));
+    }
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     const gallery = await page.goto(path,{waitUntil:'domcontentloaded'});
     assert.equal(gallery?.status(),200,'Public concept gallery must be accessible without login');
     await page.locator('.concept-choice').first().waitFor();
-    assert.equal(await page.locator('.concept-choice').count(),7,'All seven design choices must be visible');
+    assert.equal(await page.locator('.concept-choice').count(),8,'All eight design choices must be visible');
     assert.ok((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+2,'Gallery must not overflow horizontally');
+    await page.getByRole('link',{name:'Open design 08: YM-FX Classic'}).click();
+    await page.getByRole('heading',{name:/Make every trade.*teach you something/i}).waitFor();
+    assert.ok(await page.getByRole('button',{name:'Start Journaling'}).isVisible());
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+    await page.screenshot({path:`artifacts/home-lab/08-${width}.png`,animations:'disabled'});
+    await page.getByRole('link',{name:'← Home Lab'}).click();
+    await page.locator('.concept-gallery').waitFor();
+    results.push({id:'08',width,classicNavigation:true});
     for(const id of ['01','02','03','04','05','06','07']) {
       const response = await page.goto(`${path}?concept=${id}`,{waitUntil:'domcontentloaded'});
       assert.equal(response?.status(),200,'Standalone concept '+id+' must be accessible');
@@ -423,8 +434,8 @@ try {
     assert.deepEqual(errors,[],'No runtime errors at '+width+'px');
     await page.close();
   }
-  console.log(JSON.stringify({passed:true,designs:7,widths:[390,768,1440],checks:results.length,
-    summary:'Seven standalone concepts, responsive variants, active trade charts, accessible original-inspired decisions, theme switching and labeled illustrative data'}));
+  console.log(JSON.stringify({passed:true,designs:8,widths:[390,768,1440],checks:results.length,
+    summary:'Eight homepage studies, responsive variants, active trade charts, accessible original-inspired decisions, theme switching and labeled illustrative data'}));
   const motion=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'no-preference'});
   await motion.goto(path+'?concept=06',{waitUntil:'domcontentloaded'});
   assert.equal(await motion.locator('.signature-ribbon').count(),0,

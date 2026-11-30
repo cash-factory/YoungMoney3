@@ -21,7 +21,7 @@
 @media(max-width:800px){.folio-plate{max-width:180px;margin:0}.concept .trade-pick {min-height:44px}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.atelier-floating-note {transition:transform .24s ease}.atelier-right:hover .atelier-floating-note {transform:rotate(1deg)}}
 .thumb-signature {background:linear-gradient(90deg,#eff1df 54%,#2044b8 54%);color:#101c43}
-@media(min-width:901px){.lab-shell .lab-switcher{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(min-width:901px){.lab-shell .lab-switcher{grid-template-columns:repeat(8,minmax(0,1fr))}}
 .concept-signature {--bg:#eef0e2;--ink:#17213d;--accent:#2344b6;--muted:#4c5466;--line:#a8adac;--panel:#f7f8f1;--chart-bg:#f7f8f1;--chart-ink:#17213d;--chart-grid:#788393;--chart-up:#315e78;--chart-down:#99543b;--chart-positive:#205f4c;--chart-negative:#963e37}
 .signature-cover,.signature-sheet {display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
 .signature-title,.signature-sheet>div,.signature-record {padding:clamp(24px,5vw,84px)}
@@ -37,3 +37,5 @@
 .signature-notes p {max-width:43ch;line-height:1.55;margin:0 0 22px}
 .signature-record .chart-shell {max-width:900px;margin:2rem auto}
 @media(max-width:760px){.signature-cover,.signature-sheet{grid-template-columns:1fr}.signature-sheet>div+div{padding-top:0}.signature-print svg{max-height:260px}}
+
+.thumb-classic {background:#131323;color:#bba5ff;border:1px solid #534677}
