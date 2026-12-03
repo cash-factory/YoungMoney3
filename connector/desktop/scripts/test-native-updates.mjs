@@ -13,7 +13,7 @@ const window={
 const document={addEventListener:()=>{},hidden:false};
 const localStorage={getItem:key=>stored.get(key)||null,setItem:(key,value)=>stored.set(key,value)};
 runInNewContext(source,{window,document,localStorage});
-const updates=window.YMFXUpdates;
+let updates=window.YMFXUpdates;
 assert.equal(typeof updates.attach,'function');
 const operations=[];
 let refreshes=0;
@@ -23,7 +23,7 @@ const model={source:'local-connector',demo:false,capture_active:true,
   sessions:[{status:'monitoring'}]};
 let bridge=false;
 let refuseFreshProof=true;
-updates.attach({
+const dependencies={
   getModel:()=>model,
   refreshView:()=>refreshes++,
   notify:message=>notices.push(message),
@@ -40,7 +40,8 @@ updates.attach({
   hasBridge:()=>bridge,
   waitForBridgeStop:async()=>{},
   isBusy:()=>false,
-});
+};
+updates.attach(dependencies);
 const evt=name=>({target:{closest:selector=>selector==='[data-native-update]'?
   {dataset:{nativeUpdate:name}}:null}});
 assert.equal(updates.handleClick(evt('check')),true);
@@ -82,6 +83,13 @@ await new Promise(resolve=>setTimeout(resolve,20));
 assert.deepEqual(operations,['snapshot','snapshot','shutdown','install_connector_update'],
   'Fresh durable idle proof must precede shutdown and signed installer invocation');
 assert.ok(refreshes>0);
+
+// The successful native installer restarts the application. Manual checks
+// below exercise the new process, not the one waiting for that restart.
+assert.equal(updates.isInstalling(),true);
+runInNewContext(source,{window,document,localStorage});
+updates=window.YMFXUpdates;
+updates.attach(dependencies);
 
 // Every manual update check must show a durable outcome even if there is no
 // release and even when the user is on another connector screen.
