@@ -261,10 +261,12 @@ try {
         assert.equal(await page.locator('[data-recent-trade="2"]').getAttribute('aria-pressed'),'true','Recent-trade card selects a scenario');
         assert.match(await page.locator('.living-line-svg').getAttribute('aria-label'),/US100/i);
         assert.equal(await page.locator('[data-story-step]').count(),4,'Evidence story includes intent through adjustment');
+        assert.match(await page.locator('[data-story-title]').innerText(),/foundation for a useful review/i);
+        assert.equal(await page.locator('.story-checklist li').count(),3);
         await page.locator('[data-story-step="2"]').click();
         assert.equal(await page.locator('[data-story-step="2"]').getAttribute('aria-pressed'),'true');
-        assert.match(await page.locator('[data-story-title]').innerText(),/conclude/i);
-        await page.locator('[data-story-next]').click();
+        assert.match(await page.locator('[data-story-title]').innerText(),/evidence supports/i);
+        await page.locator('[data-story-step="3"]').click();
         assert.match(await page.locator('[data-story-label]').innerText(),/ADJUSTMENT/i);
         assert.match(await page.locator('.living-story-art').getAttribute('src'),/story-adjustment\.svg/,
           'Selected story has unique adjustment artwork');
