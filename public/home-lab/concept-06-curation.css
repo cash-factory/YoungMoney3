@@ -448,3 +448,25 @@
   border:2px solid #e60012;border-radius:5px;
   box-shadow:0 5px 30px rgba(0,0,0,.45);
 }
+
+/* Decision review: four questions and one illustrated evidence panel. */
+.concept-living .living-story {gap:clamp(16px,2vw,32px)}
+@media(min-width:941px){.concept-living .living-story{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}}
+.concept-living .living-story-step-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,22px)}
+.concept-living .living-story-step-list > .living-story-step {border-radius:8px;min-height:116px;padding:clamp(15px,1.4vw,23px) clamp(14px,2.4vw,36px)}
+.concept-living .living-story-step-list .living-story-number {margin:0 0 12px}
+.concept-living .living-story-step-list .living-story-step strong {margin:0;max-width:12ch;font-size:clamp(18px,1.8vw,28px);line-height:1.06}
+.concept-living .living-story-step-list .living-story-card-arrow {display:none}
+.concept-living .living-story-spotlight {min-height:260px;background:linear-gradient(115deg,var(--panel) 50%,color-mix(in srgb,var(--accent) 8%,var(--panel)));align-items:center}
+.concept-living .living-story-spotlight .living-story-content {width:72%;max-width:none;padding:clamp(18px,2.4vw,38px)}
+.concept-living .living-story-content h3 {max-width:18ch;font-size:clamp(25px,2.45vw,40px);line-height:1.03;margin:8px 0 12px}
+.concept-living .living-story-content p {font-size:clamp(13px,1vw,16px);line-height:1.45;margin:0}
+.concept-living .story-checklist {list-style:none;display:grid;gap:8px;padding:0;margin:20px 0 0;font:500 14px/1.4 'DM Sans',sans-serif;color:var(--ink)}
+.story-checklist li {display:flex;align-items:baseline;gap:14px}
+.story-checklist li::before {content:'';width:16px;height:8px;border:solid var(--accent);border-width:0 0 2px 2px;transform:rotate(-45deg);flex:none}
+.concept-living .living-story-spotlight > .living-story-art {inset:0 0 0 auto;width:38%;height:100%;object-fit:cover;object-position:center;opacity:.88;background:none}
+@media(max-width:600px){.concept-living .living-story-spotlight .living-story-content{width:82%;padding:20px}.concept-living .living-story-spotlight > .living-story-art{opacity:.3}.concept-living .story-checklist{font-size:13px}}
+.concept-living .living-story-step-list > .living-story-step::before,
+.concept-living .living-story-step-list > .living-story-step::after {width:22px;height:22px;background-size:22px 3px,3px 22px;opacity:1}
+.concept-living .living-story-content h3 {max-width:15ch;text-wrap:balance}
+.concept-living .living-story-content p {max-width:48ch}

@@ -62,11 +62,12 @@
   const loadedPhotos=new Set();
   let photoRequest=0;
   const stories = [
-    ['01','INTENT','What did the plan say?','Preserve the entry conditions, reasons and protective limits established before the result was known.','An intended decision is more useful when it has measurable criteria.'],
-    ['02','EXECUTION','What actually happened?','Read the broker-captured orders, position lifecycle and changes independently from your interpretation.','The execution and the intention may differ; both deserve their own record.'],
-    ['03','REFLECTION','What can I responsibly conclude?','Compare what you wrote with what occurred, clearly separating documented facts and assumptions.','A favorable outcome does not automatically validate the decision process.'],
-    ['04','ADJUSTMENT','What will I test next?','Choose one specific rule or behavior to refine and observe it prospectively.','Useful improvement is testable rather than merely motivational.']
+    ['01','INTENT','What did the plan say?','The foundation for a useful review.','Define the setup, context, and limits before the trade. A clear intent makes the result more meaningful.',['Market context and bias','Setup and entry criteria','Risk, target, and invalidation']],
+    ['02','EXECUTION','What actually happened?','The trade as it unfolded.','Trace the fills and changes in order. Compare the record with the plan you wrote before entry.',['Entry time and fill price','Stop and target changes','Exit time and position size']],
+    ['03','REFLECTION','What can I responsibly conclude?','What the evidence supports.','Compare the planned decision with the recorded trade. Separate observations from explanations that still need testing.',['Criteria that were met','Deviations from the plan','Questions the record leaves open']],
+    ['04','ADJUSTMENT','What will I test next?','One change for the next trade.','Choose one specific adjustment and decide how you will review it across comparable setups.',['The rule to change','When to apply it','Evidence to collect']]
   ];
+  const checklist = items => items.map(item=>`<li>${item}</li>`).join('');
   const esc = v => String(v).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));
 
   const areaPaths = ["M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5V4a2 2 0 0 1 2-2h14v20H6.5A2.5 2.5 0 0 1 4 19.5","M6 3v18M18 3v18M3 8h6v6H3zM15 10h6v6h-6z","M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2zM8 15l2 2 5-5","M3 3v18h18M7 16l4-5 4 3 5-8","M4 6h16M4 12h16M4 18h10M17 18l2 2 3-4","M12 2v20M2 12h20M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z","M12 2l8 4v6c0 5-3 8-8 10-5-2-8-5-8-10V6l8-4zM8 12l3 3 5-6","M4 21V5l8-3 8 3v16l-8-4-8 4zM8 9h8","M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6v6l4 2","M9 2v6l-5 9a3 3 0 0 0 2.5 5h11a3 3 0 0 0 2.5-5l-5-9V2M7 15h10","M3 4h18v12H3zM8 21h8M12 16v5M6 9h12","M4 7h16M4 17h16M6 4l-3 3 3 3M18 14l3 3-3 3","M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2z","M3 4h18v16H3zM8 8l3 4-3 4M14 16h4","M4 3h14l3 3v15H4zM8 11h10M8 15h10","M3 4h8a4 4 0 0 1 4 4v12a4 4 0 0 0-4-4H3zM21 4h-6a4 4 0 0 0-4 4v12a4 4 0 0 1 4-4h6z","M7 3v5M17 3v5M5 8h14M3 10h18v10H3zM8 14l3 3 5-5","M8 3v4M16 3v4M3 7h18v14H3zM7 12h4M7 16h8"];
@@ -116,7 +117,7 @@
       'Separate observation from opinion.',
       'Carry one testable change forward.'
     ];
-    return `<div class="living-story"><div class="living-story-step-list" role="group" aria-label="Explore the decision evidence sequence">${stories.map((st,i)=>`<button class="living-story-step ${i?'':'is-current'}" type="button" data-story-step="${i}" aria-pressed="${!i}"><span class="living-story-card-copy"><span class="living-story-number">${st[0]} / ${st[1]}</span><strong>${st[2]}</strong><small>${excerpts[i]}</small></span><span class="living-story-card-arrow" aria-hidden="true">→</span></button>`).join('')}</div><div class="living-story-spotlight" aria-live="polite"><img class="living-story-art" src="${artUrl(storyArt[0])}" alt="" aria-hidden="true" loading="lazy"/><div class="living-story-content"><span data-story-label>01 / INTENT</span><h3 data-story-title>${stories[0][2]}</h3><p data-story-body>${stories[0][3]}</p><blockquote data-story-lesson>${stories[0][4]}</blockquote><button type="button" data-story-next>Continue the story <span aria-hidden="true">→</span></button></div></div></div>`;
+    return `<div class="living-story"><div class="living-story-step-list" role="group" aria-label="Explore the decision evidence sequence">${stories.map((st,i)=>`<button class="living-story-step ${i?'':'is-current'}" type="button" data-story-step="${i}" aria-pressed="${!i}"><span class="living-story-card-copy"><span class="living-story-number">${st[0]} / ${st[1]}</span><strong>${st[2]}</strong><small>${excerpts[i]}</small></span><span class="living-story-card-arrow" aria-hidden="true">→</span></button>`).join('')}</div><div class="living-story-spotlight" aria-live="polite"><img class="living-story-art" src="${artUrl(storyArt[0])}" alt="" aria-hidden="true" loading="lazy"/><div class="living-story-content"><span data-story-label>01 / INTENT</span><h3 data-story-title>${stories[0][3]}</h3><p data-story-body>${stories[0][4]}</p><ul class="story-checklist">${checklist(stories[0][5])}</ul></div></div></div>`;
   }
   function explorerHTML(){
     return `<div class="living-explorer">
@@ -212,8 +213,8 @@
     storyIndex=(i+stories.length)%stories.length;const s=stories[storyIndex];
     host.querySelectorAll('[data-story-step]').forEach(b=>{const on=Number(b.dataset.storyStep)===storyIndex;b.classList.toggle('is-current',on);b.setAttribute('aria-pressed',String(on));});
     const image=host.querySelector('.living-story-art');if(image)image.src=artUrl(storyArt[storyIndex]);
-    for(const [sel,value] of [['[data-story-label]',s[0]+' / '+s[1]],['[data-story-title]',s[2]],['[data-story-body]',s[3]],['[data-story-lesson]',s[4]]]){const x=host.querySelector(sel);if(x)x.textContent=value;}
-    const panel=host.querySelector('.living-story-spotlight');if(panel&&!reduce)panel.animate([{opacity:.35,transform:'translateX(22px)'},{opacity:1,transform:'translateX(0)'}],{duration:500,easing:'cubic-bezier(.2,.8,.2,1)'});
+    for(const [sel,value] of [['[data-story-label]',s[0]+' / '+s[1]],['[data-story-title]',s[3]],['[data-story-body]',s[4]]]){const x=host.querySelector(sel);if(x)x.textContent=value;}
+    host.querySelector('.story-checklist').innerHTML=checklist(s[5]);
   }
   function updatePhase(){
     if(!host)return;const i=Number(host.querySelector('[data-living-step-number]')?.textContent||'1')-1;
@@ -232,7 +233,7 @@
       const module=ev.target.closest('[data-explorer-area]');if(module){moduleIndex=Number(module.dataset.explorerArea);featureIndex=0;paintExplorer();return;}
       const feature=ev.target.closest('[data-explorer-feature]');if(feature){featureIndex=Number(feature.dataset.explorerFeature);paintExplorer();return;}
       const story=ev.target.closest('[data-story-step]');if(story){paintStory(Number(story.dataset.storyStep));return;}
-      if(ev.target.closest('[data-story-next]'))paintStory(storyIndex+1);
+
     });
     host.querySelector('[data-explorer-search]')?.addEventListener('input',ev=>{
       const query=ev.target.value.trim().toLocaleLowerCase();let count=0;
