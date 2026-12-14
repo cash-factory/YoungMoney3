@@ -1,19 +1,19 @@
 import {$,all,logo,labButton,action,icon,reduce,appear,saveText,openDesk} from './core.js';
-import {price,direction,candles,result,ENTRY} from './records.js';
+import {price,direction,candles,result,ENTRY,series,clock} from './records.js';
 
 // Dedicated examples keep the outcomes independent of the previews on the other pages.
 const cases=[
- {symbol:'AUDUSD',session:'Sydney',entry:65320,precision:5,tick:10,side:1,followed:true,
+ {symbol:'AUDUSD',session:'Sydney',threshold:-2,inspect:36,entry:65320,precision:5,tick:10,side:1,followed:true,
   plan:'Only buy after a one-minute close above 0.65300. Put the stop ten pips below the fill.',
   facts:'At 09:36 the candle closed at 0.65350. The trade opened two minutes later at 0.65320 with a stop at 0.65220.',
   review:'The close came first and the stop matched the plan. A loss can sit beside a well-executed trade.',
   path:[-11,-9,-15,-19,-17,-12,-7,-10,-15,-12,-14,-9,-10,-6,-8,-4,-5,1,3,0,3,6,3,5,1,3,-1,-5,-3,-7,-10]},
- {symbol:'USDJPY',session:'Tokyo',entry:151250,precision:3,tick:10,side:-1,followed:false,
+ {symbol:'USDJPY',session:'Tokyo',threshold:5,inspect:37,entry:151250,precision:3,tick:10,side:-1,followed:false,
   plan:'Sell only after a one-minute close below 151.200. A wick through the level does not count.',
   facts:'The last completed candle closed at 151.230. The trader sold at 151.250 before a candle had closed below the level.',
   review:'The fill came before confirmation. A profitable exit does not turn an early entry into a repeatable rule.',
   path:[-17,-13,-10,-14,-12,-11,-15,-10,-8,-11,-8,-4,-6,-5,-1,1,-3,0,2,0,-5,1,7,4,9,14,12,15,10,13,18]},
- {symbol:'EURGBP',session:'London',entry:84300,precision:5,tick:10,side:1,followed:true,
+ {symbol:'EURGBP',session:'London',threshold:6,inspect:34,entry:84300,precision:5,tick:10,side:1,followed:true,
   plan:'Buy the first return to 0.84300 after a close above 0.84360. Do not chase a higher price.',
   facts:'Price closed at 0.84380 at 09:34. The next candles held above 0.84300 until the limit order filled there at 09:38.',
   review:'The retest and the fill match the plan. The exit adds context, but the entry evidence was enough to make that judgment.',
@@ -21,6 +21,32 @@ const cases=[
 ];
 const labels=['Followed the rule','Broke the rule','Unclear'];
 const orbit=`<svg class="orbit" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="29"/><ellipse cx="48" cy="48" rx="46" ry="14" transform="rotate(-38 48 48)"/><path d="M48 9v8m0 62v8M9 48h8m62 0h8"/><circle cx="79" cy="18" r="3" fill="currentColor"/></svg>`;
+// Keep the last completed candle as the hard limit until a verdict is recorded.
+function inspect(t,done){
+ const chart=$('.case-chart .candles'), slider=$('#candle-time');
+ const probes=all('.probe',chart), path=series(t);
+ let active;
+ function show(){
+   const minute=Number(slider.value);
+   active?.classList.remove('shown');
+   active=probes[minute-1];
+   active.classList.add('shown');
+   const value=clock(minute)+' · '+price(t,path[minute]);
+   $('#candle-value').textContent=value;
+   slider.setAttribute('aria-valuetext',clock(minute)+' close at '+price(t,path[minute]));
+ }
+ slider.oninput=show;
+ function point(event){
+   const bounds=chart.getBoundingClientRect();
+   // The chart draws minutes across x=8..536 in a 620-unit viewBox.
+   const ratio=((event.clientX-bounds.left)*620/bounds.width-8)/528;
+   slider.value=Math.round(ratio*(done?60:ENTRY));
+   show();
+ }
+ chart.onpointermove=event=>{if(event.pointerType==='mouse')point(event)};
+ chart.onclick=point;
+ show();
+}
 function sky(){
  const field=$('.sky');
  let audio,enabled=false;
@@ -100,7 +126,11 @@ export function mount(root){
    $('#trial-state').textContent=done?'Revealed':'Result hidden';
    $('#trial').innerHTML=`<div class="case-chart">
    <h2 tabindex="-1">${t.symbol}</h2><div class="micro">${direction(t)} &nbsp; / &nbsp; ${t.session} &nbsp; / &nbsp; M1</div>
+   <div class="threshold">Rule level &nbsp; ${price(t,t.threshold)}</div>
    ${candles(t,done?60:ENTRY,!done)}
+   <label class="inspect"><span>Inspect close <strong id="candle-value"></strong></span>
+     <input aria-label="Inspect candle close" type="range" id="candle-time" min="1" max="${done?60:ENTRY-1}" value="${t.inspect}">
+   </label>
    <div class="row"><span>Entry &nbsp; <b>${price(t,0)}</b></span><span>${done?'Exit &nbsp; <b>'+price(t,t.path.at(-1))+'</b>':'09:38 &nbsp; / &nbsp; At the fill'}</span></div>
    </div>
    <div class="a-facts"><div class="micro">Written rule</div><p>${t.plan}</p>
@@ -110,6 +140,7 @@ export function mount(root){
    <a href="#debrief" class="text-link">Compare reviews ${icon('down',16)}</a></div>`:
    `<fieldset><legend>Did this entry follow the rule?</legend><div>${labels.map((label,v)=>`<button data-vote="${v}">${label}</button>`).join('')}</div><small>Choose once to reveal the outcome.</small></fieldset>`}
    </div>`;
+   inspect(t,done);
    all('[data-vote]').forEach(btn=>btn.onclick=()=>{
      answers[i]=+btn.dataset.vote;tone(i);select(i);
      $('.summary [role=status]').textContent='Your answers stay on this page. Download a copy before leaving.';

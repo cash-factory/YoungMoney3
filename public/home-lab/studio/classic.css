@@ -4,8 +4,8 @@
 .classic .brand svg{color:#524588}
 .summit{text-align:center;margin:clamp(46px,6.4vh,94px) auto 0}
 .summit .micro{color:#534579;letter-spacing:.17em}
-.classic h1{font-size:clamp(80px,7.4vw,128px);font-weight:580;line-height:.95;letter-spacing:-.065em;margin:26px 0 25px}
-.classic h1 em{font:italic 400 1.09em/.9 Instrument,Georgia;letter-spacing:-.038em;color:#594781}
+.classic h1{font-size:clamp(80px,7.4vw,128px);font-weight:580;line-height:1.055;letter-spacing:-.054em;margin:26px 0 25px}
+.classic h1 em{font:italic 400 1.09em/.9 Instrument,Georgia;letter-spacing:-.025em;color:#594781}
 .classic .prose{margin:0 auto 28px;font-size:clamp(16px,1.28vw,21px);color:#403853;max-width:46ch}
 .summit .cluster{justify-content:center;gap:13px}
 .glass{background:#ffffff8a;border:1px solid #fff9;backdrop-filter:blur(12px);color:var(--ink)}

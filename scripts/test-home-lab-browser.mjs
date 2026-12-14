@@ -55,6 +55,9 @@ try {
         assert.match(await page.locator('.candles').getAttribute('aria-label'),/XAUUSD/);
         await page.locator('#seek').press('End');
         assert.match(await page.locator('#stats').innerText(),/−1R/);
+        await page.locator('#reset').click();
+        assert.equal(await page.locator('#seek').inputValue(),'0');
+        assert.match(await page.locator('#moment').innerText(),/09:00/);
         await page.locator('.k-tabs button').last().click();
         assert.equal(await page.locator('#trade-side').textContent(),'Short');
       }
@@ -99,7 +102,13 @@ try {
           assert.equal(await page.locator('.verdict').count(),0);
           assert.doesNotMatch(await page.locator('#trial').innerText(),/EXIT|[+−]\d/);
           assert.equal(await page.locator('#trial .candles rect').count(),38);
+          assert.equal(await page.locator('#candle-value').textContent(),['09:36 · 0.65350','09:37 · 151.230','09:34 · 0.84380'][i]);
+          await page.locator('#candle-time').press('End');
+          assert.equal(await page.locator('#candle-time').inputValue(),'37');
+          assert.equal(await page.locator('.probe.shown').count(),1);
           await page.locator('[data-vote]').nth(i).click();
+          await page.locator('#candle-time').press('End');
+          assert.equal(await page.locator('#candle-time').inputValue(),'60');
           assert.equal(await page.locator('#trial .candles rect').count(),60);
           assert.ok((await page.locator('.verdict').innerText()).includes(answer));
           assert.equal(await page.locator('[data-vote]').count(),0);

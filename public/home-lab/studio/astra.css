@@ -42,7 +42,17 @@
 .case-chart h2:focus,.verdict:focus{outline:none}
 .case-chart .row{padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 .case-chart b{font-weight:500;color:#fafaff}
-.astra .candles{margin:25px 0}
+.threshold{display:flex;align-items:center;gap:10px;color:#9ed9ed;font:500 13px Mono,monospace;margin-top:22px}
+.threshold:before{content:"";width:23px;border-top:2px dashed}
+.astra .candles{margin:10px 0;cursor:crosshair}
+.candles .rule-price{stroke:#9ed9ed;stroke-dasharray:6 6;stroke-width:1.4}
+.probe{display:none;pointer-events:none}
+.probe.shown{display:block}
+.candles .probe .hair{stroke:#fff;stroke-width:1;opacity:.55}
+.candles .probe circle{fill:white;stroke:#142330;stroke-width:2}
+.inspect{display:flex;gap:24px;align-items:center;color:var(--muted);font-size:13px;margin-bottom:20px}
+.inspect strong{display:block;color:white;white-space:nowrap;font:500 14px Mono,monospace;margin-top:4px}
+#candle-time{margin:0;flex:1;min-width:48px;width:100%;height:44px;accent-color:#ffb677;cursor:ew-resize}
 .a-facts p,.principles p{font-size:clamp(17px,1.26vw,21px);letter-spacing:-.015em;line-height:1.58;color:#d3dce4;margin:12px 0 30px}
 .a-facts fieldset,.verdict{border-top:1px solid var(--line);padding-top:25px;min-width:0}
 .a-facts legend{float:left;margin-bottom:16px;padding:0;font-size:18px;font-weight:600}
@@ -72,7 +82,7 @@
 .summary p{color:var(--muted);margin-top:15px}
 .a-close{background:linear-gradient(90deg,#04090fcc,#04090f11),url(art/astra.webp) center 86%/cover;padding:clamp(85px,11vw,200px) 0}
 .a-close h2{max-width:13ch;margin-bottom:35px}
-.space-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(#01050899,transparent 16%)}
+.space-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(#010508e8,#010508a6 7%,transparent 17%)}
 .a-hero .mobile-title{display:none}
 #insight:not(:empty){max-width:62ch;margin:0 0 36px;line-height:1.5;color:var(--accent)}
 @media(max-aspect-ratio:15/9){

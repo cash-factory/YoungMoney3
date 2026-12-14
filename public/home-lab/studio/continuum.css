@@ -16,14 +16,14 @@
 .l-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,var(--m) 1px,transparent 1px),linear-gradient(var(--m) 1px,transparent 1px);background-size:34px 34px;background-position:0 -88px;z-index:-1}
 .night .engraving{mix-blend-mode:screen;filter:invert(1) hue-rotate(180deg)}
 @keyframes bull-in{from{opacity:0;transform:translateX(5%)}}
-.continuum :is(h1,h2,h3){font-family:Tight,Arial,sans-serif;font-weight:760;letter-spacing:-.048em;word-spacing:.04em}
+.continuum :is(h1,h2,h3){font-family:Tight,Arial,sans-serif;font-weight:760;letter-spacing:-.033em;word-spacing:.04em}
 .continuum h1{font-size:clamp(74px,7.78vw,143px);line-height:.92;margin:32px 0}
 .continuum em{font-style:normal}
 .l-hero .prose{max-width:36ch;color:var(--muted);margin-bottom:33px}
 .red-line{position:relative;background:#df0015;color:white;overflow:hidden;transform:rotate(-1.4deg) scale(1.012);transform-origin:0 100%;margin-bottom:-24px}
 .red-line>div,.red-line>div>div,.red-line span{display:flex;align-items:center;width:max-content}
 .red-line>div{animation:belt 32s linear infinite}
-.red-line span{padding-block:18px;font:600 clamp(21px,2vw,38px) Tight;letter-spacing:-.045em}
+.red-line span{padding-block:18px;font:600 clamp(21px,2vw,38px) Tight;letter-spacing:-.027em}
 .red-line i{font-style:normal;margin-inline:3.2vw}
 .red-line button{position:absolute;right:18px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:#191919;color:white}
 .red-line.still>div,.red-line:hover>div{animation-play-state:paused}

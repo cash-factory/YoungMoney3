@@ -13,7 +13,7 @@ export function mount(root){
  <div class="row k-tabs"><div role="group" aria-label="Replay instrument">${examples.map(t=>`<button>${t.symbol}</button>`).join('')}</div><span class="micro">M1 &nbsp; / &nbsp; Sample</span></div>
  <div class="row k-quote"><div><strong id="last"></strong> <small id="trade-side"></small></div><span id="moment" class="micro"></span></div>
  <div id="plot"></div>
- <div class="k-controls"><button id="reset" aria-label="Rewind to start">${icon('replay')}</button><output for="seek"></output><input id="seek" type="range" min="1" max="60" value="60" aria-label="Replay minute"><span>10:00</span></div>
+ <div class="k-controls"><button id="reset" aria-label="Rewind to start">${icon('replay')}</button><span>09:00</span><input id="seek" type="range" min="0" max="60" value="60" aria-label="Replay minute"><span>10:00</span></div>
  <div class="row k-caption"><span>Sample · Session local time</span><span>Drag to scrub</span></div></div>
  </section>
  <div class="k-rail" id="stats"></div></div></div>
@@ -30,8 +30,8 @@ export function mount(root){
    run.innerHTML=icon('play')+' Play replay';
  }
  function frame(i){
-   range.value=i;range.style.setProperty('--progress',(i-1)*100/59+'%');
-   $('output').textContent=clock(i);
+   range.value=i;range.style.setProperty('--progress',i*100/60+'%');
+   range.setAttribute('aria-valuetext',clock(i)+' at '+price(trade,path[i]));
    $('#last').textContent=price(trade,path[i]);
    $('#moment').textContent=clock(i)+' / '+(i<ENTRY?'Setup':i===ENTRY?'Entry':i===60?'Exit':'Open');
    $('#plot').innerHTML=candles(trade,i);
@@ -48,10 +48,10 @@ export function mount(root){
    frame(60);appear($('#plot'));
  });
  range.oninput=()=>{stop();frame(+range.value)};
- $('#reset').onclick=()=>{stop();frame(1)};
+ $('#reset').onclick=()=>{stop();frame(0)};
  run.onclick=()=>{
    if(timer){stop();return}
-   if(+range.value===60)frame(1);
+   if(+range.value===60)frame(0);
    run.innerHTML=icon('pause')+' Pause replay';
    timer=setInterval(()=>frame(+range.value+1),135);
  };

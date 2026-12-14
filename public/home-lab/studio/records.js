@@ -46,11 +46,18 @@ export function candles(t,cut=60,blind=false,partial=false){
      if(t.side===1)lo=Math.max(lo,-stop);
      else hi=Math.min(hi,stop);
    }
-   return `<g class="${v>=a?'upbar':'downbar'}"><path d="M${x(b)} ${y(hi)}V${y(lo)}"/><rect x="${x(b)-width/2}" y="${Math.min(y(a),y(v))}" width="${width}" height="${Math.max(1,Math.abs(y(a)-y(v)))}"/></g>`;
+   const cursor=t.threshold===undefined?'':`<g class="probe">${line(x(b),27,x(b),259,'hair')}<circle cx="${x(b)}" cy="${y(v)}" r="5"/></g>`;
+   return `<g class="${v>=a?'upbar':'downbar'}"><path d="M${x(b)} ${y(hi)}V${y(lo)}"/><rect x="${x(b)-width/2}" y="${Math.min(y(a),y(v))}" width="${width}" height="${Math.max(1,Math.abs(y(a)-y(v)))}"/>${cursor}</g>`;
  }).join('');
  const time=Array.from({length:5},(_,i)=>{const k=Math.round(i*limit/4);return line(x(k),27,x(k),260,'mesh')+`<text x="${x(k)}" y="285" text-anchor="${i?'middle':'start'}">${clock(k)}</text>`}).join('');
- const marker=(k,label)=>`<g transform="translate(${x(k)} ${y(units[k])})"><circle r="5" class="pin"/><text class="flag" text-anchor="${k>48||blind?'end':'middle'}" x="${k>48||blind?-7:0}" y="${units[k]<0?26:-17}">${label}</text></g>`;
+ const marker=(k,label)=>{
+   const center=y(units[k]);
+   // Keep the entry flag clear of the candles being inspected.
+   const top=blind?16-center:units[k]<0?26:-17;
+   const leader=blind?line(0,top+5,0,-8,'level'):'';
+   return `<g transform="translate(${x(k)} ${center})">${leader}<circle r="5" class="pin"/><text class="flag" text-anchor="${k>48?'end':'middle'}" x="${k>48?-7:0}" y="${top}">${label}</text></g>`;
+ };
  return `<svg class="candles" viewBox="0 0 620 302" role="img" aria-label="Illustrative ${t.symbol} one-minute candles through ${clock(cut)}. Last price ${price(t,path[cut])}.">${grid+time}
- ${cut>=ENTRY?line(x(ENTRY),y(0),545,y(0),'level'):''}
+ ${t.threshold!==undefined?line(0,y(t.threshold*t.side),545,y(t.threshold*t.side),'rule-price'):cut>=ENTRY?line(x(ENTRY),y(0),545,y(0),'level'):''}
  ${bars}${cut>=ENTRY?marker(ENTRY,'ENTRY'):''}${partial&&cut>=48?marker(48,'½ EXIT'):''}${cut===60?marker(60,'EXIT'):''}</svg>`;
 }
