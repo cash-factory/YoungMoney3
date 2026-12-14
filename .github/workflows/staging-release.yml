@@ -120,10 +120,14 @@ jobs:
             grep -q 'YM/FX HOME LAB' "$RUNNER_TEMP/home-lab.css"
             cmp public/home-lab/lab.js "$RUNNER_TEMP/home-lab.js"
             cmp public/home-lab/lab.css "$RUNNER_TEMP/home-lab.css"
-            echo "Public design lab and both assets are reachable from the staging URL."
-            if [[ -f public/home-lab/live.html ]]; then
+            for file in index.html live.html studio/{base.css,chart.css,core.js,studio.js,records.js} studio/{kinetic,atelier,continuum,classic,astra}.{js,css} studio/art/{atelier,bull,ridges,astra}.webp; do
+              curl --location --fail --silent --show-error --retry 3 "$URL/$file?build=$GITHUB_SHA" -o "$RUNNER_TEMP/lab-asset"
+              cmp "public/home-lab/$file" "$RUNNER_TEMP/lab-asset"
+            done
+            echo "Verified the Home Lab gallery, five designs and artwork on staging."
+            if [[ -f public/home-lab/tour.html ]]; then
               # Cloudflare HTML asset canonicalization can issue a redirect from .html. Follow it.
-              curl --location --fail --silent --show-error --retry 3 -H "Cache-Control: no-cache" "$URL/live.html?concept=03&build=$GITHUB_SHA" -o "$RUNNER_TEMP/living-desk-home.html"
+              curl --location --fail --silent --show-error --retry 3 -H "Cache-Control: no-cache" "$URL/tour.html?concept=03&build=$GITHUB_SHA" -o "$RUNNER_TEMP/living-desk-home.html"
               grep -q 'YoungMoney FX — Make every trade teach you something' "$RUNNER_TEMP/living-desk-home.html"
               grep -q 'ymfx:landing:enter' "$RUNNER_TEMP/living-desk-home.html"
               grep -q 'concept-06-curation.css?v=review-04' "$RUNNER_TEMP/living-desk-home.html"
@@ -149,7 +153,7 @@ jobs:
               grep -q -- '--detail-opacity:.23' "$RUNNER_TEMP/concept-06-curation.css"
               grep -q 'photographic editorial headers' "$RUNNER_TEMP/concept-06-curation.css"
               grep -q 'YM/FX · CONTEXT IMAGE' "$RUNNER_TEMP/concept-06-review.js"
-              cmp public/home-lab/live.html "$RUNNER_TEMP/living-desk-home.html"
+              cmp public/home-lab/tour.html "$RUNNER_TEMP/living-desk-home.html"
               cmp public/home-lab/concept-06-curation.css "$RUNNER_TEMP/concept-06-curation.css"
               grep -q 'The decision behind the result' "$RUNNER_TEMP/manifesto-decision-study.svg"
               echo "Verified Living Desk assets and one-pass guide were served by the intended staging origin."

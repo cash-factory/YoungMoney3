@@ -1,0 +1,63 @@
+@import url("./chart.css");
+@font-face{font-family:CG;src:url(fonts/cormorant-garamond.woff2);font-weight:300 700;font-display:swap}
+@font-face{font-family:CG;src:url(fonts/cormorant-garamond-italic.woff2);font-style:italic;font-weight:300 700;font-display:swap}
+@font-face{font-family:Hand;src:url(fonts/caveat.woff2);font-weight:400 700;font-display:swap}
+.atelier{--accent:#772838;--on:#fff9ef;--paper:#f6f1e7;--ink:#2e251f;--line:#493a3038;--radius:100px;--muted:#695f56;--down:#a99a86;--focus:#ba7634}
+.atelier .brand{font:700 26px CG,Georgia;letter-spacing:-.06em;color:var(--accent)}
+.atelier .bar,.folio-cover,.field header,.entry-index button,.ritual details{border-bottom:1px solid var(--line)}
+.atelier .micro{font-size:11px;color:var(--accent);letter-spacing:.12em}
+.atelier h1,.atelier h2,.atelier h3,.atelier blockquote,.entry-index button,.ritual summary{font:500 6vw/.95 CG,Georgia,serif;letter-spacing:-.056em}
+.atelier em,.atelier .text-link{color:var(--accent)}
+.folio-cover{display:grid;grid-template-columns:51% 46%;gap:3%;align-items:center;padding:clamp(38px,4vw,72px) 0 clamp(60px,6vw,100px)}
+.folio-cover .micro i{display:inline-block;vertical-align:middle;width:53px;height:1px;background:currentColor;margin:0 13px}
+.atelier h1{font-size:clamp(72px,7.55vw,126px);margin:40px 0 26px}
+.atelier h1 em{white-space:nowrap}
+.atelier .prose{max-width:36ch;margin-bottom:36px;color:#594e44;font-size:clamp(17px,1.25vw,20px)}
+.folio-cover .action{margin-right:25px}
+.atelier figure{position:relative}
+.atelier figure img{width:100%;height:clamp(515px,45vw,740px);object-fit:cover;border-radius:48% 48% 3px 3px/41% 41% 3px 3px}
+.atelier figcaption{position:absolute;bottom:-30px;width:100%;text-align:right}
+.margin-note{position:absolute;width:7.3em;white-space:nowrap;top:66%;left:20%;transform:rotate(7deg);font:550 clamp(22px,2.25vw,40px)/1 Hand,cursive;color:#772838}
+.margin-note svg{display:block;fill:none;width:100%;stroke:currentColor;stroke-width:2;stroke-dasharray:260;animation:pen 1.35s .4s ease-out backwards}
+@keyframes pen{from{stroke-dashoffset:260}to{stroke-dashoffset:0}}
+.atelier h2{font-size:clamp(50px,5.45vw,91px)}
+.field,.writing,.ritual{padding-block:clamp(65px,7.5vw,135px)}
+.field header{padding-bottom:29px}
+.ledger{display:grid;grid-template-columns:30% 1fr;gap:8%;margin-top:48px}
+.entry-index button{display:flex;align-items:center;gap:16px;width:100%;padding:25px 2px;text-align:left;font-size:clamp(25px,2.3vw,40px)}
+.entry-index button span{font:500 12px Mono;letter-spacing:0}
+.entry-index svg{margin-left:auto;opacity:0}
+.entry-index button[aria-pressed=true] svg,.entry-index button:hover svg{opacity:1}
+.entry-index button[aria-pressed=true]{color:var(--accent);font-style:italic;border-color:currentColor}
+#leaf{position:relative;background:#fcfaf4;box-shadow:0 16px 36px #492e1110,4px 5px #ddd7c9;padding:clamp(24px,4vw,70px)}
+.atelier h3{font-size:clamp(42px,4vw,70px);margin:29px 0 15px}
+.atelier blockquote{font-size:clamp(23px,2.1vw,36px);font-style:italic;line-height:1.13;letter-spacing:-.02em}
+#leaf .candles{margin:16px 0}
+#leaf p,.ritual p{color:var(--muted);line-height:1.7}
+#leaf .text-link{margin-top:12px}
+#write{background:var(--accent);color:var(--paper)}
+.writing,.ritual{display:grid;grid-template-columns:42% 1fr;gap:9%;align-items:center}
+.writing h2,.ritual h2{margin:25px 0 28px}
+.writing p{max-width:40ch;color:#f3dee1}
+.writing .micro,.writing button{color:var(--paper)}
+.writing textarea{font:500 29px/43px Hand,cursive;resize:vertical;border:none;border-radius:0;width:100%;padding:0 4px;background:repeating-linear-gradient(transparent 0 42px,#fff4 42px 43px)}
+.writing textarea::placeholder{color:#ffffffc0}
+.writing button{font-weight:600;min-height:48px}
+.writing button:disabled{opacity:.6;cursor:default}
+.writing [role=status]{min-height:20px;font-size:13px}
+.ritual details:first-child{border-top:1px solid var(--line)}
+.ritual summary{display:flex;align-items:center;justify-content:space-between;list-style:none;font-size:clamp(26px,2.3vw,40px);padding:25px 0;letter-spacing:-.035em}
+.ritual summary::-webkit-details-marker{display:none}
+.ritual details[open] svg{transform:rotate(45deg)}
+.ritual p{padding:0 0 30px 45px;max-width:52ch}
+@media(max-width:960px){
+ .atelier h1{font-size:7.8vw}.atelier figure img{height:auto;aspect-ratio:4/5}.margin-note{font-size:2.5vw}
+ .folio-cover .micro i{width:20px;margin:0 5px}.folio-cover .action{margin-right:10px;padding-inline:17px}
+}
+@media(max-width:760px){
+ .folio-cover,.ledger,.writing,.ritual{grid-template-columns:1fr;gap:35px}.atelier .brand{font-size:21px}
+ .atelier h1{font-size:15vw;margin:27px 0 20px}.atelier .prose{margin-bottom:20px}.folio-cover .action,.atelier .text-link{font-size:14px;gap:8px}
+ .atelier figure img{aspect-ratio:1.06}.margin-note{font-size:5.2vw;top:69%}
+ .field header{align-items:start;flex-direction:column;gap:14px}.ledger{margin-top:12px}.entry-index button{padding:16px 2px}
+ #leaf .micro{font-size:9px}.ritual p{padding-left:0}
+}

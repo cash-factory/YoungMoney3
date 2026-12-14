@@ -70,7 +70,10 @@ function AppContent() {
   const openCapture = (mode: FastCapture) => setQuickCapture({
     mode, accountId: page === 'dashboard' && accountFilter !== 'all' ? accountFilter : undefined,
   });
-  const [showLanding, setShowLanding] = useState(true);
+  const [showLanding, setShowLanding] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return !(params.get('from') === 'home-lab' && params.get('enter') === 'journal');
+  });
   const [onboardingNeeded, setOnboardingNeeded] = useState<boolean | null>(null);
   const [onboardingError, setOnboardingError] = useState('');
   const [onboardingAttempt, setOnboardingAttempt] = useState(0);
@@ -143,14 +146,8 @@ function AppContent() {
 
   const query = new URLSearchParams(window.location.search);
   const classic = query.get('homepage') === 'classic';
-  const classicStudy = classic && query.get('from') === 'home-lab';
-  if (showLanding && classicStudy) {
-    return <>
-      <nav aria-label="Home Lab navigation" className="bg-primary text-primary px-5 py-3 flex justify-between text-sm">
-        <a href="/home-lab/">← Home Lab</a><span>04 / YM-FX Classic</span>
-      </nav>
-      <LandingPage labStudy onEnter={() => setShowLanding(false)} />
-    </>;
+  if (showLanding && classic && query.get('from') === 'home-lab') {
+    return <LegacyLabLink />;
   }
   if (showLanding && !session) {
     // Staging: use the approved Living Desk; retain the legacy homepage for rollback/QA.
@@ -227,4 +224,7 @@ function App() {
 
 export default App;
 
-
+function LegacyLabLink() {
+  useEffect(() => { window.location.replace('/home-lab/?concept=04'); }, []);
+  return <a href="/home-lab/?concept=04">YM-FX Classic</a>;
+}
