@@ -40,7 +40,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Build the YM-FX public assets
         run: npm run build
-      - name: Verify five responsive homepage concepts
+      - name: Verify four responsive homepage concepts
         shell: bash
         run: |
           set -euo pipefail

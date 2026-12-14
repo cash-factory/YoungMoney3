@@ -1,4 +1,4 @@
-/* YM-FX Home Lab Concept 06 — all review annotations, standalone demo only. */
+/* YM-FX Home Lab Living Desk — all review annotations, standalone demo only. */
 (() => {
   'use strict';
   const core = window.YMFXConcept06;

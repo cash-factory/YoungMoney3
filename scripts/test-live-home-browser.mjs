@@ -6,6 +6,15 @@ const base = (process.env.YM3_PREVIEW_URL || 'http://127.0.0.1:4173/').replace(/
 const browser = await chromium.launch({headless:true});
 await mkdir('artifacts/home-lab', {recursive:true});
 try {
+  const legacy = await browser.newPage({reducedMotion:'reduce'});
+  await legacy.goto(base+'/home-living/?concept=01',{waitUntil:'domcontentloaded'});
+  await legacy.waitForURL(base+'/home-lab/');
+  await legacy.locator('.concept-choice').first().waitFor();
+  assert.equal(await legacy.locator('.concept-choice').count(),4,'Old gallery uses the current Home Lab');
+  await legacy.goto(base+'/home-living/live.html?concept=05',{waitUntil:'domcontentloaded'});
+  await legacy.locator('.concept-living').waitFor();
+  assert.equal(await legacy.locator('.switch-chip,.concept-choice').count(),0,'Snapshot only renders Living Desk');
+  await legacy.close();
   for (const width of [390, 768, 1440]) {
     const page = await browser.newPage({
       viewport:{width,height:900}, reducedMotion:'reduce'

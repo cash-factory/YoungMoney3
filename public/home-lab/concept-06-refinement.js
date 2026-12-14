@@ -1,4 +1,4 @@
-/* Concept 06 refinement: width-aware ribbon and a restrained ring/dot cursor.
+/* Living Desk refinement: width-aware ribbon and a restrained ring/dot cursor.
    Works only inside the public Living Desk; no authenticated workspace events. */
 (() => {
   'use strict';

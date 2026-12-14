@@ -1,9 +1,6 @@
-/* 06 / THE LIVING DESK
+/* 03 / THE LIVING DESK
    An original-homepage evolution: editorial red, black/cream depth, active decision learning.
-   Scopes all visuals to the sixth concept; no changes to YM-FX real workspace. */
-.lab-switcher{grid-template-columns:repeat(6,minmax(154px,1fr))}
-.concept-gallery .concept-choice:nth-child(4),
-.concept-gallery .concept-choice:nth-child(5){grid-column:span 2}
+   Scopes all visuals to Living Desk; no changes to YM-FX real workspace. */
 .thumb-continuum{background:#131317;color:#f8f7f2;border:1px solid #772f46}
 .thumb-continuum::before{content:"";position:absolute;inset:36px -12% 0 35%;background:radial-gradient(ellipse at 65% 10%,#e3255144,transparent 64%);pointer-events:none}
 .thumb-continuum .thumb-chart{background:linear-gradient(145deg,#2c1824,#10131a)}
@@ -314,8 +311,6 @@
   .living-module-stage{grid-template-columns:1.2fr .8fr}
 }
 @media(max-width:760px){
-  .lab-switcher{grid-template-columns:repeat(6,minmax(150px,1fr))}
-  .concept-gallery .concept-choice:nth-child(4),.concept-gallery .concept-choice:nth-child(5){grid-column:span 1}
   .living-hero{padding:52px 20px 76px;gap:44px}
   .living-headline{font-size:clamp(42px,9vw,69px)}
   .living-topline{font-size:9px;margin-bottom:27px}

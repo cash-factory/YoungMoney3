@@ -1,5 +1,5 @@
-/* YM-FX HOME LAB 06 / FINISHED EDITORIAL MOTION SYSTEM
-   Isolated preview styling. Does not change any of the existing five concepts. */
+/* YM-FX HOME LAB / FINISHED EDITORIAL MOTION SYSTEM
+   Isolated preview styling. */
 .concept-living{--accent:#ea1438;--living-coral:#f0445b;--living-button-ink:#fff;--living-red:#ea1438}
 .concept-living[data-living-theme="light"]{--accent:#d61132;--living-coral:#ae1430;--living-red:#e51437}
 .concept-living .ym-mark>i,.concept-living .ym-wordmark strong{color:var(--accent)}

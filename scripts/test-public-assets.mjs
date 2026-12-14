@@ -55,7 +55,8 @@ for(const base of ['public/home-lab','public/home-living']){
     assert.ok(exists(base+'/arts/story-'+label+'.svg'),'Missing story art: '+base+'/'+label);
   }
   assert.ok(exists(base+'/arts/bull-scarlet-silver.webp'),'Missing bull artwork: '+base);
-  for(const html of ['index.html','live.html']){
+  const pages=base==='public/home-living' ? ['live.html'] : ['index.html','live.html'];
+  for(const html of pages){
     const source=asText(base+'/'+html);
     assert.match(source,/concept-06-review\.js\?v=06-assets-01/,
       'Homepage must invalidate the old remote-photo script in '+base+'/'+html);

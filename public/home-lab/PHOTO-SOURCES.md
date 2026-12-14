@@ -1,6 +1,6 @@
 # YM-FX Living Desk 06.11 — Editorial Photography Sources
 
-The Concept 06 middle explorer header uses 18 different photographic references with a dark treatment inspired by the user's supplied layout reference. Photographs are decorative editorial context, **not** YM-FX product screenshots, MT5 account data, forecasts, or performance evidence. Category names, descriptions, and functions remain live HTML. The local `arts/topic-*.svg` scenes remain built-in fallbacks if the external photo service is unavailable.
+The Living Desk middle explorer header uses 18 different photographic references with a dark treatment inspired by the user's supplied layout reference. Photographs are decorative editorial context, **not** YM-FX product screenshots, MT5 account data, forecasts, or performance evidence. Category names, descriptions, and functions remain live HTML. The local `arts/topic-*.svg` scenes remain built-in fallbacks if the external photo service is unavailable.
 
 ## Rights and delivery
 

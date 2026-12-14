@@ -147,7 +147,7 @@ function AppContent() {
   if (showLanding && classicStudy) {
     return <>
       <nav aria-label="Home Lab navigation" className="bg-primary text-primary px-5 py-3 flex justify-between text-sm">
-        <a href="/home-lab/">← Home Lab</a><span>08 / YM-FX Classic</span>
+        <a href="/home-lab/">← Home Lab</a><span>04 / YM-FX Classic</span>
       </nav>
       <LandingPage labStudy onEnter={() => setShowLanding(false)} />
     </>;
