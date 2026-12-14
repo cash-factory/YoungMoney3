@@ -1,0 +1,9 @@
+.candles{display:block;width:100%;overflow:visible;--bar:var(--accent)}
+.candles text{font:500 11.5px Mono,monospace;fill:var(--muted)}
+.candles .mesh{stroke:currentColor;opacity:.095;stroke-width:1}
+.candles .upbar{fill:var(--bar);stroke:var(--bar)}
+.candles .downbar{fill:var(--down,#89958e);stroke:var(--down,#89958e)}
+.candles .level{stroke:var(--bar);stroke-dasharray:4 4;opacity:.6}
+.candles .pin{fill:var(--on);stroke:var(--bar);stroke-width:2}
+.candles .flag{fill:var(--bar);font-size:12px;paint-order:stroke;stroke:var(--paper);stroke-width:5px}
+@media(max-width:600px){.candles text{font-size:14px}.candles .flag{font-size:16px}}

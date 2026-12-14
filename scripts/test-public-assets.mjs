@@ -55,11 +55,27 @@ for(const base of ['public/home-lab','public/home-living']){
     assert.ok(exists(base+'/arts/story-'+label+'.svg'),'Missing story art: '+base+'/'+label);
   }
   assert.ok(exists(base+'/arts/bull-scarlet-silver.webp'),'Missing bull artwork: '+base);
-  const pages=base==='public/home-living' ? ['live.html'] : ['index.html','live.html'];
+  const pages=base==='public/home-living' ? ['live.html'] : ['tour.html'];
   for(const html of pages){
     const source=asText(base+'/'+html);
     assert.match(source,/concept-06-review\.js\?v=06-assets-01/,
       'Homepage must invalidate the old remote-photo script in '+base+'/'+html);
+  }
+}
+
+const studio = 'public/home-lab/studio/';
+for (const name of ['kinetic', 'atelier', 'continuum', 'classic', 'astra']) {
+  assert.ok(exists(studio+name+'.js') && exists(studio+name+'.css'), 'Missing design '+name);
+}
+for (const name of ['atelier', 'bull', 'ridges', 'astra']) {
+  const bytes = read(studio+'art/'+name+'.webp');
+  assert.equal(bytes.toString('latin1',8,12),'WEBP',name+' must use compressed WebP artwork');
+  assert.equal(bytes.readUInt32LE(4)+8,bytes.length,'Malformed artwork '+name);
+  assert.ok(bytes.length < 600_000,'Check the size of '+name+' before shipping');
+}
+for (const file of readdirSync(studio).filter(name=>name.endsWith('.css'))) {
+  for (const [,asset] of asText(studio+file).matchAll(/url\(([^)]+)\)/g)) {
+    assert.ok(exists(studio+asset.replace(/^['"]|['"]$/g,'')),'Missing local resource '+asset+' for '+file);
   }
 }
 

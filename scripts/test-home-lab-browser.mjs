@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,readFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
 
 const base = (process.env.YM3_PREVIEW_URL || 'http://127.0.0.1:4173/').replace(/\/$/, '');
@@ -17,53 +17,125 @@ try {
     page.on('pageerror',e=>errors.push(e.message));
     const gallery = await page.goto(path,{waitUntil:'domcontentloaded'});
     assert.equal(gallery?.status(),200,'Public concept gallery must be accessible without login');
-    await page.locator('.concept-choice').first().waitFor();
-    const names = ['Kinetic Desk','The Practice Atelier','The Living Desk','YM-FX Classic'];
-    assert.deepEqual(await page.locator('.concept-choice h2').allTextContents(), names);
-    assert.deepEqual(await page.locator('.switch-chip strong').allTextContents(), names);
-    assert.ok(await page.locator('.lab-switcher').evaluate(nav=>nav.scrollWidth<=nav.clientWidth),
-      'All four navigation links fit without horizontal scrolling');
-    await page.screenshot({path:`artifacts/home-lab/gallery-${width}.png`,animations:'disabled'});
-    for (const selector of ['.concept-choice','.switch-chip']) {
-      assert.deepEqual(await page.locator(selector).evaluateAll(links=>links.map(a=>a.search)),
-        ['?concept=01','?concept=02','?concept=03','?concept=04']);
-    }
-    assert.ok((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+2,'Gallery must not overflow horizontally');
-    await page.getByRole('link',{name:'Open design 04: YM-FX Classic'}).click();
-    await page.getByRole('heading',{name:/Make every trade.*teach you something/i}).waitFor();
-    assert.ok(await page.getByText('04 / YM-FX Classic',{exact:true}).isVisible());
-    assert.ok(await page.getByRole('button',{name:'Start Journaling'}).isVisible());
-    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-    await page.screenshot({path:`artifacts/home-lab/04-${width}.png`,animations:'disabled'});
-    await page.getByRole('link',{name:'← Home Lab'}).click();
-    await page.locator('.concept-gallery').waitFor();
-    results.push({id:'04',width,classicNavigation:true});
-    for(const id of ['01','02','03']) {
-      const response = await page.goto(`${path}?concept=${id}`,{waitUntil:'domcontentloaded'});
-      assert.equal(response?.status(),200,'Standalone concept '+id+' must be accessible');
-      await page.locator(`.concept[data-design="${id}"]`).waitFor();
-      assert.equal(await page.locator('.switch-chip[aria-current] strong').innerText(),names[Number(id)-1]);
-      assert.equal(await page.locator('.lab-bottom-info span').innerText(), 'DESIGN '+id+' OF 04');
-      assert.equal(await page.locator('.signature-ribbon').count(),id==='03'?0:1,
-        'Concepts retain their intended ribbon treatment');
-      assert.equal(await page.locator('.trade-pick').count(),3,'Each concept offers three trade examples');
-      assert.ok((await page.locator('.chart-disclaimer').innerText()).includes('not actual account performance'),
-        'Sample trades cannot masquerade as live evidence');
-      assert.ok((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+2,
-        `Design ${id} must not overflow horizontally at ${width}px`);
-      if(id==='03'){
-        assert.equal(await page.locator('.living-slanted-track').evaluate(el=>getComputedStyle(el).animationName),
-          'none','Single remaining angled ribbon respects reduced motion');
-      }else{
-        assert.equal(await page.locator('.ribbon-motion').evaluate(el=>getComputedStyle(el).animationName),
-          'none','Other concepts respect reduced motion');
+    const names = ['Kinetic Desk','The Practice Atelier','The Living Desk','YM-FX Classic','GPT-6.3 Astra'];
+    await page.locator('.study').first().waitFor();
+    assert.deepEqual(await page.locator('.study h2').allTextContents(),names);
+    const fits = async () => {
+      await page.evaluate(()=>document.fonts.ready);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),
+        'Horizontal overflow at '+width+'px on '+page.url());
+    };
+    const capture = async id=>{
+      await fits();
+      await page.screenshot({path:`artifacts/home-lab/${id}-${width}.png`,animations:'disabled'});
+    };
+    await capture('gallery');
+    for (const [pos,name] of names.entries()) {
+      const id='0'+(pos+1);
+      await page.locator('.study').nth(pos).click();
+      await page.locator('body[data-ready]').waitFor({timeout:10000});
+      assert.equal(await page.locator('main').getAttribute('data-design'),id);
+      assert.ok((await page.title()).startsWith(name));
+      assert.equal(await page.locator('h1').count(),1);
+      assert.ok(await page.evaluate(()=>Array.from(document.querySelectorAll('a[href^="#"]'))
+        .every(a=>document.getElementById(a.hash.slice(1)))));
+      await capture(id);
+      await page.locator('[data-lab]').click();
+      assert.equal(await page.locator('.pick').count(),5);
+      assert.equal(await page.locator('.pick[aria-current] strong').innerText(),name);
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('.picker').isVisible(),false);
+      if(id==='01'){
+        await page.locator('.k-tabs button').nth(1).click();
+        await page.locator('#run').click();
+        await page.waitForFunction(()=>Number(document.querySelector('#seek').value)<60);
+        await page.locator('#run').click();
+        await page.locator('[data-min="38"]').click();
+        assert.equal(await page.locator('#last').innerText(),'2652.40');
+        assert.match(await page.locator('.candles').getAttribute('aria-label'),/XAUUSD/);
+        await page.locator('#seek').press('End');
+        assert.match(await page.locator('#stats').innerText(),/−1R/);
+        await page.locator('.k-tabs button').last().click();
+        assert.equal(await page.locator('#trade-side').textContent(),'Short');
       }
-      await page.locator('[data-trade="1"]').click();
-      assert.equal(await page.locator('[data-trade="1"]').getAttribute('aria-pressed'),'true','Trade selector is interactive');
-      assert.match(await page.locator('.market-svg').getAttribute('aria-label'),/EURUSD/i);
-      assert.equal(await page.getByRole('link',{name:/Next concept/}).getAttribute('href'),
-        '?concept=0'+(Number(id)+1),'Next concept follows the gallery order');
-      if(id==='03') {
+      if(id==='02'){
+        await page.locator('#note').fill('Wait for confirmation');
+        await page.locator('.entry-index button').nth(1).click();
+        assert.equal(await page.locator('#note').inputValue(),'');
+        await page.locator('.entry-index button').first().click();
+        assert.equal(await page.locator('#note').inputValue(),'Wait for confirmation');
+        const [file]=await Promise.all([page.waitForEvent('download'),page.locator('#keep').click()]);
+        assert.match(await readFile(await file.path(),'utf8'),/Wait for confirmation/);
+      }
+      if(id==='03'){
+        await page.locator('.appearance').click();
+        assert.ok(await page.locator('main.night').isVisible());
+        await page.locator('.stage-buttons button').nth(1).click();
+        assert.match(await page.locator('#story').innerText(),/50%/);
+        assert.equal(await page.locator('#stamp').textContent(),'09:48 UTC');
+        assert.equal(await page.locator('#example rect').count(),48);
+        assert.match(await page.locator('#example').textContent(),/½ EXIT/);
+        await page.locator('.stage-buttons button').last().click();
+        assert.match(await page.locator('#story').innerText(),/1.6R/);
+        await page.locator('.l-tools button').last().click();
+        await page.locator('#tool-preview img').evaluate(img=>img.decode());
+        await capture('03-dark');
+      }
+      if(id==='04'){
+        assert.match(await page.locator('.metrics').innerText(),/3.4R/);
+        await page.locator('#workspace select').selectOption({index:1});
+        assert.match(await page.locator('.metrics').innerText(),/1.1R/);
+        await page.locator('.c-nav button').nth(1).click();
+        await page.locator('.c-journal summary').first().click();
+        assert.ok(await page.locator('.c-journal p').first().isVisible());
+        await page.locator('.c-nav button').last().click();
+        await page.locator('.days button').last().click();
+        assert.match(await page.locator('.c-entry').innerText(),/EURUSD/);
+      }
+      if(id==='05'){
+        assert.equal(await page.locator('#export').isDisabled(),true);
+        for(const [i,answer] of ['−1R','+1.8R','+1.2R'].entries()){
+          if(i)await page.locator('#other').click();
+          assert.equal(await page.locator('.verdict').count(),0);
+          assert.doesNotMatch(await page.locator('#trial').innerText(),/EXIT|[+−]\d/);
+          assert.equal(await page.locator('#trial .candles rect').count(),38);
+          await page.locator('[data-vote]').nth(i).click();
+          assert.equal(await page.locator('#trial .candles rect').count(),60);
+          assert.ok((await page.locator('.verdict').innerText()).includes(answer));
+          assert.equal(await page.locator('[data-vote]').count(),0);
+        }
+        const [file]=await Promise.all([page.waitForEvent('download'),page.locator('#export').click()]);
+        assert.match(await page.locator('#insight').textContent(),/2 of 3/);
+        const text=await readFile(await file.path(),'utf8');
+        assert.ok(['AUDUSD','USDJPY','EURGBP','+1.2R'].every(key=>text.includes(key)));
+        await page.locator('#restart').click();
+        assert.equal(await page.locator('#insight').textContent(),'');
+        assert.equal(await page.locator('#export').isDisabled(),true);
+        await page.locator('[data-trial]').last().click();
+        assert.equal(await page.locator('#trial h2').innerText(),'EURGBP');
+      }
+      await fits();
+      if(width===1440){
+        await page.locator('header.bar .action').click();
+        await page.locator('#ym-auth-email').waitFor({timeout:15000});
+        await page.goto(path);
+      }else await page.locator('.lab-footer a').first().click();
+      await page.locator('.study').first().waitFor();
+      results.push({id,width});
+    }
+    await page.goto(path+'live.html?concept=03');
+    await page.locator('.stage-buttons').waitFor();
+    await page.locator('.tour-row a').click();
+    await page.locator('.concept-living').waitFor();
+    assert.equal(await page.locator('.trade-pick').count(),3);
+    assert.match(await page.locator('.chart-disclaimer').innerText(),/not actual account performance/);
+    assert.equal(await page.locator('.living-slanted-track').evaluate(el=>getComputedStyle(el).animationName),'none');
+    await page.locator('[data-trade="1"]').click();
+    assert.equal(await page.locator('[data-trade="1"]').getAttribute('aria-pressed'),'true');
+    assert.match(await page.locator('.market-svg').getAttribute('aria-label'),/EURUSD/i);
+    {
+      const id='tour';
+      {
         const living=page.locator('.concept-living');
         assert.equal(await living.count(),1,'Living Desk is present');
         assert.equal(await page.locator('.living-bull-backdrop').count(),1,
@@ -417,15 +489,15 @@ try {
       }
       await page.evaluate(()=>window.scrollTo(0,0));
       await page.screenshot({path:`artifacts/home-lab/${id}-${width}.png`,animations:'disabled'});
-      if(id==='03' && (width===390 || width===1440)) {
+      if(width===390 || width===1440) {
         await page.screenshot({path:`artifacts/home-lab/${id}-full-${width}.png`,fullPage:true,animations:'disabled'});
       }
-      results.push({id,width,overflow:false,tradeSelection:true});
+
     }
     // The public landing route deliberately hides the design-lab switcher.
     // Inspect this route too: gallery sticky controls can cover section captures.
     if(width===390 || width===1440){
-      const live=await page.goto(base+'/home-lab/live.html?concept=03',
+      const live=await page.goto(base+'/home-lab/tour.html',
         {waitUntil:'domcontentloaded'});
       assert.equal(live?.status(),200,'Live Concept 03 page is reachable');
       await page.locator('#method + #practice').waitFor();
@@ -446,10 +518,10 @@ try {
     assert.deepEqual(errors,[],'No runtime errors at '+width+'px');
     await page.close();
   }
-  console.log(JSON.stringify({passed:true,designs:4,widths:[390,768,1440],checks:results.length,
-    summary:'Four homepage studies, responsive variants, active trade charts, accessible original-inspired decisions, theme switching and labeled illustrative data'}));
+  console.log(JSON.stringify({passed:true,designs:5,widths:[390,768,1440],checks:results.length,
+    summary:'Five homepage studies, responsive variants, active trade charts, accessible original-inspired decisions, theme switching and labeled illustrative data'}));
   const motion=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'no-preference'});
-  await motion.goto(path+'?concept=03',{waitUntil:'domcontentloaded'});
+  await motion.goto(path+'tour.html',{waitUntil:'domcontentloaded'});
   assert.equal(await motion.locator('.signature-ribbon').count(),0,
     'The redundant top ribbon is absent');
   assert.equal(await motion.locator('.living-hero-copy').evaluate(el=>getComputedStyle(el).animationName),
