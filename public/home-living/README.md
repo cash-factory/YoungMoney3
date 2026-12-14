@@ -6,6 +6,8 @@ The unauthenticated root homepage uses `/home-living/live.html?concept=06&v=06-1
 
 Do not update files in this directory as part of Home Lab concept/theme refinement. Changes to the actual published homepage require separate review, appropriate visual/function tests, and an intentional update to this snapshot.
 
-Only same-origin asset references were rewritten from `/home-lab/` to `/home-living/` so that future Home Lab experiments cannot silently change the homepage artwork or stylesheet.
+The snapshot retains its original internal revision 06. During the four-design Home Lab cleanup, the duplicate gallery, its unused renderers and styles were retired. The old gallery entry redirects to the current Home Lab. The standalone page always renders Living Desk, regardless of query parameters.
+
+Same-origin asset references were rewritten from `/home-lab/` to `/home-living/` so that future Home Lab experiments cannot silently change the homepage artwork or stylesheet.
 
 The original `/home-lab/` portfolio remains separate. The classic React landing remains available through `/?homepage=classic` for rollback. This is a staging-only launch; production activation still needs its own release review.
