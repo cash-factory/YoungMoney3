@@ -1,6 +1,25 @@
 /* Native application overrides: never hide a safety or connection disclaimer. */
 :root{--native-padding:22px}
-body.ym-native{background:#f6f7f9}
+body.ym-native{
+  --red:#ce0713;
+  --red-d:#ab0711;
+  --canvas:#f3f4f5;
+  --nav:#101115;
+  background:var(--canvas);
+}
+.ym-native .side-nav button.active,
+.ym-native .btn.red,
+.ym-native .action-btn.red{
+  background:var(--red);
+  border-color:var(--red);
+  color:white;
+}
+.ym-native .side-nav button.active:hover,
+.ym-native .btn.red:hover,
+.ym-native .action-btn.red:hover{background:var(--red-d)}
+.ym-native .side-nav button:focus-visible{outline-color:#ff4939}
+.ym-native .native-stat strong{font-variant-numeric:tabular-nums}
+
 .ym-native .workspace{scrollbar-gutter:stable}
 .ym-native .native-subtitle{color:#67717d;line-height:1.5;max-width:850px}
 .ym-native .native-shell-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1.6fr) minmax(280px,.7fr)}
@@ -22,18 +41,18 @@ body.ym-native{background:#f6f7f9}
 .ym-native .native-health .native-step-row{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:23px;color:#68707b;font-size:11px}
 .ym-native .native-health .native-step-row span{display:inline-flex;gap:6px;align-items:center}
 .ym-native .native-step-row .is-ready{color:#12805a}
-.ym-native .native-step-row .is-unverified{color:#8c929d}
+.ym-native .native-step-row .is-unverified{color:#59616d}
 .ym-native .native-action-row{display:grid;gap:10px;padding:17px 20px}
 .ym-native .native-action-row button{width:100%;min-height:43px;justify-content:space-between}
 .ym-native .native-stat{padding:18px 20px;min-height:108px}
 .ym-native .native-stat strong{display:block;font-size:25px;letter-spacing:-.04em;line-height:1.25;margin-top:8px}
-.ym-native .native-stat small{display:block;color:#737b85;margin-top:6px;line-height:1.4}
-.ym-native .native-overline{color:#8a9099;font-size:11px;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
+.ym-native .native-stat small{display:block;color:#606875;margin-top:6px;line-height:1.4}
+.ym-native .native-overline{color:#59616d;font-size:11px;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
 .ym-native .native-rows{display:grid;gap:0}
 .ym-native .native-account{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;min-height:70px;padding:13px 18px;border-bottom:1px solid #f0f1f3}
 .ym-native .native-account:last-child{border-bottom:0}
 .ym-native .native-account button{border:0;background:transparent;cursor:pointer;font-weight:650;color:#1e2530;text-align:left;max-width:100%;min-width:0}
-.ym-native .native-account button:hover{color:#c8102e}
+.ym-native .native-account button:hover{color:var(--red)}
 .ym-native .native-account small{display:block;color:#79808b;margin-top:5px}
 .ym-native .native-status{display:inline-flex;gap:6px;align-items:center;border-radius:20px;font-size:11px;font-weight:700;padding:6px 11px;background:#eef1f3;color:#555e67;white-space:nowrap}
 .ym-native .native-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#aab2bc}
@@ -51,7 +70,7 @@ body.ym-native{background:#f6f7f9}
 .ym-native .native-event:last-child{border-bottom:0}.ym-native .native-event small{color:#7b818b;font-size:11px}
 .ym-native .native-event b{display:block;margin-bottom:4px}
 .ym-native .native-text-input{width:100%;padding:13px 14px;border:1px solid #cdd2d8;border-radius:9px;background:white;font-size:14px;letter-spacing:.08em}
-.ym-native .native-text-input:focus-visible{outline:2px solid #c8102e;outline-offset:2px}
+.ym-native .native-text-input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .ym-native .native-hidden-on-native{display:none!important}
 @media(max-width:1250px){.ym-native .native-shell-grid{grid-template-columns:1fr}.ym-native .native-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.ym-native .native-operations{grid-template-columns:1fr}}
 @media(max-width:850px){.ym-native .native-split{grid-template-columns:1fr}.ym-native .native-health{flex-direction:column;align-items:flex-start}.ym-native .native-overview-art{width:100%;max-width:350px}.ym-native .native-inline-actions{gap:8px}}
@@ -61,10 +80,10 @@ body.ym-native{background:#f6f7f9}
 .ym-native .system-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;white-space:nowrap;overflow:hidden;padding-inline:12px;font-size:11px}
 .ym-native .system-bar>div{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .ym-native .system-bar>div:last-child{text-align:right;flex:1}
-.ym-native .native-action-row button:focus-visible,.ym-native .native-inline-actions button:focus-visible{outline:2px solid #C8102E;outline-offset:2px}
+.ym-native .native-action-row button:focus-visible,.ym-native .native-inline-actions button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
 /* Signal Desk 0.2: roomy, keyboard-operable session controls and factual states. */
-.ym-native .native-selected-account{background:#fff9fa;box-shadow:inset 3px 0 #c8102e}
+.ym-native .native-selected-account{background:#fff4f2;box-shadow:inset 3px 0 var(--red)}
 .ym-native .native-selected-account button{color:#a90927}
 .ym-native .native-inspector-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:8px}
 .ym-native .native-inspector-heading h2{margin:0;font-size:20px}
@@ -78,9 +97,9 @@ body.ym-native{background:#f6f7f9}
 .ym-native .native-edit-box .native-text-input{font-size:14px;letter-spacing:0;min-height:45px}
 .ym-native .native-filter-row{display:flex;gap:7px;padding:15px 18px;border-bottom:1px solid #eef0f3;flex-wrap:wrap}
 .ym-native .native-filter-btn{font-size:12px;font-weight:650;background:#fff;border:1px solid #e1e5e8;border-radius:7px;padding:10px 14px;color:#565f69;min-height:39px}
-.ym-native .native-filter-btn.active{background:#fff1f3;border-color:#e8bac4;color:#af0e2d}
+.ym-native .native-filter-btn.active{background:#fff4f2;border-color:var(--red);color:var(--red-d)}
 .ym-native .native-filter-btn:hover{background:#f8f9fa}
-.ym-native .native-filter-btn.active:hover{background:#ffe4e9}
+.ym-native .native-filter-btn.active:hover{background:#fff4f2}
 .ym-native .native-card button:disabled{opacity:.55;cursor:not-allowed}
 .ym-native .native-event{align-items:center;min-height:60px}
 .ym-native .native-event>small{white-space:nowrap}
@@ -101,8 +120,8 @@ body.ym-native{background:#f6f7f9}
 /* Real Signal Desk: identity clarity and consistent response to every action. */
 .ym-native .native-user-chip{
   display:inline-flex;align-items:center;max-width:180px;min-height:29px;overflow:hidden;text-overflow:ellipsis;
-  padding:5px 10px;border:1px solid #ded4e6;border-radius:999px;
-  background:#f3eff8;color:#624e83;font-size:11px;font-weight:740;
+  padding:5px 10px;border:1px solid #d2d5da;border-radius:999px;
+  background:#f3f4f5;color:#414752;font-size:11px;font-weight:740;
 }
 .ym-native .native-linked-accounts{
   display:grid;gap:7px;max-height:290px;overflow-y:auto;padding:5px 3px 6px 0;
@@ -117,21 +136,35 @@ body.ym-native{background:#f6f7f9}
 .ym-native .native-empty-linked{color:#67717f;line-height:1.6;font-size:12px;padding:12px 2px}
 .ym-native .native-guide-toolbar{
   display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:8px 12px;
-  border:1px solid #cec2da;border-radius:9px;background:#f5f0fb;color:#5b467c;
+  border:1px solid #cfd2d8;border-radius:9px;background:#fff;color:#343940;
   font-size:11px;font-weight:770;cursor:pointer;
 }
 .ym-native .native-guide-toolbar svg{width:15px;height:15px}
-.ym-native .native-guide-toolbar:hover{border-color:#a690c2;background:#eae2f6;transform:translateY(-1px)}
+.ym-native .native-guide-toolbar:hover{border-color:var(--red);background:#f3f4f5;transform:translateY(-1px)}
 .ym-native :is(button:not(:disabled),.link,[role="button"],summary){
   transition-property:background-color,color,border-color,transform,box-shadow;
   transition-duration:.17s;transition-timing-function:ease-out;
 }
 .ym-native :is(button:not(:disabled),.link,[role="button"],summary):active{transform:scale(.985)}
 .ym-native :is(button,.link,input,select,[role="button"],summary):focus-visible{
-  outline:2px solid #84639b;outline-offset:3px;
+  outline:2px solid var(--red);outline-offset:3px;
 }
 .ym-native :is(button,select,input)[aria-busy="true"]{cursor:progress;opacity:.82}
-.ym-native .native-account[aria-pressed="true"]{background:#f7eff8}
+.ym-native .native-account[aria-pressed="true"]{background:#fff4f2}
 @media(prefers-reduced-motion:reduce){
   .ym-native :is(button,.link,[role="button"],summary){transition:none!important;transform:none!important}
+}
+
+.ym-native .side-nav{margin-top:16px}
+.ym-native .toolbar-left,.ym-native .toolbar-right{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+.ym-native .toolbar-right{margin-left:auto}
+.ym-native .topbar{height:auto;min-height:60px;flex:0 0 auto;padding-block:8px}
+@media(max-width:1000px){
+  .ym-native .topbar{flex-wrap:wrap;gap:8px 16px}
+  .ym-native .toolbar-right{margin-left:0}
 }
