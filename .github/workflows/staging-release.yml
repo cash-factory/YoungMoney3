@@ -118,13 +118,15 @@ jobs:
             grep -q 'Home Page Design Lab' "$RUNNER_TEMP/home-lab-index.html"
             grep -q 'YM-FX Home Lab' "$RUNNER_TEMP/home-lab.js"
             grep -q 'YM/FX HOME LAB' "$RUNNER_TEMP/home-lab.css"
+            cmp public/home-lab/lab.js "$RUNNER_TEMP/home-lab.js"
+            cmp public/home-lab/lab.css "$RUNNER_TEMP/home-lab.css"
             echo "Public design lab and both assets are reachable from the staging URL."
             if [[ -f public/home-lab/live.html ]]; then
               # Cloudflare HTML asset canonicalization can issue a redirect from .html. Follow it.
-              curl --location --fail --silent --show-error --retry 3 -H "Cache-Control: no-cache" "$URL/live.html?concept=06&v=06-19&build=$GITHUB_SHA" -o "$RUNNER_TEMP/living-desk-home.html"
+              curl --location --fail --silent --show-error --retry 3 -H "Cache-Control: no-cache" "$URL/live.html?concept=03&build=$GITHUB_SHA" -o "$RUNNER_TEMP/living-desk-home.html"
               grep -q 'YoungMoney FX — Make every trade teach you something' "$RUNNER_TEMP/living-desk-home.html"
               grep -q 'ymfx:landing:enter' "$RUNNER_TEMP/living-desk-home.html"
-              grep -q 'concept-06-curation.css?v=06-20' "$RUNNER_TEMP/living-desk-home.html"
+              grep -q 'concept-06-curation.css?v=review-04' "$RUNNER_TEMP/living-desk-home.html"
               # Confirm this exact revision was served, not a successful deploy
               # returning the previous site's cached HTML or missing new assets.
               for file in concept-06-annotations.css concept-06-refinement.css concept-06-evolution.css concept-06-evolution.js concept-06-precision.css concept-06-curation.css concept-06.js concept-06-review.js arts/manifesto-decision-study.svg arts/phase-plan.svg arts/phase-review.svg; do
@@ -139,7 +141,7 @@ jobs:
               grep -q 'living-tour-progress' "$RUNNER_TEMP/concept-06.js"
               grep -q 'living-manifesto' "$RUNNER_TEMP/concept-06-evolution.js"
               grep -q 'Unify' "$RUNNER_TEMP/concept-06-precision.css" || grep -q 'continuous grid' "$RUNNER_TEMP/concept-06-precision.css"
-              grep -q 'HOME 06.19' "$RUNNER_TEMP/living-desk-home.html"
+              grep -q 'THE LIVING DESK' "$RUNNER_TEMP/living-desk-home.html"
               grep -q 'GUIDE COMPLETE' "$RUNNER_TEMP/concept-06.js"
               grep -q 'living-story-spotlight' "$RUNNER_TEMP/concept-06-review.js"
               grep -q 'topicArtUrl' "$RUNNER_TEMP/concept-06-review.js"
@@ -150,7 +152,7 @@ jobs:
               cmp public/home-lab/live.html "$RUNNER_TEMP/living-desk-home.html"
               cmp public/home-lab/concept-06-curation.css "$RUNNER_TEMP/concept-06-curation.css"
               grep -q 'The decision behind the result' "$RUNNER_TEMP/manifesto-decision-study.svg"
-              echo "Verified homepage 06.19 assets and one-pass guide were served by the intended staging origin."
+              echo "Verified Living Desk assets and one-pass guide were served by the intended staging origin."
               echo "Living Desk root document and verified authentication bridge are available."
             fi
             if [[ -f public/home-lab/concept-06-review.js ]]; then
@@ -160,7 +162,7 @@ jobs:
               grep -q "YMFXConcept06Review" "$RUNNER_TEMP/concept-06-review.js"
               grep -q "living-slanted-ribbon" "$RUNNER_TEMP/concept-06-review.css"
               grep -q "YM-FX finance interface illustrations" "$RUNNER_TEMP/visual-atlas.svg"
-              echo "All Concept 06 interaction, styling and art assets are publicly reachable."
+              echo "All Living Desk interaction, styling and art assets are publicly reachable."
               if [[ -f public/home-lab/arts/bull-scarlet-silver.webp ]]; then
                 for file in concept-06-polish.css arts/bull-scarlet-silver.webp; do
                   curl --fail --silent --show-error --retry 3 "$URL/$file" -o "$RUNNER_TEMP/${file##*/}"

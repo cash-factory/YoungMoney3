@@ -1,4 +1,4 @@
-/* YM-FX Home Lab / 06: The Living Desk.
+/* YM-FX Home Lab / 03: The Living Desk.
    Original-homepage concepts, newly composed. No account access or live prices. */
 (() => {
   'use strict';
@@ -68,7 +68,7 @@
     activePhase=0;activeModule=0;
     const p=phases[0],m=modules[0];
     return [
-      '<article class="concept concept-living" data-design="06" data-living-theme="dark">',
+      '<article class="concept concept-living" data-design="03" data-living-theme="dark">',
       '<div class="living-progress-track" aria-hidden="true"><span data-living-progress></span></div>',
       ctx.siteNav('MAKE THE PROCESS VISIBLE'),
       '<div class="living-stage">',
@@ -76,7 +76,7 @@
         '<div class="living-ambient" aria-hidden="true"><i></i><i></i><i></i></div>',
         '<div class="living-hero-copy">',
         '<img class="living-bull-backdrop" src="/home-lab/arts/bull-scarlet-silver.webp" alt="" aria-hidden="true" decoding="async" fetchpriority="low"/>',
-          '<div class="living-topline"><span class="living-pulse" aria-hidden="true"></span><span>THE TRADING WORKSPACE / REIMAGINED</span><span class="living-version">06 / ORIGIN EVOLVED</span></div>',
+          '<div class="living-topline"><span class="living-pulse" aria-hidden="true"></span><span>THE TRADING WORKSPACE / REIMAGINED</span><span class="living-version">03 / ORIGIN EVOLVED</span></div>',
           '<h1 class="living-headline"><span class="living-line">Make every</span><span class="living-line living-line-outline">trade teach</span><span class="living-line"><em>you something.</em></span></h1>',
           '<p class="living-deck">Your setup. Your execution. Your decisions. One connected space to plan the trade, capture what happened, and understand what comes next.</p>',
           '<div class="living-hero-actions"><a class="living-main-cta" href="/">Open YM-FX <span aria-hidden="true">↗</span></a><a class="living-quiet-cta" href="#method">Explore the process <span aria-hidden="true">↘</span></a></div>',
@@ -118,7 +118,7 @@
         '<div class="living-module-stage" aria-live="polite"><div data-living-module-preview>'+modulePreview(m)+'</div><div class="living-module-copy"><span class="living-module-name" data-living-module-label>'+m.label+'</span><h3 data-living-module-headline>'+m.headline+'</h3><p data-living-module-lead>'+m.lead+'</p><div class="living-module-tags" data-living-module-tags>'+m.tags.map(s=>'<span>'+enc(s)+'</span>').join('')+'</div></div></div></div>',
       '</section>',
       '<section id="why" class="living-outro"><div class="living-outro-shape" aria-hidden="true">YM</div><div class="living-outro-inner" data-living-reveal><span class="living-section-id">05 &nbsp; / &nbsp; THE REASON</span><h2>The goal is not a<br><em>perfect trade.</em><br>It is a clearer next one.</h2><p>A private trading workspace for the trader who wants to refine the process—not chase another performance promise.</p><div><a href="/" class="living-main-cta">Enter your workspace <span aria-hidden="true">↗</span></a><a href="#top" class="living-top-link">Back to top ↑</a></div></div></section>',
-      '<footer class="living-footer"><span>YOUNGMONEY / FX</span><span>PROCESS &nbsp; • &nbsp; PRECISION &nbsp; • &nbsp; DISCIPLINE</span><span>CONCEPT 06 · ILLUSTRATIVE INTERFACE</span></footer>',
+      '<footer class="living-footer"><span>YOUNGMONEY / FX</span><span>PROCESS &nbsp; • &nbsp; PRECISION &nbsp; • &nbsp; DISCIPLINE</span><span>CONCEPT 03 · ILLUSTRATIVE INTERFACE</span></footer>',
       '</div>',
       '</article>'
     ].join('');

@@ -18,33 +18,42 @@ try {
     const gallery = await page.goto(path,{waitUntil:'domcontentloaded'});
     assert.equal(gallery?.status(),200,'Public concept gallery must be accessible without login');
     await page.locator('.concept-choice').first().waitFor();
-    assert.equal(await page.locator('.concept-choice').count(),8,'All eight design choices must be visible');
+    const names = ['Kinetic Desk','The Practice Atelier','The Living Desk','YM-FX Classic'];
+    assert.deepEqual(await page.locator('.concept-choice h2').allTextContents(), names);
+    assert.deepEqual(await page.locator('.switch-chip strong').allTextContents(), names);
+    assert.ok(await page.locator('.lab-switcher').evaluate(nav=>nav.scrollWidth<=nav.clientWidth),
+      'All four navigation links fit without horizontal scrolling');
+    await page.screenshot({path:`artifacts/home-lab/gallery-${width}.png`,animations:'disabled'});
+    for (const selector of ['.concept-choice','.switch-chip']) {
+      assert.deepEqual(await page.locator(selector).evaluateAll(links=>links.map(a=>a.search)),
+        ['?concept=01','?concept=02','?concept=03','?concept=04']);
+    }
     assert.ok((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+2,'Gallery must not overflow horizontally');
-    await page.getByRole('link',{name:'Open design 08: YM-FX Classic'}).click();
+    await page.getByRole('link',{name:'Open design 04: YM-FX Classic'}).click();
     await page.getByRole('heading',{name:/Make every trade.*teach you something/i}).waitFor();
+    assert.ok(await page.getByText('04 / YM-FX Classic',{exact:true}).isVisible());
     assert.ok(await page.getByRole('button',{name:'Start Journaling'}).isVisible());
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-    await page.screenshot({path:`artifacts/home-lab/08-${width}.png`,animations:'disabled'});
+    await page.screenshot({path:`artifacts/home-lab/04-${width}.png`,animations:'disabled'});
     await page.getByRole('link',{name:'← Home Lab'}).click();
     await page.locator('.concept-gallery').waitFor();
-    results.push({id:'08',width,classicNavigation:true});
-    for(const id of ['01','02','03','04','05','06','07']) {
+    results.push({id:'04',width,classicNavigation:true});
+    for(const id of ['01','02','03']) {
       const response = await page.goto(`${path}?concept=${id}`,{waitUntil:'domcontentloaded'});
       assert.equal(response?.status(),200,'Standalone concept '+id+' must be accessible');
       await page.locator(`.concept[data-design="${id}"]`).waitFor();
-      assert.equal(await page.locator('.signature-ribbon').count(),['06','07'].includes(id)?0:1,
+      assert.equal(await page.locator('.switch-chip[aria-current] strong').innerText(),names[Number(id)-1]);
+      assert.equal(await page.locator('.lab-bottom-info span').innerText(), 'DESIGN '+id+' OF 04');
+      assert.equal(await page.locator('.signature-ribbon').count(),id==='03'?0:1,
         'Concepts retain their intended ribbon treatment');
       assert.equal(await page.locator('.trade-pick').count(),3,'Each concept offers three trade examples');
       assert.ok((await page.locator('.chart-disclaimer').innerText()).includes('not actual account performance'),
         'Sample trades cannot masquerade as live evidence');
       assert.ok((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+2,
         `Design ${id} must not overflow horizontally at ${width}px`);
-      if(id==='06'){
+      if(id==='03'){
         assert.equal(await page.locator('.living-slanted-track').evaluate(el=>getComputedStyle(el).animationName),
           'none','Single remaining angled ribbon respects reduced motion');
-      }else if(id==='07'){
-        await page.getByText('What would invalidate it?',{exact:true}).click();
-        assert.ok(await page.getByText(/A sustained move below/).isVisible());
       }else{
         assert.equal(await page.locator('.ribbon-motion').evaluate(el=>getComputedStyle(el).animationName),
           'none','Other concepts respect reduced motion');
@@ -52,10 +61,11 @@ try {
       await page.locator('[data-trade="1"]').click();
       assert.equal(await page.locator('[data-trade="1"]').getAttribute('aria-pressed'),'true','Trade selector is interactive');
       assert.match(await page.locator('.market-svg').getAttribute('aria-label'),/EURUSD/i);
-      assert.ok(await page.getByRole('link',{name:/Next concept/}).count()===1,'Comparison navigation exists');
-      if(id==='06') {
+      assert.equal(await page.getByRole('link',{name:/Next concept/}).getAttribute('href'),
+        '?concept=0'+(Number(id)+1),'Next concept follows the gallery order');
+      if(id==='03') {
         const living=page.locator('.concept-living');
-        assert.equal(await living.count(),1,'Original-inspired sixth concept is present');
+        assert.equal(await living.count(),1,'Living Desk is present');
         assert.equal(await page.locator('.living-bull-backdrop').count(),1,
           'Hero has a single red-and-silver rising bull background asset');
         await page.waitForFunction(()=>{
@@ -177,7 +187,7 @@ try {
         assert.equal(await page.locator('.living-section-id').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(230, 0, 18)',
           'CLabs-style true scarlet title plates replace the old pink/maroon color');
         assert.equal(await living.evaluate(el=>getComputedStyle(el).getPropertyValue('--living-red').trim()),'#e60012',
-          'Concept 06 uses true scarlet across all sections');
+          'Concept 03 uses true scarlet across all sections');
         assert.ok(await page.locator('.living-hero').evaluate(el => {
           const opacity=Number(getComputedStyle(el,'::after').opacity);
           const style=getComputedStyle(el,'::after');
@@ -194,7 +204,7 @@ try {
           'Light appearance has no horizontal overflow');
         if(width===390 || width===1440) {
           await page.evaluate(()=>window.scrollTo(0,0));
-          await page.screenshot({path:`artifacts/home-lab/06-light-${width}.png`,animations:'disabled'});
+          await page.screenshot({path:`artifacts/home-lab/03-light-${width}.png`,animations:'disabled'});
         }
         await theme.click();
         assert.equal(await living.getAttribute('data-living-theme'),'dark','Appearance can be restored');
@@ -407,7 +417,7 @@ try {
       }
       await page.evaluate(()=>window.scrollTo(0,0));
       await page.screenshot({path:`artifacts/home-lab/${id}-${width}.png`,animations:'disabled'});
-      if(id==='06' && (width===390 || width===1440)) {
+      if(id==='03' && (width===390 || width===1440)) {
         await page.screenshot({path:`artifacts/home-lab/${id}-full-${width}.png`,fullPage:true,animations:'disabled'});
       }
       results.push({id,width,overflow:false,tradeSelection:true});
@@ -415,9 +425,9 @@ try {
     // The public landing route deliberately hides the design-lab switcher.
     // Inspect this route too: gallery sticky controls can cover section captures.
     if(width===390 || width===1440){
-      const live=await page.goto(base+'/home-lab/live.html?concept=06&v=06-19',
+      const live=await page.goto(base+'/home-lab/live.html?concept=03',
         {waitUntil:'domcontentloaded'});
-      assert.equal(live?.status(),200,'Live Concept 06 page is reachable');
+      assert.equal(live?.status(),200,'Live Concept 03 page is reachable');
       await page.locator('#method + #practice').waitFor();
       assert.equal(await page.locator('#connector').count(),0);
       assert.equal(await page.locator('#lab-switcher').evaluate(el=>getComputedStyle(el).display),
@@ -431,19 +441,19 @@ try {
       assert.ok(await skip.evaluate(el=>el.getBoundingClientRect().width>60),
         'Keyboard focus restores visible skip navigation');
       assert.ok((await page.evaluate(()=>document.documentElement.scrollWidth))<=width+2,
-        'Live Concept 06 page does not overflow horizontally');
+        'Live Concept 03 page does not overflow horizontally');
     }
     assert.deepEqual(errors,[],'No runtime errors at '+width+'px');
     await page.close();
   }
-  console.log(JSON.stringify({passed:true,designs:8,widths:[390,768,1440],checks:results.length,
-    summary:'Eight homepage studies, responsive variants, active trade charts, accessible original-inspired decisions, theme switching and labeled illustrative data'}));
+  console.log(JSON.stringify({passed:true,designs:4,widths:[390,768,1440],checks:results.length,
+    summary:'Four homepage studies, responsive variants, active trade charts, accessible original-inspired decisions, theme switching and labeled illustrative data'}));
   const motion=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'no-preference'});
-  await motion.goto(path+'?concept=06',{waitUntil:'domcontentloaded'});
+  await motion.goto(path+'?concept=03',{waitUntil:'domcontentloaded'});
   assert.equal(await motion.locator('.signature-ribbon').count(),0,
     'The redundant top ribbon is absent');
   assert.equal(await motion.locator('.living-hero-copy').evaluate(el=>getComputedStyle(el).animationName),
-    'living-hero-enter','The sixth hero has a controlled entrance animation');
+    'living-hero-enter','The Living Desk hero has a controlled entrance animation');
   assert.equal(await motion.locator('.living-slanted-track').evaluate(el=>getComputedStyle(el).animationName),
     'living-refined-ribbon','The angled divider loops by a measured phrase width');
   await motion.mouse.move(200, 280);
