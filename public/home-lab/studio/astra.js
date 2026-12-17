@@ -102,8 +102,9 @@ export function mount(root){
  <section class="wrap summary" id="debrief" data-rise><div class="micro">Your review &nbsp; / &nbsp; This visit</div><h2>What would you<br>repeat<span>?</span></h2>
  <div id="review-list"></div><div id="insight" aria-live="polite"></div><div class="cluster"><button class="action" id="export">Download review ${icon('down')}</button><button id="restart" class="text-link">Reset cases ${icon('replay')}</button></div>
  <p class="small" role="status">Your answers stay on this page. Download a copy before leaving.</p></section>
- <div class="a-close"><div class="wrap"><h2>Bring your own evidence.</h2>${action('Open your journal',openDesk)}</div></div>`;
- const tone=sky(),answers=[],buttons=all('[data-trial]');
+ <div class="a-close"><img src="./studio/art/astra-horizon.webp" loading="lazy" decoding="async" alt="A bronze bull running across shallow water at sunrise">
+ <div class="wrap"><h2>Bring your own evidence.</h2>${action('Open your journal',openDesk)}</div></div>`;
+ const tone=sky(),answers=[],reasons=cases.map(()=>''),buttons=all('[data-trial]');
  let current=0;
  const voteLabel=i=>labels[answers[i]]||'Unreviewed';
  const visited=i=>answers[i]!==undefined;
@@ -117,7 +118,8 @@ export function mount(root){
      : 'Compare AUDUSD and USDJPY. The losing trade followed its rule. The winning trade skipped confirmation. Which would you repeat?';
    $('#insight').textContent=reviewed===cases.length
      ? matched+' of 3 calls matched the written rules. '+reflection : '';
-   $('#export').disabled=$('#restart').disabled=!reviewed;
+   $('#export').disabled=!reviewed;
+   $('#restart').disabled=!reviewed&&!reasons.some(Boolean);
  }
  function select(i,jump=false){
    current=i;const t=cases[i],done=visited(i);
@@ -136,10 +138,24 @@ export function mount(root){
    <div class="a-facts"><div class="micro">Written rule</div><p>${t.plan}</p>
    <div class="micro">Entry record</div><p>${t.facts}</p>
    ${done?`<div tabindex="-1" class="verdict" role="status"><div class="micro">Your call &nbsp; / &nbsp; ${voteLabel(i)}</div>
-   <h3>${t.followed?'Rule followed':'Rule broken'} · ${result(t)}</h3><p>${t.review}</p>
+   <h3>${t.followed?'Rule followed':'Rule broken'} · ${result(t)}</h3>
+   <blockquote class="first-call" hidden><span class="micro">Before the reveal</span><p></p></blockquote><p>${t.review}</p>
    <a href="#debrief" class="text-link">Compare reviews ${icon('down',16)}</a></div>`:
-   `<fieldset><legend>Did this entry follow the rule?</legend><div>${labels.map((label,v)=>`<button data-vote="${v}">${label}</button>`).join('')}</div><small>Choose once to reveal the outcome.</small></fieldset>`}
+   `<label class="rationale" for="reason"><span class="micro">Your reasoning</span> <span>Optional · 280 characters</span></label>
+   <textarea id="reason" maxlength="280" rows="2" placeholder="Which detail matters most?"></textarea>
+   <fieldset><legend>Did this entry follow the rule?</legend><div>${labels.map((label,v)=>`<button data-vote="${v}">${label}</button>`).join('')}</div><small>Choose once to lock your note and reveal the outcome.</small></fieldset>`}
    </div>`;
+   if(!done){
+     const note=$('#reason');
+     note.value=reasons[i];
+     note.oninput=()=>{
+       reasons[i]=note.value;
+       $('#restart').disabled=!answers.length&&!reasons.some(Boolean);
+     };
+   }else if(reasons[i].trim()){
+     $('.first-call p').textContent=reasons[i];
+     $('.first-call').hidden=false;
+   }
    inspect(t,done);
    all('[data-vote]').forEach(btn=>btn.onclick=()=>{
      answers[i]=+btn.dataset.vote;tone(i);select(i);
@@ -155,11 +171,17 @@ export function mount(root){
  buttons.forEach((btn,i)=>btn.onclick=()=>select(i,true));
  $('#other').onclick=()=>select((current+1)%cases.length,true);
  $('#restart').onclick=()=>{
-   answers.length=0;select(0,true);
+   answers.length=0;reasons.fill('');select(0,true);
    $('.summary [role=status]').textContent='Cases reset. Previous answers have been cleared.';
  };
  $('#export').onclick=()=>{
-   saveText('YM-FX / Astra — fictional review cases. Gross results in initial risk units.\n\n'+cases.map((t,i)=>t.symbol+' / '+voteLabel(i)+(visited(i)?'\nRule: '+t.plan+'\nRecord: '+t.facts+'\nGross result: '+result(t)+'\n'+t.review:'')).join('\n\n'),'ymfx-astra-review');
+   const reviews=cases.map((t,i)=>{
+     const lines=[t.symbol+' / '+voteLabel(i)];
+     if(reasons[i].trim())lines.push((visited(i)?'Before the reveal — ':'Draft — ')+reasons[i]);
+     if(visited(i))lines.push('Rule: '+t.plan,'Record: '+t.facts,'Gross result: '+result(t),t.review);
+     return lines.join('\n');
+   });
+   saveText('YM-FX / Astra — fictional review cases. Gross results in initial risk units.\n\n'+reviews.join('\n\n'),'ymfx-astra-review');
    $('.summary [role=status]').textContent='Review file prepared. Unreviewed results remain hidden.';
  };
  select(0);

@@ -26,6 +26,7 @@
 .ledger{display:grid;grid-template-columns:30% 1fr;gap:8%;margin-top:48px}
 .entry-index button{display:flex;align-items:center;gap:16px;width:100%;padding:25px 2px;text-align:left;font-size:clamp(25px,2.3vw,40px)}
 .entry-index button span{font:500 12px Mono;letter-spacing:0}
+.entry-index .annotated span{text-decoration:underline 3px var(--accent);text-underline-offset:6px}
 .entry-index svg{margin-left:auto;opacity:0}
 .entry-index button[aria-pressed=true] svg,.entry-index button:hover svg{opacity:1}
 .entry-index button[aria-pressed=true]{color:var(--accent);font-style:italic;border-color:currentColor}
@@ -43,6 +44,14 @@
 .writing textarea{font:500 29px/43px Hand,cursive;resize:vertical;border:none;border-radius:0;width:100%;padding:0 4px;background:repeating-linear-gradient(transparent 0 42px,#fff4 42px 43px)}
 .writing textarea::placeholder{color:#ffffffc0}
 .writing button{font-weight:600;min-height:48px}
+.page-turn{display:inline-flex;gap:14px;align-items:center;border-block:1px solid #fff4;margin-top:24px}
+.page-turn button{min-width:44px}
+.page-turn button:hover,.downloads button:enabled:hover{background:#ffffff14}
+#previous svg{transform:rotate(180deg)}
+.downloads{gap:0 16px;flex-wrap:wrap}
+.downloads button{font-size:14px}
+.downloads .micro{margin-right:auto}
+.writing #prompt{min-height:2em}
 .writing button:disabled{opacity:.6;cursor:default}
 .writing [role=status]{min-height:20px;font-size:13px}
 .ritual details:first-child{border-top:1px solid var(--line)}

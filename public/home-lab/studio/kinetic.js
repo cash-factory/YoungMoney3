@@ -14,7 +14,9 @@ export function mount(root){
  <div class="row k-quote"><div><strong id="last"></strong> <small id="trade-side"></small></div><span id="moment" class="micro"></span></div>
  <div id="plot"></div>
  <div class="k-controls"><button id="reset" aria-label="Rewind to start">${icon('replay')}</button><span>09:00</span><input id="seek" type="range" min="0" max="60" value="60" aria-label="Replay minute"><span>10:00</span></div>
- <div class="row k-caption"><span>Sample · Session local time</span><span>Drag to scrub</span></div></div>
+ <div class="row k-caption"><label><input type="checkbox" id="hold"> Pause at entry</label>
+ <div role="group" aria-label="Replay speed" class="speed"><button>1×</button><button>2×</button><button>4×</button></div></div>
+ <div class="k-cue" role="status">Sample · Session local time</div></div>
  </section>
  <div class="k-rail" id="stats"></div></div></div>
  <section id="log" class="wrap k-log" data-rise>
@@ -24,10 +26,11 @@ export function mount(root){
  <div><p class="prose">Connect MT5 to keep broker prices and timestamps beside your own notes. Review partial exits together as one position.</p>
  ${action('Get Signal Desk','/connector-download.html')}<a href="#top" class="text-link">Replay again ${icon('replay')}</a></div></div></section>`;
  const range=$('#seek'),run=$('#run');
- let trade,path,timer;
+ let trade,path,timer,speed=1;
+ const cue=$('.k-cue');
  function stop(){
    clearInterval(timer);timer=null;
-   run.innerHTML=icon('play')+' Play replay';
+   run.innerHTML=icon('play')+(+range.value>0&&+range.value<60?' Resume replay':' Play replay');
  }
  function frame(i){
    range.value=i;range.style.setProperty('--progress',i*100/60+'%');
@@ -37,8 +40,23 @@ export function mount(root){
    $('#plot').innerHTML=candles(trade,i);
    const stats=[['Session',trade.session],['Entry',i>=ENTRY?price(trade,0):'—'],['Initial stop',price(trade,-10)],['Exit',i===60?price(trade,path[i]):'—'],['Gross result',i===60?result(trade):'—']];
    $('#stats').innerHTML=stats.map(([k,v])=>`<div><span class="micro">${k}</span><b>${v}</b></div>`).join('');
-   if(i===60)stop();
+   if(i===60||!timer||(i===ENTRY&&$('#hold').checked))stop();
+   if(!timer){
+     cue.classList.toggle('at-entry',i===ENTRY);
+     cue.textContent=i===ENTRY?trade.rule:'Sample · Session local time';
+   }
  }
+ function play(){
+   clearInterval(timer);
+   cue.classList.remove('at-entry');
+   cue.textContent='Sample · Session local time';
+   run.innerHTML=icon('pause')+' Pause replay';
+   timer=setInterval(()=>frame(+range.value+1),135/speed);
+ }
+ controls($('.speed'),i=>{
+   speed=2**i;
+   if(timer)play();
+ });
  controls($('.k-tabs div'),i=>{
    stop();trade=examples[i];path=series(trade);
    $('#case').textContent=trade.symbol+' / '+trade.setup;
@@ -52,8 +70,7 @@ export function mount(root){
  run.onclick=()=>{
    if(timer){stop();return}
    if(+range.value===60)frame(0);
-   run.innerHTML=icon('pause')+' Pause replay';
-   timer=setInterval(()=>frame(+range.value+1),135);
+   play();
  };
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 }

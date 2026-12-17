@@ -4,6 +4,8 @@
 .continuum main{background-color:var(--paper);color:var(--ink);background-image:linear-gradient(to right,var(--m) 1px,transparent 1px),linear-gradient(var(--m) 1px,transparent 1px);background-size:34px 34px;--m:#18161408;overflow:clip}
 .continuum .night{--paper:#121314;--ink:#fafafa;--line:#ffffff30;--muted:#c1bdb8;--m:#ffffff07;--accent:#ff5054;--on:#120506}
 .continuum .brand svg,.continuum em,.l-section>.micro{color:var(--accent)}
+.continuum :focus-visible{outline-color:var(--accent)}
+#portion:focus-visible{outline-offset:-5px;border-radius:8px}
 .continuum .bar{border-bottom:1px solid var(--line)}
 .appearance{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%}
 .appearance:hover{color:var(--accent)}
@@ -42,6 +44,15 @@
 #story dd{font-weight:700;font-size:clamp(16px,1.27vw,22px)}
 .snapshot{background:var(--paper);padding:clamp(18px,2.5vw,45px);box-shadow:0 16px 50px #1515150a;border:1px solid var(--line);border-radius:6px}
 .snapshot .small{color:var(--muted);padding-top:18px}
+.position-step{border-block:1px solid var(--line);margin-top:14px}
+.position-step .small{padding:0}
+#advance,.split .micro,#gross{color:var(--accent)}
+.split:not([hidden]){display:grid;grid-template-columns:1.15fr 1fr auto;align-items:center;gap:5%;margin-top:40px;padding-block:32px;border-block:1px solid var(--line)}
+.split p{margin-top:10px;max-width:46ch;font-size:15px;color:var(--muted)}
+.split label{font-weight:600}
+#gross{display:block;font:700 clamp(36px,3.4vw,58px) Tight;letter-spacing:-.05em;font-variant-numeric:tabular-nums;min-width:6ch}
+#portion{display:block;width:100%;margin:0;height:44px;cursor:ew-resize;appearance:none;accent-color:var(--accent);background:linear-gradient(90deg,var(--accent) var(--first),var(--line) 0) center/100% 5px no-repeat}
+@media(max-width:850px){.split:not([hidden]){grid-template-columns:1fr;gap:22px}.split>div:last-child{display:flex;justify-content:space-between;align-items:center}}
 #example{margin-top:17px}
 .l-tools button{display:flex;align-items:center;gap:20px;min-height:clamp(70px,6.8vw,120px);width:100%;font:600 clamp(22px,2vw,36px) Tight;letter-spacing:-.04em;border-top:1px solid var(--line)}
 .l-tools button:last-child{border-bottom:1px solid var(--line)}

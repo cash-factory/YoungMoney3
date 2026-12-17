@@ -60,6 +60,16 @@ try {
         assert.match(await page.locator('#moment').innerText(),/09:00/);
         await page.locator('.k-tabs button').last().click();
         assert.equal(await page.locator('#trade-side').textContent(),'Short');
+        await page.locator('#hold').check();
+        await page.locator('.speed button').last().click();
+        await page.locator('#run').click();
+        await page.locator('.k-cue.at-entry').waitFor({timeout:4500});
+        assert.equal(await page.locator('#seek').inputValue(),'38');
+        assert.match(await page.locator('#run').textContent(),/Resume/);
+        assert.equal(await page.locator('#plot rect').count(),38);
+        await capture('01-entry');
+        await page.locator('#run').click();
+        await page.waitForFunction(()=>document.querySelector('#seek').value==='60');
       }
       if(id==='02'){
         await page.locator('#note').fill('Wait for confirmation');
@@ -69,6 +79,15 @@ try {
         assert.equal(await page.locator('#note').inputValue(),'Wait for confirmation');
         const [file]=await Promise.all([page.waitForEvent('download'),page.locator('#keep').click()]);
         assert.match(await readFile(await file.path(),'utf8'),/Wait for confirmation/);
+        await page.locator('#next').click();
+        await page.locator('#note').fill('Respect the stop');
+        assert.equal(await page.locator('.entry-index .annotated').count(),2);
+        const [bundle]=await Promise.all([page.waitForEvent('download'),page.locator('#bind').click()]);
+        assert.match(await readFile(await bundle.path(),'utf8'),/Wait for confirmation[\s\S]+Respect the stop/);
+        await page.locator('#previous').click();
+        assert.equal(await page.locator('#note').inputValue(),'Wait for confirmation');
+        await page.locator('#write').scrollIntoViewIfNeeded();
+        await capture('02-drafts');
       }
       if(id==='03'){
         await page.locator('.appearance').click();
@@ -78,16 +97,32 @@ try {
         assert.equal(await page.locator('#stamp').textContent(),'09:48 UTC');
         assert.equal(await page.locator('#example rect').count(),48);
         assert.match(await page.locator('#example').textContent(),/½ EXIT/);
-        await page.locator('.stage-buttons button').last().click();
+        await page.locator('#advance').click();
         assert.match(await page.locator('#story').innerText(),/1.6R/);
+        assert.equal(await page.locator('#gross').innerText(),'+1.60R');
+        await page.locator('#portion').press('End');
+        assert.equal(await page.locator('#gross').innerText(),'+1.20R');
+        await page.locator('#portion').press('Home');
+        assert.equal(await page.locator('#gross').innerText(),'+2.00R');
+        assert.match(await page.locator('#story').innerText(),/1.6R/);
+        await capture('03-split');
+        await page.locator('#advance').click();
+        assert.equal(await page.locator('.split').isVisible(),false);
         await page.locator('.l-tools button').last().click();
         await page.locator('#tool-preview img').evaluate(img=>img.decode());
         await capture('03-dark');
       }
       if(id==='04'){
         assert.match(await page.locator('.metrics').innerText(),/3.4R/);
+        assert.ok(await page.locator('path.comparison').isHidden());
+        await page.locator('#compare').check();
+        assert.ok(await page.locator('path.comparison').isVisible());
+        assert.match(await page.locator('.legend span').nth(1).innerText(),/1.1R/);
         await page.locator('#workspace select').selectOption({index:1});
         assert.match(await page.locator('.metrics').innerText(),/1.1R/);
+        assert.match(await page.locator('.legend span').nth(1).innerText(),/3.4R/);
+        await page.locator('#workspace').scrollIntoViewIfNeeded();
+        await capture('04-compare');
         await page.locator('.c-nav button').nth(1).click();
         await page.locator('.c-journal summary').first().click();
         assert.ok(await page.locator('.c-journal p').first().isVisible());
@@ -97,6 +132,14 @@ try {
       }
       if(id==='05'){
         assert.equal(await page.locator('#export').isDisabled(),true);
+        const note='09:36 close above the level <em>before</em> entry';
+        await page.locator('#reason').fill(note);
+        await page.locator('#other').click();
+        assert.equal(await page.locator('#reason').inputValue(),'');
+        await page.locator('[data-trial]').first().click();
+        assert.equal(await page.locator('#reason').inputValue(),note);
+        assert.equal(await page.locator('#export').isDisabled(),true);
+        await capture('05-decision');
         for(const [i,answer] of ['−1R','+1.8R','+1.2R'].entries()){
           if(i)await page.locator('#other').click();
           assert.equal(await page.locator('.verdict').count(),0);
@@ -112,16 +155,28 @@ try {
           assert.equal(await page.locator('#trial .candles rect').count(),60);
           assert.ok((await page.locator('.verdict').innerText()).includes(answer));
           assert.equal(await page.locator('[data-vote]').count(),0);
+          if(i===0){
+            assert.equal(await page.locator('.first-call p').textContent(),note);
+            assert.equal(await page.locator('.first-call em').count(),0);
+            const [partial]=await Promise.all([page.waitForEvent('download'),page.locator('#export').click()]);
+            const content=await readFile(await partial.path(),'utf8');
+            assert.ok(content.includes(note));
+            assert.doesNotMatch(content,/\+1\.8R|\+1\.2R/);
+          }
         }
         const [file]=await Promise.all([page.waitForEvent('download'),page.locator('#export').click()]);
         assert.match(await page.locator('#insight').textContent(),/2 of 3/);
         const text=await readFile(await file.path(),'utf8');
         assert.ok(['AUDUSD','USDJPY','EURGBP','+1.2R'].every(key=>text.includes(key)));
         await page.locator('#restart').click();
+        assert.equal(await page.locator('#reason').inputValue(),'');
         assert.equal(await page.locator('#insight').textContent(),'');
         assert.equal(await page.locator('#export').isDisabled(),true);
         await page.locator('[data-trial]').last().click();
         assert.equal(await page.locator('#trial h2').innerText(),'EURGBP');
+        await page.locator('.a-close').scrollIntoViewIfNeeded();
+        await page.locator('.a-close img').evaluate(img=>img.decode());
+        await capture('05-sunrise');
       }
       await fits();
       if(width===1440){
@@ -141,6 +196,8 @@ try {
     assert.equal(await page.locator('.living-slanted-track').evaluate(el=>getComputedStyle(el).animationName),'none');
     await page.locator('[data-trade="1"]').click();
     assert.equal(await page.locator('[data-trade="1"]').getAttribute('aria-pressed'),'true');
+    await page.locator('.living-inspector input').press('Home');
+    assert.match(await page.locator('.living-inspector output').textContent(),/^08:00/);
     assert.match(await page.locator('.market-svg').getAttribute('aria-label'),/EURUSD/i);
     {
       const id='tour';

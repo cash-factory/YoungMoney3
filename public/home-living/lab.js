@@ -66,9 +66,23 @@
   }
   // This isolated homepage has no gallery or query-based design selection.
   document.body.dataset.active='continuum';
-  root.innerHTML=window.YMFXConcept06.render({siteNav,chartCard,tradeExamples});
+  root.innerHTML=window.YMFXConcept06.render({siteNav,chartCard,tradeExamples,icon});
   root.addEventListener('click',onTradeClick);
   window.YMFXConcept06.mount(root);
 
-  function onTradeClick(e){const btn=e.target.closest('[data-trade]');if(!btn)return;const val=Number(btn.dataset.trade);if(!Number.isInteger(val)||val<0||val>=tradeExamples.length)return;selectedTrade=val;const shell=btn.closest('[data-chart-shell]');if(shell){const current=shell.className.match(/chart-shell-([\w-]+)/)?.[1]||'default';const temp=document.createElement('div');temp.innerHTML=chartCard(current);shell.replaceWith(temp.firstElementChild);window.YMFXConcept06.tradeChanged(val,tradeExamples);}}
+  function onTradeClick(event){
+    const button=event.target.closest('[data-trade]');
+    const shell=button?.closest('[data-chart-shell]');
+    if(!shell)return;
+    const index=Number(button.dataset.trade);
+    if(!Number.isInteger(index)||!tradeExamples[index])return;
+    selectedTrade=index;
+    const restore=button===document.activeElement;
+    const template=document.createElement('template');
+    template.innerHTML=chartCard('living');
+    const next=template.content.firstElementChild;
+    shell.replaceWith(next);
+    window.YMFXConcept06.tradeChanged(index,tradeExamples);
+    if(restore)next.querySelector(`[data-trade="${index}"]`).focus({preventScroll:true});
+  }
 })();

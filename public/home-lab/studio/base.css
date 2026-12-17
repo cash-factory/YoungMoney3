@@ -51,8 +51,11 @@ a,button{transition:background .22s,color .22s,opacity .22s,transform .22s,borde
 .picker-head{padding-bottom:14px;font-size:21px;font-weight:700;letter-spacing:-.04em}
 .picker-head a{gap:7px}
 .picker button{width:42px;height:42px;border-radius:100%;background:#e8e8e3}
-.pick{gap:20px;min-height:64px;border-top:1px solid #15171a22}
-.pick svg{margin-left:auto}
+.pick{gap:15px;min-height:78px;padding:10px 4px;border-top:1px solid #15171a22}
+.pick>svg{margin-left:auto}
+.swatch{position:relative;display:block;overflow:hidden;flex:none;width:45px;height:54px;border-radius:4px}
+.pick small{display:block;font-size:13px;color:#575854;line-height:1.35}
+.pick:is(:hover,:focus-visible) .swatch>*{transform:scale(1.1)}
 .pick:hover{background:#ebebe8}
 .pick[aria-current]{color:#47585c}
 .pick strong{font-weight:600}
@@ -71,12 +74,11 @@ a,button{transition:background .22s,color .22s,opacity .22s,transform .22s,borde
 .p-ridges{color:#19162f}
 .p-bull{color:#171817}
 .speed-art{overflow:hidden;background:#10120f}
-.speed-art i{position:absolute;background:#c0ff40;width:140%;height:2%;top:calc(14% + var(--i) * 2.1%);left:-20%;transform:skewY(calc(-53deg + 1deg * var(--i))) rotate(calc(24deg - var(--i) * 1.7deg))}
 .poster span{position:absolute;left:8%;top:4%;font-size:clamp(32px,3vw,48px);font-weight:500;letter-spacing:-.065em;line-height:1}
 .poster b{position:absolute;right:13px;bottom:13px;display:grid;place-items:center;width:39px;height:39px;background:#fff;color:#111;border-radius:50%;transition:transform .3s}
-.study:hover .poster{transform:translateY(-6px)}
-.study:hover :is(img,.speed-art){transform:scale(1.08)}
-.study:hover b{transform:rotate(45deg)}
+.study:is(:hover,:focus-visible) .poster{transform:translateY(-6px)}
+.study:is(:hover,:focus-visible) :is(img,.speed-art){transform:scale(1.08)}
+.study:is(:hover,:focus-visible) b{transform:rotate(45deg)}
 .study h2{margin:20px 0 9px;font-size:clamp(19px,1.54vw,26px);font-weight:640}
 .study p,.gallery-note{color:#5e5f58;font-size:14px}
 .gallery-note{gap:12px;border-top:1px solid #2222;margin-top:55px;padding:22px 0 45px}
@@ -87,6 +89,8 @@ a,button{transition:background .22s,color .22s,opacity .22s,transform .22s,borde
  .sections{display:none}.shelf{grid-template-columns:repeat(3,1fr);gap:35px 16px}.gallery-lead p{max-width:30ch}
 }
 @media(max-width:760px){
+ .study:last-child{grid-column:1/-1}.study:last-child .poster{aspect-ratio:2}.study:last-child .poster span{left:4%}
+ .picker{padding-inline:14px}.pick{gap:12px}
  .bar{min-height:72px;gap:12px}.brand{font-size:18px;gap:7px}.brand svg{width:31px}.bar .action{font-size:13px;padding:10px 13px;gap:6px}
  .cluster{gap:14px}.lab-key{width:36px;justify-content:center}.lab-key span,.gallery .bar .micro,.lab-footer span{display:none}
  .gallery-lead,.gallery-note{align-items:start;flex-direction:column}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-lead{margin:36px 0}

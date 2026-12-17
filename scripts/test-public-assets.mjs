@@ -67,7 +67,7 @@ const studio = 'public/home-lab/studio/';
 for (const name of ['kinetic', 'atelier', 'continuum', 'classic', 'astra']) {
   assert.ok(exists(studio+name+'.js') && exists(studio+name+'.css'), 'Missing design '+name);
 }
-for (const name of ['atelier', 'bull', 'ridges', 'astra']) {
+for (const name of ['atelier', 'atelier-preview', 'bull', 'bull-preview', 'ridges', 'astra', 'astra-horizon']) {
   const bytes = read(studio+'art/'+name+'.webp');
   assert.equal(bytes.toString('latin1',8,12),'WEBP',name+' must use compressed WebP artwork');
   assert.equal(bytes.readUInt32LE(4)+8,bytes.length,'Malformed artwork '+name);
