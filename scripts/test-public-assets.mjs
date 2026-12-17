@@ -58,6 +58,8 @@ for(const base of ['public/home-lab','public/home-living']){
   const pages=base==='public/home-living' ? ['live.html'] : ['tour.html'];
   for(const html of pages){
     const source=asText(base+'/'+html);
+    assert.ok(source.includes('concept-06-curation.css?v=review-04'),
+      'Keep the decision review stylesheet revision checked by staging in '+base+'/'+html);
     assert.match(source,/concept-06-review\.js\?v=06-assets-01/,
       'Homepage must invalidate the old remote-photo script in '+base+'/'+html);
   }
