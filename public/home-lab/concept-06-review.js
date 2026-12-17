@@ -80,11 +80,49 @@
     const series=Array.from({length:n},(_,i)=>t.entry + t.step*(1.48*Math.sin(i*.62)+.57*Math.sin(i*1.41)+1.2*Math.cos(i*.21)+(i-20)*.17*t.direction));
     const low=Math.min(t.sl,t.tp,...series)-t.step*1.3,high=Math.max(t.sl,t.tp,...series)+t.step*1.3;
     const x=i=>left+(right-left)*i/(n-1),y=v=>top+(high-v)/(high-low)*(bottom-top),price=v=>v.toFixed(t.precision);
+    const points=series.map((value,i)=>({x:x(i).toFixed(2),y:y(value).toFixed(2),price:price(value)}));
     const trace=series.map((p,i)=>(i?'L':'M')+x(i).toFixed(2)+' '+y(p).toFixed(2)).join(' ');
     const grid=Array.from({length:5},(_,i)=>{const yy=top+(bottom-top)*i/4;return `<path d="M${left} ${yy}H${right}" class="chart-grid-line"/><text x="${right+12}" y="${yy+3}" class="axis-text">${price(high-(high-low)*i/4)}</text>`}).join('');
     const level=(v,label,cls)=>{const yy=y(v);return `<g class="level level-${cls}"><path d="M${left} ${yy.toFixed(2)}H${right}" stroke-dasharray="${cls==='entry'?'3 6':'6 7'}"/><rect x="${right-4}" y="${(yy-13).toFixed(1)}" width="105" height="26" rx="4"/><text x="${right+7}" y="${(yy+4).toFixed(1)}">${label} ${price(v)}</text></g>`};
-    return `<svg class="market-svg living-line-svg" viewBox="0 0 940 380" role="img" aria-label="Illustrative ${esc(t.symbol)} ${esc(t.side)} line chart. Entry ${price(t.entry)}, initial stop ${price(t.sl)}, target ${price(t.tp)}. No live prices."><title>Sample ${esc(t.symbol)} trade with entry, stop and target</title><desc>Synthetic line-chart movement, not a real market feed or broker result.</desc><defs><linearGradient id="livingLineFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e81738" stop-opacity=".22"/><stop offset="1" stop-color="#e81738" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${trace} L${right} ${bottom} L${left} ${bottom}Z" fill="url(#livingLineFill)"/><path d="${trace}" class="living-chart-trace" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>${level(t.tp,'TARGET','take')}${level(t.entry,'ENTRY','entry')}${level(t.sl,'STOP','stop')}<circle cx="${x(n-1)}" cy="${y(series[n-1])}" r="5" fill="var(--accent)"/><g class="axis-days"><text x="${left}" y="${bottom+30}">PLAN</text><text x="${(left+right)/2}" y="${bottom+30}">EXECUTE</text><text x="${right}" y="${bottom+30}" text-anchor="end">REVIEW</text></g></svg>`;
+    return `<svg class="market-svg living-line-svg" data-samples='${JSON.stringify(points)}' viewBox="0 0 940 380" role="img" aria-label="Illustrative ${esc(t.symbol)} ${esc(t.side)} line chart. Entry ${price(t.entry)}, initial stop ${price(t.sl)}, target ${price(t.tp)}. No live prices."><title>Sample ${esc(t.symbol)} trade with entry, stop and target</title><desc>Synthetic line-chart movement, not a real market feed or broker result.</desc><defs><linearGradient id="livingLineFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e81738" stop-opacity=".22"/><stop offset="1" stop-color="#e81738" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${trace} L${right} ${bottom} L${left} ${bottom}Z" fill="url(#livingLineFill)"/><path d="${trace}" class="living-chart-trace" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>${level(t.tp,'TARGET','take')}${level(t.entry,'ENTRY','entry')}${level(t.sl,'STOP','stop')}<circle cx="${x(n-1)}" cy="${y(series[n-1])}" r="5" fill="var(--accent)"/><path class="inspection-line" stroke="var(--chart-ink)" stroke-opacity=".6" d="M0 20V326" stroke-dasharray="4 5"/><circle class="inspection-point" r="7" fill="var(--chart-bg)" stroke="var(--chart-ink)" stroke-width="3"/><g class="axis-days"><text x="${left}" y="${bottom+30}">PLAN</text><text x="${(left+right)/2}" y="${bottom+30}">EXECUTE</text><text x="${right}" y="${bottom+30}" text-anchor="end">REVIEW</text></g></svg>`;
   }
+  function attachInspector(shell,trade){
+    const visual=shell.querySelector('.chart-visual');
+    const chart=visual.querySelector('.living-line-svg');
+    const points=JSON.parse(chart.dataset.samples);
+    visual.insertAdjacentHTML('afterend',`<label class="living-inspector">
+      <span>Explore price</span>
+      <input type="range" min="0" max="${points.length-1}" value="20" aria-label="Explore sample chart in 15 minute steps">
+      <output></output>
+    </label>`);
+    const input=shell.querySelector('.living-inspector input');
+    const output=shell.querySelector('.living-inspector output');
+    function move(index){
+      const dot=points[index];
+      const minutes=8*60+index*15;
+      const time=String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
+      const text=time+' · '+dot.price;
+      chart.querySelector('.inspection-line').setAttribute('transform','translate('+dot.x+' 0)');
+      chart.querySelector('.inspection-point').setAttribute('transform','translate('+dot.x+' '+dot.y+')');
+      input.value=String(index);
+      input.style.setProperty('--position',index*100/(points.length-1)+'%');
+      input.setAttribute('aria-valuetext',trade.symbol+' '+text);
+      output.textContent=text;
+    }
+    input.oninput=()=>move(input.valueAsNumber);
+    chart.onpointermove=event=>{
+      if(event.pointerType!=='mouse')return;
+      const matrix=chart.getScreenCTM();
+      if(!matrix)return;
+      const location=new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
+      const start=Number(points[0].x),end=Number(points[points.length-1].x);
+      const index=Math.round((location.x-start)/(end-start)*(points.length-1));
+      if(index>=0 && index<points.length && index!==input.valueAsNumber)move(index);
+    };
+    move(input.valueAsNumber);
+  }
+
+
   function swapChart(index){
     // The shared trade selector replaces the entire chart-shell node. Reattach
     // the integrated recent-trades panel and line-chart disclosure every time.
@@ -93,8 +131,9 @@
     if(!shell.querySelector('.living-recent'))shell.insertAdjacentHTML('beforeend',recentHTML());
     const chart=shell.querySelector('.market-svg');
     if(chart && trades[index])chart.outerHTML=lineSVG(trades[index]);
+    attachInspector(shell,trades[index]);
     const disclaimer=shell.querySelector('.chart-disclaimer');
-    if(disclaimer)disclaimer.textContent='Illustrative line chart, example levels and trade outcomes only · not actual account performance or live pricing';
+    if(disclaimer)disclaimer.textContent='Example chart · not actual account performance or live pricing';
     shell.querySelectorAll('[data-recent-trade]').forEach(button=>{
       const selected=Number(button.dataset.recentTrade)===index;
       button.classList.toggle('is-current',selected);
@@ -131,9 +170,9 @@
     const root=template.content.querySelector('.concept-living');if(!root)return template.innerHTML;
     const svg=root.querySelector('.chart-shell-living .market-svg');if(svg && trades.length)svg.outerHTML=lineSVG(trades[0]);
     const disclosure=root.querySelector('.chart-shell-living .chart-disclaimer');
-    if(disclosure)disclosure.textContent='Illustrative line chart, example levels and trade outcomes only · not actual account performance or live pricing';
+    if(disclosure)disclosure.textContent='Example chart · not actual account performance or live pricing';
     const evidenceSummary=root.querySelector('.living-evidence .living-section-heading p');
-    if(evidenceSummary)evidenceSummary.textContent='One trade story, four distinct moments. The original plan and broker evidence remain separate from interpretation.';
+    if(evidenceSummary)evidenceSummary.textContent='Choose a question to see what to record, from the first idea to the next adjustment.';
     // Original-homepage treatment: chart, example trade controls and recent trades
     // live in the SAME visual panel, not in detached floating sections.
     root.querySelector('.chart-shell-living')?.insertAdjacentHTML('beforeend',recentHTML());
@@ -227,9 +266,16 @@
   }
   core.mount=function(el){
     coreMount(el);host=el.querySelector('.concept-living');if(!host)return;
+    attachInspector(host.querySelector('.chart-shell-living'),trades[0]);
     reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;paintExplorer();updatePhase();
     host.addEventListener('click',ev=>{
-      const trade=ev.target.closest('[data-recent-trade]');if(trade){host.querySelector(`[data-trade="${trade.dataset.recentTrade}"]`)?.click();return;}
+      const trade=ev.target.closest('[data-recent-trade]');if(trade){
+        const index=trade.dataset.recentTrade;
+        const restore=document.activeElement===trade;
+        host.querySelector(`[data-trade="${index}"]`)?.click();
+        if(restore)host.querySelector(`[data-recent-trade="${index}"]`)?.focus({preventScroll:true});
+        return;
+      }
       const module=ev.target.closest('[data-explorer-area]');if(module){moduleIndex=Number(module.dataset.explorerArea);featureIndex=0;paintExplorer();return;}
       const feature=ev.target.closest('[data-explorer-feature]');if(feature){featureIndex=Number(feature.dataset.explorerFeature);paintExplorer();return;}
       const story=ev.target.closest('[data-story-step]');if(story){paintStory(Number(story.dataset.storyStep));return;}

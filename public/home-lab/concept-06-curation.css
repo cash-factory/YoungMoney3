@@ -470,3 +470,45 @@
 .concept-living .living-story-step-list > .living-story-step::after {width:22px;height:22px;background-size:22px 3px,3px 22px;opacity:1}
 .concept-living .living-story-content h3 {max-width:15ch;text-wrap:balance}
 .concept-living .living-story-content p {max-width:48ch}
+
+/* Keep the current trade and its price inspector within the first screen. */
+.concept-living .living-hero { padding-block:clamp(38px,4.6vw,80px) clamp(58px,6vw,100px); min-height:0; }
+.concept-living .living-hero-copy { isolation:isolate; }
+.concept-living .living-hero-copy .living-deck { max-width:44ch; font-size:clamp(16px,1.32vw,21px); line-height:1.55; text-wrap:pretty; color:color-mix(in srgb,var(--ink) 83%,var(--bg)); }
+.concept-living .living-hero-copy .living-headline { letter-spacing:-.068em; margin-block:32px; }
+.concept-living .living-hero-copy .living-line-outline { -webkit-text-fill-color:color-mix(in srgb,var(--ink) 74%,transparent); -webkit-text-stroke:0; }
+.concept-living .living-hero-copy > .living-bull-backdrop { mask-image:radial-gradient(ellipse 64% 35% at 64% 42%,#000 12%,#0009 60%,transparent); }
+.concept-living .nav-tag,.concept-living .living-version,.concept-living .living-visual-meta { display:none; }
+.concept-living .living-hero .living-hero-footer { margin-top:30px; padding-top:18px; }
+.concept-living .living-shortcuts { display:flex; flex-wrap:wrap; gap:6px 24px; margin-top:22px; }
+.living-shortcuts a { display:inline-flex; align-items:center; gap:8px; min-height:42px; font-size:13px; font-weight:600; color:var(--ink); }
+.living-shortcuts svg { color:var(--living-coral); }
+.living-shortcuts a:hover { color:var(--living-coral); }
+.concept-living .chart-shell-living .chart-visual { padding-top:0; }
+.concept-living .chart-shell-living .chart-detail-row strong { font-variant-numeric:tabular-nums; }
+.concept-living .chart-shell-living .chart-note strong,.concept-living .chart-shell-living .chart-note p { font-size:13px; }
+.concept-living .chart-shell-living .chart-disclaimer { padding:0 18px 12px; margin:0; font-size:10px; }
+.concept-living .chart-shell-living .trade-pick { min-height:38px; }
+.concept-living .chart-shell-living .trade-pick-symbol { font-size:11px; }
+.concept-living .living-recent .living-recent-trade { padding:12px; min-height:105px; gap:6px; }
+.concept-living .living-recent .living-recent-value small { display:none; }
+.living-inspector { display:flex; align-items:center; gap:14px; padding:2px 18px 8px; color:var(--chart-ink); font:500 12px 'IBM Plex Mono',monospace; }
+.living-inspector input {
+  min-width:0; flex:1; margin:0; height:42px; cursor:ew-resize; appearance:none; accent-color:var(--accent);
+  background:linear-gradient(90deg,var(--accent) var(--position),color-mix(in srgb,var(--chart-ink) 28%,transparent) 0) center/100% 3px no-repeat;
+}
+.living-inspector input::-webkit-slider-thumb { appearance:none; width:15px; height:15px; background:var(--chart-bg); border:3px solid var(--accent); border-radius:50%; }
+.living-inspector input::-moz-range-thumb { width:10px; height:10px; background:var(--chart-bg); border:3px solid var(--accent); border-radius:50%; }
+.living-inspector input:focus-visible { outline:2px solid var(--living-coral); outline-offset:-3px; }
+@media (forced-colors:active) { .living-inspector input { appearance:auto; } }
+.living-inspector output { font-variant-numeric:tabular-nums; min-width:15ch; text-align:right; }
+.concept-living .living-line-svg { cursor:crosshair; }
+.concept-living .living-explorer-feature:focus-visible { outline-offset:-4px; }
+@media(max-width:640px) {
+  .concept-living .living-shortcuts { gap:3px 14px; margin-top:16px; }
+  .living-shortcuts a { font-size:12px; }
+  .living-inspector { padding:2px 12px; gap:8px; font-size:11px; }
+  .living-inspector span { display:none; }
+  .concept-living .living-hero .living-hero-footer { margin-top:15px; }
+  .concept-living .living-hero-copy .living-headline { margin-block:22px; }
+}

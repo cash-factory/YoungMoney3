@@ -53,6 +53,13 @@ export function saveText(text,name){
  link.click();
  setTimeout(()=>URL.revokeObjectURL(link.href),3000);
 }
-export function poster({art}){
- return art==='carbon' ? `<div class="speed-art">${Array.from({length:35},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div>` : `<img src="./studio/art/${art}.webp" alt="" class="poster-image">`;
+export function poster({art},lazy=false){
+ const preview=art==='atelier'||art==='bull'?art+'-preview':art;
+ if(art!=='carbon')return `<img src="./studio/art/${preview}.webp" alt="" class="poster-image" ${lazy?'loading="lazy"':''}>`;
+ return `<svg aria-hidden="true" class="speed-art" viewBox="0 0 240 330" preserveAspectRatio="xMidYMid slice">
+  <path fill="#bbff46" d="M-10 215 250 4v46L-10 260zM-10 271 250 61v36L-10 307zM-10 318 250 108v19L-10 337z"/>
+  <path d="M0 168h240M117 0v330" stroke="#e4ffbb" opacity=".42" stroke-dasharray="2 6"/>
+  <path fill="#101511" d="M90 108v114l86-57z"/>
+  <path fill="none" stroke="white" stroke-width="2" d="M79 96v138l108-69Z"/>
+ </svg>`;
 }

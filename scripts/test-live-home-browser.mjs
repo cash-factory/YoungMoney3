@@ -40,11 +40,27 @@ try {
     assert.equal(await frame.locator('.living-bull-backdrop').count(),1,'Rising-bull backdrop must be present');
     assert.equal(await frame.locator('.living-slanted-ribbon').count(),1,'One slanted ribbon separates the sections');
     assert.equal(await frame.locator('[data-explorer-area]').count(),18,'18 workspace categories remain accessible');
+    await frame.locator('.living-bull-backdrop').evaluate(img=>img.decode());
+    await page.screenshot({path:`artifacts/home-lab/live-hero-${width}.png`});
+    await frame.locator('.living-shortcuts a[href="#practice"]').click();
+    await frame.locator('.living-story').scrollIntoViewIfNeeded();
+    await page.screenshot({path:`artifacts/home-lab/live-review-${width}.png`});
     assert.ok(await embedded.evaluate(el=>el.contentDocument.documentElement.scrollWidth<=el.contentWindow.innerWidth+2),
       'Living Desk must fit the iframe viewport without horizontal overflow');
     await frame.locator('[data-trade="1"]').click();
     assert.equal(await frame.locator('[data-trade="1"]').getAttribute('aria-pressed'),'true','Trade preview selector works');
     assert.match(await frame.locator('.market-svg').getAttribute('aria-label'),/EURUSD/,'Selected chart updates');
+    assert.ok(await frame.locator('[data-trade="1"]').evaluate(button=>document.activeElement===button));
+    const inspector=frame.locator('.living-inspector input');
+    await inspector.press('Home');
+    assert.match(await inspector.getAttribute('aria-valuetext'),/^EURUSD 08:00/);
+    await inspector.press('ArrowRight');
+    assert.match(await frame.locator('.living-inspector output').innerText(),/^08:15/);
+    await frame.locator('.living-line-svg').hover();
+    assert.ok(Number(await inspector.inputValue())>1);
+    await frame.locator('[data-recent-trade="2"]').press('Enter');
+    assert.ok(await frame.locator('[data-recent-trade="2"]').evaluate(button=>document.activeElement===button));
+    assert.equal(await frame.locator('.living-inspector').count(),1);
     await frame.locator('[data-living-theme-toggle]').click();
     assert.equal(await frame.locator('.concept-living').getAttribute('data-living-theme'),'light','Appearance control works');
     await frame.locator('[data-explorer-area="3"]').click();

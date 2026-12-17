@@ -30,6 +30,14 @@
 .metrics strong{font-weight:550;display:block;font-size:clamp(24px,2.1vw,35px);letter-spacing:-.05em;margin-top:3px}
 .metrics div:first-child strong{color:#adf0d4}
 .chart-name{font-size:15px}.curve{display:block;width:100%;margin-top:8px}
+.chart-name label{font-size:13px;min-height:42px;display:flex;align-items:center;gap:7px;cursor:pointer;color:#d6cfff}
+#compare{accent-color:#b4a1ff;width:16px;height:16px;margin:0}
+#dashboard:not(:has(#compare:checked)) .comparison{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:13px;font-variant-numeric:tabular-nums}
+.legend span::before{content:"";display:inline-block;width:22px;border-top:2px solid #b4a1ff;margin-right:7px;vertical-align:middle}
+.legend span:nth-child(2)::before{border-top:dashed 2px #9deacb}
+.comparison-values{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:450px){.legend{font-size:12px;gap:8px 14px}.chart-name{flex-wrap:wrap}.legend span::before{width:14px}}
 .trace{stroke-dasharray:1;animation:draw 1.25s ease-out}
 @keyframes draw{from{stroke-dashoffset:1}}
 .c-journal,.days{margin-top:27px}

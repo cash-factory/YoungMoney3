@@ -16,7 +16,8 @@ function navigation(){
  const next=designs[(index+1)%designs.length];
  document.body.insertAdjacentHTML('beforeend',`<footer class="lab-footer"><div class="wrap"><a href="/home-lab/">${icon('grid')} All designs</a><span>${study.id} &nbsp; / &nbsp; ${study.name}</span><a href="${url(next.id)}">Next <b>${next.name}</b> ${icon('arrow')}</a></div></footer>
  <dialog class="picker" aria-labelledby="picker-title"><div class="picker-head"><a id="picker-title" href="/home-lab/">Home Lab ${icon('up')}</a><button aria-label="Close designs">${icon('x')}</button></div>
- ${designs.map(d=>`<a class="pick" href="${url(d.id)}" ${d===study?'aria-current="page"':''}><span class="micro">${d.id}</span><strong>${d.name}</strong>${icon(d===study?'check':'up')}</a>`).join('')}</dialog>`);
+ ${designs.map(d=>`<a class="pick" href="${url(d.id)}" ${d===study?'aria-current="page"':''}><span class="swatch p-${d.art}">${poster(d,true)}</span>
+   <span><strong>${d.name}</strong><small>${d.idea}</small></span>${icon(d===study?'check':'up')}</a>`).join('')}</dialog>`);
  const dialog=$('.picker');
  all('[data-lab]').forEach(button=>button.onclick=()=>dialog.showModal());
  $('button',dialog).onclick=()=>dialog.close();
