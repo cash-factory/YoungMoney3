@@ -18,6 +18,10 @@ python -m unittest -v test_audit.py
 
 The fixtures include account contamination, restart-safe re-reading, uncompleted writes, queue drops, crashes, wrong link, oversized rows and large tickets. They exercise the real Python CLI against a temporary local fixture. They do not run MT5, MQL5 or the broker.
 
+## Windows compiler verification
+
+On 31 December 2026, the installed, Authenticode-valid MetaQuotes MetaEditor compiled this source in an isolated temporary directory. Its compiler log reported **0 errors, 0 warnings**, generating a 16,446-byte EX5. No terminal was started, no EA was attached and no account settings were changed. Compiler success is not runtime or broker acceptance. The Python audit suite passed 10/10 offline tests; 31 existing capture-related offline tests passed and one Windows-only process test was skipped. The Linux environment does not provide the Windows MetaTrader5 Python module, so the full broker-dependent suite was not run.
+
 ## Windows demo acceptance (not yet performed)
 
 1. Use a separate **demo** terminal already assigned to the correct account. Keep the installed Signal Desk and its capture database unchanged. Back up any test data with the connector stopped, or use a consistent SQLite backup. Do not modify security settings or enable order placement.
@@ -35,7 +39,7 @@ python audit.py --terminal "C:\MT5\DemoA\terminal64.exe" --login 123456 --server
 
 ## Integration gates
 
-- **Stage 1 (this package):** source-only observer plus offline advisory audit. MQL5 compilation, actual Windows file sharing, event visibility, clock behavior and demo tests remain pending. No feature flag or live integration is enabled.
+- **Stage 1 (this package):** source-only observer plus offline advisory audit. MQL5 compilation passed; actual Windows file sharing, event visibility, clock behavior and demo tests remain pending. No feature flag or live integration is enabled.
 - **Stage 2:** after Windows proof, add opt-in Signal Desk provisioning, bounded/import-resumable local intake and explicit observer health. Use notifications only to wake/schedule independently verified history reconciliation. Preserve existing policies, database and account identity. Do not increase polling churn or block normal history capture if the EA is unavailable.
 - **Stage 3:** only after provenance/ordering is validated, introduce distinct native protection observations, with explicit source and timestamps, never rewriting previously proven initial risk. Distinguish gaps, conflicting observations and missing data. Test reconciliation and acknowledged upload across restart. No live rollout until all demo gates pass.
 
