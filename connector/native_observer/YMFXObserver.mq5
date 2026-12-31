@@ -1,5 +1,5 @@
 #property strict
-#property version "1.00"
+#property version "1.01"
 #property description "YM-FX read-only observer. No order submission, DLLs or network requests."
 
 // Install exactly once per explicitly selected terminal. The observer emits
@@ -99,6 +99,19 @@ bool Drain()
 
 int OnInit()
   {
+   // MT5 can reinitialize an attached EA without clearing its program globals.
+   // A fresh session file must start at sequence 1 and cannot reuse a queued
+   // row, drop counter, or failure/identity flag from the previous session.
+   if(output!=INVALID_HANDLE) return INIT_FAILED;
+   head=0;
+   count=0;
+   sequence=0;
+   dropped=0;
+   failed=false;
+   identity_lost=false;
+   last_heartbeat=0;
+   last_connected=false;
+   session="";
    expected_login=ExpectedDemoLogin;
    expected_server=ExpectedDemoServer;
    if(AccountInfoInteger(ACCOUNT_TRADE_MODE)!=ACCOUNT_TRADE_MODE_DEMO || !IdentityMatches())
