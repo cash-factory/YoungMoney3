@@ -76,3 +76,31 @@ beyond M1's minimal status label; M4 implements safe updates and notifications.
 References: [MQL5 WebRequest](https://www.mql5.com/en/docs/network/webrequest),
 [deal properties](https://www.mql5.com/en/docs/constants/tradingconstants/dealproperties),
 [CryptEncode](https://www.mql5.com/en/docs/common/cryptencode).
+
+## Dedicated pilot deployment preparation (2027-01-01)
+ 
+User approved an isolated staging-only demonstration; never reuse existing
+production or shared staging resources. `scripts/prepare-observer-direct-pilot.mjs`
+creates an isolated Worker configuration, with a dedicated database named
+`ym-fx-observer-m1`, and a separate EA source with the corresponding pinned HTTPS
+origin. It makes no remote calls. Before running it, authenticate to the correct
+Cloudflare account and verify the new database's exact name/UUID from Cloudflare,
+its plan and quota. Supply those values as `YM3_OBSERVER_PILOT_D1_NAME` and
+`YM3_OBSERVER_PILOT_D1_ID` (also set `YM3_STAGING_D1_ID` to the verified shared
+staging UUID as a guard). Do not use a placeholder. Migration and deployment
+must explicitly use the generated `wrangler.observer-direct.local.jsonc`;
+confirm the remote bindings and target before proceeding. No live-account or
+copy-execution flags are enabled. Set a fresh private pilot invite via the
+provider's secret mechanism; never use or copy production secrets or data.
+The new EA binary must be compiled from the generated pinned source before
+attaching it in a demo terminal.
+
+The generator rejected production UUID, shared staging name and shared staging
+UUID in negative tests. Wrangler dry-run built the dedicated Worker with D1,
+AuthKdf and the explicit pilot flags; no remote resource was created. Exact
+duplicate receipts now avoid updating the evidence row; mismatches continue to
+abort atomically through the original immutability trigger. The 28 HTTP tests
+passed including an update-trigger counter confirming zero exact replay updates.
+The current pilot still samples up to 20 deals every 20 seconds; production
+should use incremental batching and less frequent idle heartbeats. Hosting
+costs depend on actual request, CPU, row and storage measurements, not only users.

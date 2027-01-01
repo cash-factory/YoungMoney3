@@ -105,7 +105,7 @@ export async function observerDirectRoute(request:Request,db:D1Database,owner:st
   const args=[c.id,c.owner,now];
   try{
     const writes=[...records].map(([ticket,payload])=>q(`INSERT INTO mt5_observer_direct_deals(connection,ticket,payload,received_at)
-      SELECT ?,?,?,? WHERE ${guard} ON CONFLICT(connection,ticket) DO UPDATE SET payload=excluded.payload`,c.id,ticket,payload,now,...args));
+      SELECT ?,?,?,? WHERE ${guard} ON CONFLICT(connection,ticket) DO UPDATE SET payload=excluded.payload WHERE mt5_observer_direct_deals.payload<>excluded.payload`,c.id,ticket,payload,now,...args));
     const result=await db.batch([...writes,q(`UPDATE mt5_observer_direct SET last_sync=?,version=? WHERE id=? AND ${guard}`,now,f.version,c.id,...args)]);
     if(!result.at(-1)?.meta.changes)return fail('Connection changed during sync.',409);
     return json({ok:true,acknowledged:records.size,coverage_proven:false,journal_projection:false});

@@ -42,7 +42,11 @@ try{
  await expect(request('device/poll',{}, {Authorization:'Bearer '+claimed.token}),401);
  await expect(device('sync',{...demo,deals:[{...sample,ticket:9007199254741117}]},claimed.token),400);
  const accepted=await expect(device('sync',{...demo,deals:[sample]},claimed.token),200);assert.equal(accepted.acknowledged,1);assert.equal(accepted.coverage_proven,false);assert.equal(accepted.journal_projection,false);
+ // A repeated exact receipt must not execute a redundant UPDATE on the evidence row.
+ await db.prepare('CREATE TABLE test_observer_updates(n INTEGER NOT NULL)').run();
+ await db.prepare('CREATE TRIGGER test_observer_update AFTER UPDATE ON mt5_observer_direct_deals BEGIN INSERT INTO test_observer_updates VALUES (1); END;').run();
  await expect(device('sync',{...demo,deals:[Object.fromEntries(Object.entries(sample).reverse())]},claimed.token),200);
+ assert.equal(Number((await db.prepare('SELECT count(*) AS n FROM test_observer_updates').first()).n),0,'Exact duplicate should not perform a row update');
  const count=async()=>Number((await db.prepare('SELECT count(*) AS n FROM mt5_observer_direct_deals').first()).n);
  assert.equal(await count(),1);
  await expect(device('sync',{...demo,deals:[{...sample,ticket:'999'},{...sample,profit:999}]},claimed.token),409);

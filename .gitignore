@@ -31,3 +31,6 @@ wrangler.staging.jsonc
 
 # Generated from current connector sources before website build.
 /public/mt5-connector.zip
+
+# Isolated Observer Direct pilot generated config
+wrangler.observer-direct.local.jsonc
