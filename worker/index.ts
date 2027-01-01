@@ -11,6 +11,7 @@ async function normalizeTrade(item: Record<string,unknown>, owner: unknown, db: 
   catch (e) { throw new RequestError(400,e instanceof Error ? e.message : 'Invalid trade.'); }
 }
 import { mt5Route } from './mt5';
+import { observerDirectRoute } from './observerDirect';
 import { copyStudioRoute } from './copyStudio';
 /// <reference types="@cloudflare/workers-types" />
 import { WORKSPACE_TABLES } from '../src/lib/workspaceTables';
@@ -29,6 +30,7 @@ export interface Env {
   CLASSIC_OWNER_USER_ID?: string;
   PILOT_INVITE_CODE?: string;
   MT5_ALLOW_LIVE?: string;
+  MT5_OBSERVER_DIRECT?: string;
   MT5_ALLOW_LIVE_COPY?: string;
   MT5_LIVE_COPY_EXECUTION?: string;
   DEMO_SHOWCASE_ENABLED?: string;
@@ -931,6 +933,8 @@ export default {
           .bind(DEMO_MEMBER_ID,'showcase@youngmoney3.invalid').first<Record<string,unknown>>();
         return sample ? issueSession(env.DB,sample) : response({error:'Demo workspace has not been seeded on staging.'},503);
       }
+      if (request.method === 'POST' && pathname.startsWith('/api/mt5/observer/device/'))
+        return await observerDirectRoute(request,env.DB,null,env.MT5_OBSERVER_DIRECT==='true',(key,n)=>withinAuthBudget(env.DB,key,n));
       if (request.method === 'POST' && pathname.startsWith('/api/mt5/device/')) return await mt5Route(request, env, null);
       if (request.method === 'POST' && ['/api/auth/signup', '/api/auth/signin', '/api/auth/recover', '/api/auth/username-availability'].includes(pathname)) return await authRoute(request, env, pathname);
       const user = await currentUser(request, env.DB);
@@ -983,6 +987,8 @@ export default {
         return response(await historicalRules(env.DB,String(user.id),source,input));
       }
       if(request.method==='GET' && pathname==='/api/account-summaries') return response({rows:await accountSummaries(env.DB,user.id)});
+      if (pathname.startsWith('/api/mt5/observer/'))
+        return await observerDirectRoute(request,env.DB,String(user.id),env.MT5_OBSERVER_DIRECT==='true',(key,n)=>withinAuthBudget(env.DB,key,n));
       if (pathname.startsWith('/api/mt5/')) return await mt5Route(request, env, String(user.id));
       if (pathname.startsWith('/api/copy/')) return await copyStudioRoute(request, env, String(user.id));
       if (request.method === 'GET' && pathname === '/api/me') return response({ user: profile(user) });

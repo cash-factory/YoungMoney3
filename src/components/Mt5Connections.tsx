@@ -1,3 +1,4 @@
+import { ObserverDirectPilot } from '@/components/ObserverDirectPilot';
 import { Select } from '@/components/Select';
 import { pnlTone, signedMoney } from '@/lib/tradingTone';
 import { announceAction } from '@/lib/actionFeedback';
@@ -208,6 +209,7 @@ export function Mt5Connections() {
     </section>
     {outdatedCapturePc && <div className="ym-action-feedback" data-kind="warning" role="status"><AlertTriangle size={17}/><span>A newer connector may be available for your linked MT5 account. Check the latest published version and checksum before updating; retain the same Windows user to preserve pairing and pending capture records. Do not unpair or remove the account. <a href="/connector-download.html" rel="noopener noreferrer" className="underline font-semibold">View latest connector</a>.</span></div>}
 
+    <ObserverDirectPilot />
     <section className="card ym-connection-section ym-account-discovery" aria-labelledby="mt5-discovery-title">
       <header className="ym-connection-heading">
         <div><p className="ym-connection-eyebrow">01 / ACCOUNT DISCOVERY</p><h2 id="mt5-discovery-title">Find accounts from Signal Desk</h2>
