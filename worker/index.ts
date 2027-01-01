@@ -28,6 +28,7 @@ export interface Env {
   /** Exact owner user ID; admin alone is NOT sufficient. Fail closed when unset. */
   CLASSIC_OWNER_USER_ID?: string;
   PILOT_INVITE_CODE?: string;
+  STAGING_REVIEW_INVITES?: string;
   MT5_ALLOW_LIVE?: string;
   MT5_ALLOW_LIVE_COPY?: string;
   MT5_LIVE_COPY_EXECUTION?: string;
@@ -148,14 +149,32 @@ async function authRoute(request: Request, env: Env, path: string) {
   if (path === '/api/auth/signup') {
     const gate=await env.DB.prepare("SELECT value FROM site_settings WHERE key='signup_paused'").first<{value:string}>();
     if(gate?.value==='true') return response({error:'Registration is temporarily paused by the workspace administrator.'},403);
-    if (!env.PILOT_INVITE_CODE) return response({ error: 'Workspace sign-up has not been configured.' }, 503);
-    if (!input.invite_code || input.invite_code.trim().toLowerCase() !== env.PILOT_INVITE_CODE.trim().toLowerCase()) return response({ error: 'Invalid pilot invite code.' }, 403);
+    const submittedCode=input.invite_code?.trim()||'';
+    const globalAllowed=!!env.PILOT_INVITE_CODE&&submittedCode.toLowerCase()===env.PILOT_INVITE_CODE.trim().toLowerCase();
+    let reviewHash:string|null=null;
+    if(!globalAllowed){
+      if(env.STAGING_REVIEW_INVITES!=='true'||!/^review_[a-f0-9]{48}$/.test(submittedCode))
+        return response({error:env.PILOT_INVITE_CODE?'Invalid pilot invite code.':'Workspace sign-up has not been configured.'},env.PILOT_INVITE_CODE?403:503);
+      reviewHash=await sha(submittedCode);
+      const eligible=await env.DB.prepare('SELECT id FROM staging_review_invites WHERE token_hash=? AND revoked_at IS NULL AND used_at IS NULL AND expires_at>?').bind(reviewHash,now()).first();
+      if(!eligible)return response({error:'This review invitation is invalid, expired, revoked or already used.'},403);
+    }
     const accountCount = await env.DB.prepare('SELECT COUNT(*) AS total FROM users WHERE id<>?').bind(DEMO_MEMBER_ID).first<{ total: number }>();
     if ((accountCount?.total || 0) >= 10) return response({ error: 'This pilot has reached its 10-account limit.' }, 403);
     const email = input.email?.trim().toLowerCase(); const username = input.username?.trim().toLowerCase(); const password = input.password || ''; const displayName = input.display_name?.trim() || username;
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !username || !validUsername(username) || password.length < 8 || password.length > 256) return response({ error: 'Use a valid email, 3â€“32 character username, and password of at least 8 characters.' }, 400);
     const existing = await env.DB.prepare('SELECT id,email,username FROM users WHERE email=? OR username=?').bind(email, username).first<{id:string;email:string;username:string}>(); if (existing) return response({ error: existing.username===username ? 'This username is taken. Choose one of the suggestions or try another.' : 'Email is already in use.' }, 409);
-    const secured = await hashPasswordForEnv(env,password,email); const userId = id(); const timestamp = now(); const created = await env.DB.prepare('INSERT OR IGNORE INTO users (id,email,username,display_name,password_hash,password_salt,created_at,updated_at) SELECT ?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM users WHERE id<>?)<10').bind(userId, email, username, displayName, secured.hash, secured.salt, timestamp, timestamp,DEMO_MEMBER_ID).run(); if (!created.meta.changes) return response({ error: 'Account unavailable or pilot full.' }, 409); const user = await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(userId).first<Record<string, unknown>>(); return issueSession(env.DB, user!);
+    const secured = await hashPasswordForEnv(env,password,email); const userId = id(); const timestamp = now();
+    const insertSql='INSERT OR IGNORE INTO users (id,email,username,display_name,password_hash,password_salt,created_at,updated_at) SELECT ?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM users WHERE id<>?)<10';
+    const vals=[userId,email,username,displayName,secured.hash,secured.salt,timestamp,timestamp,DEMO_MEMBER_ID];
+    const insert=reviewHash
+      ?env.DB.prepare(insertSql+' AND EXISTS(SELECT 1 FROM staging_review_invites WHERE token_hash=? AND revoked_at IS NULL AND used_at IS NULL AND expires_at>?)').bind(...vals,reviewHash,timestamp)
+      :env.DB.prepare(insertSql).bind(...vals);
+    // D1 batches are transactional. Consume a particular invite only if
+    // this signup created its new member; failures don't burn the link.
+    const created=reviewHash?(await env.DB.batch([insert,env.DB.prepare('UPDATE staging_review_invites SET used_at=?,used_by=? WHERE token_hash=? AND revoked_at IS NULL AND used_at IS NULL AND expires_at>? AND EXISTS(SELECT 1 FROM users WHERE id=?)').bind(timestamp,userId,reviewHash,timestamp,userId)]))[0]:await insert.run();
+    if(!created.meta.changes)return response({error:'Account unavailable, invite no longer valid, or pilot full.'},409);
+    const user=await env.DB.prepare('SELECT * FROM users WHERE id=?').bind(userId).first<Record<string,unknown>>();return issueSession(env.DB,user!);
   }
   if (path === '/api/auth/signin') {
     const user = await env.DB.prepare('SELECT * FROM users WHERE email=?')

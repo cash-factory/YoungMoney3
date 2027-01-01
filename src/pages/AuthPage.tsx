@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Mail, Lock, User, Eye, EyeOff, AlertCircle, Loader2, Shield, ShieldCheck, ArrowLeft, ArrowRight, CircleCheck, KeyRound, Check, ArrowUpRight } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { useAuth } from '@/context/AuthContext';
@@ -9,12 +9,15 @@ import './AuthPage.css';
 
 export function AuthPage({ onBack }: { onBack?: () => void }) {
   const { signIn, signUp } = useAuth();
-  const [mode, setMode] = useState<'signin' | 'signup' | 'recover'>('signin');
+  const [initialInvite]=useState(()=>window.location.hash.match(/^#invite=(review_[a-f0-9]{48})$/)?.[1]||'');
+  const [mode, setMode] = useState<'signin' | 'signup' | 'recover'>(initialInvite?'signup':'signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [username,setUsername] = useState('');
-  const [inviteCode, setInviteCode] = useState('');
+  const [inviteCode, setInviteCode] = useState(initialInvite);
+  // Keep the one-time invitation out of referrers and the subsequent URL.
+  useEffect(()=>{if(initialInvite&&window.location.hash.startsWith('#invite='))window.history.replaceState(null,'',window.location.pathname+window.location.search);},[initialInvite]);
   const [recoveryCode,setRecoveryCode]=useState('');
   const [confirmPassword,setConfirmPassword]=useState('');
   const [success,setSuccess]=useState('');

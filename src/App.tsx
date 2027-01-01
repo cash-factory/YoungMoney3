@@ -72,7 +72,7 @@ function AppContent() {
   });
   const [showLanding, setShowLanding] = useState(() => {
     const params = new URLSearchParams(window.location.search);
-    return !(params.get('from') === 'home-lab' && params.get('enter') === 'journal');
+    return !/^#invite=review_[a-f0-9]{48}$/.test(window.location.hash) && !(params.get('from') === 'home-lab' && params.get('enter') === 'journal');
   });
   const [onboardingNeeded, setOnboardingNeeded] = useState<boolean | null>(null);
   const [onboardingError, setOnboardingError] = useState('');
