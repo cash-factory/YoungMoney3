@@ -1,7 +1,7 @@
 import { useCallback,useEffect,useState } from 'react';
 import { Link2,ShieldCheck,RefreshCw,Copy } from 'lucide-react';
 
-type Connection={id:string;state:'issued'|'claimed'|'active';login:string|null;server:string|null;terminal:string|null;version:string|null;pair_expires:number;token_expires:number|null;last_sync:number|null;received_deals:number};
+type Connection={id:string;state:'issued'|'claimed'|'active';login:string|null;server:string|null;terminal:string|null;version:string|null;pair_expires:number;token_expires:number|null;last_sync:number|null;received_deals:number;recovery_cursor?:number|null;recovery_last_completed?:number|null};
 type Pairing={id:string;code:string;expires:number};
 async function call(action:string,params:unknown={}) {
   const r=await fetch('/api/mt5/observer/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(params)});
@@ -44,13 +44,13 @@ export function ObserverDirectPilot(){
     <header className="ym-connection-heading">
       <div><p className="ym-connection-eyebrow">OBSERVER DIRECT / DEMO PILOT</p>
         <h2 id="observer-direct-title">Connect directly from MetaTrader 5</h2>
-        <p className="ym-discovery-intro">Pair a read-only EA without Signal Desk. This milestone receives sampled broker deal evidence; full journal projection and historical recovery are not enabled.</p>
+        <p className="ym-discovery-intro">Pair a read-only EA without Signal Desk. M1 receives sampled broker deals; M2 supports acknowledged recovery windows and a separate journal evidence review. Canonical journal posting remains disabled.</p>
       </div>
       <button type="button" className="btn-primary" disabled={busy||!!pair} onClick={()=>void run(async()=>setPair(await call('issue')),'Pairing code created. Use it within five minutes.')}><Link2 size={16}/> Pair demo observer</button>
     </header>
     {pair&&<div className="ym-mt5-account-guide" aria-label="Observer pairing instructions">
       <div className="ym-mt5-account-guide-head"><div><span>VALID FOR FIVE MINUTES · SINGLE USE</span><h3>Confirm your demo terminal</h3></div><ShieldCheck size={22}/></div>
-      <p>In MT5, under Tools → Options → Expert Advisors, allow https://ym-fx-staging.ethical-hacker263.workers.dev. Attach the Observer Direct M1 source build to a demo chart and enter this code. No broker password is needed.</p>
+      <p>In MT5, under Tools → Options → Expert Advisors, allow {window.location.origin}. Attach the matching Observer Direct pilot build to a demo chart and enter this code. No broker password is needed.</p>
       <div className="ym-discovery-account"><code style={{overflowWrap:'anywhere'}}>{pair.code}</code><button className="btn-secondary" onClick={()=>void navigator.clipboard.writeText(pair.code).then(()=>setMessage('Pairing code copied.')).catch(()=>setMessage('Select and copy the code manually.'))}><Copy size={16}/> Copy code</button></div>
     </div>}
     <div className="ym-discovery-accounts">{rows.length===0?<p className="ym-discovery-empty">No Observer Direct connections yet.</p>:rows.map(c=><div className="ym-discovery-account" key={c.id}>
@@ -58,7 +58,7 @@ export function ObserverDirectPilot(){
         <strong>{c.login?'Demo #'+c.login:'Waiting for MT5 pairing'}</strong>
         <small>{c.server||'Awaiting identity'} {c.version?' · v'+c.version:''}</small>
         <small>{c.state==='active'?c.token_expires&&c.token_expires<Date.now()?'Pairing expired':c.last_sync?'Evidence received '+new Date(c.last_sync).toLocaleString():'Awaiting first evidence':'Confirmation required'}</small>
-        {c.state==='active'&&<small>{c.received_deals} distinct sampled deals received · Full coverage unverified</small>}
+        {c.state==='active'&&<small>{c.recovery_last_completed?'Recovery window acknowledged · inspect recovered executions in Journal':c.version==='1.020'?'Waiting for completed recovery window':c.received_deals+' distinct M1 sample deals received'} · Full coverage unverified</small>}
       </div>
       <div className="ym-discovery-account-actions">
         <span className="ym-connection-badge" data-tone="neutral">{c.state==='issued'?'Code issued':c.state==='claimed'?'Review login':'Bound · demo only'}</span>

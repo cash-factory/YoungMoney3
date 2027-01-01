@@ -1,3 +1,4 @@
+import { recoveryDevice,recoveryReview } from './observerRecovery';
 // Demo-only M1 evidence inbox. No trade projection, copier authority, or
 // existing Signal Desk token is accepted. Browser pairing requires confirmation.
 type Fields=Record<string,unknown>;
@@ -39,10 +40,16 @@ export async function observerDirectRoute(request:Request,db:D1Database,owner:st
   const paused=async()=>Boolean((await q("SELECT value FROM site_settings WHERE key='mt5_capture_paused'").first<{value:string}>())?.value==='true');
   const existingClassic=(c:Connection)=>q("SELECT id FROM mt5_links WHERE owner=? AND login=? AND server=? COLLATE NOCASE AND status='connected'",c.owner,c.login,c.server).first();
   if(owner) {
+    if(action==='recovery-review'){
+      if(!await limit('observer-review:'+owner,120))return fail('Try again later.',429);
+      return recoveryReview(db,owner,f);
+    }
     if(!['issue','status','approve','revoke'].includes(action))return fail('Not found.',404);
     if(action==='status'){
       const rows=await q(`SELECT id,state,login,server,terminal,version,pair_expires,token_expires,approved_at,last_sync,
-        (SELECT count(*) FROM mt5_observer_direct_deals d WHERE d.connection=c.id) AS received_deals
+        (SELECT count(*) FROM mt5_observer_direct_deals d WHERE d.connection=c.id) AS received_deals,
+        (SELECT a.cursor FROM mt5_observer_recovery a WHERE a.owner=c.owner AND a.login=c.login AND a.server=c.server COLLATE NOCASE) AS recovery_cursor,
+        (SELECT a.last_completed FROM mt5_observer_recovery a WHERE a.owner=c.owner AND a.login=c.login AND a.server=c.server COLLATE NOCASE) AS recovery_last_completed
         FROM mt5_observer_direct c WHERE owner=? AND (state='active' OR (state IN ('issued','claimed') AND pair_expires>?))
         ORDER BY pair_expires DESC LIMIT 32`,owner,now).all();
       return json({connections:rows.results,coverage_proven:false,journal_projection:false});
@@ -70,7 +77,7 @@ export async function observerDirectRoute(request:Request,db:D1Database,owner:st
       return result.meta.changes?json({ok:true}):fail('Pairing is no longer available.',409);
     }catch{return fail('This demo account already has an active Observer Direct connection.',409);}
   }
-  if(!['claim','poll','sync'].includes(action))return fail('Not found.',404);
+  if(!['claim','poll','sync','recover-plan','recover-start','recover-page'].includes(action))return fail('Not found.',404);
   if(action==='claim'){
     if(await paused())return fail('Capture paused.',403);
     if(!await limit('observer-claim:'+(request.headers.get('CF-Connecting-IP')||'local'),40))return fail('Try again later.',429);
@@ -93,6 +100,7 @@ export async function observerDirectRoute(request:Request,db:D1Database,owner:st
   if(action==='poll')return json({state:c.state});
   if(c.state!=='active')return fail('Confirm the demo account on the dashboard.',409);
   if(await existingClassic(c))return fail('Concurrent Signal Desk capture is not supported in M1.',409);
+  if(action.startsWith('recover-'))return recoveryDevice(db,c,action,f,deal,now);
   if(!Array.isArray(f.deals)||f.deals.length>20||!bounded(f.version,32))return fail('Invalid evidence batch.');
   const records=new Map<string,string>();
   for(const item of f.deals){const d=deal(item);if(!d)return fail('Invalid broker deal.');const ticket=String(d.ticket),payload=JSON.stringify(d);if(records.has(ticket)&&records.get(ticket)!==payload)return fail('Conflicting ticket in batch.',409);records.set(ticket,payload);}

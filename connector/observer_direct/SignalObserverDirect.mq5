@@ -1,17 +1,23 @@
 #property strict
-#property version "1.010"
-#property description "YM-FX Observer Direct M1 demo pilot — read-only evidence transport"
+#property version "1.020"
+#property description "YM-FX Observer Direct M2 demo pilot — acknowledged history recovery"
 
 input string PairingCode="";
 #define ORIGIN "https://ym-fx-staging.ethical-hacker263.workers.dev"
-#define VERSION "1.010"
+#define VERSION "1.020"
 string token="", bound_server="", terminal_id="";
 long bound_login=0;
 bool approved=false, halted=false, claim_sent=false;
 ulong next_attempt=0;
 int delay_seconds=10;
 string status="Waiting for demo connection";
-string panel="YMFX_DIRECT_M1_STATUS";
+string panel="YMFX_DIRECT_M2_STATUS";
+string recovery_scan="";
+long recovery_start=0,recovery_end=0;
+int recovery_total=0,recovery_offset=0;
+bool recovery_started=false;
+ulong recovery_tickets[];
+
 
 string Quote(const string value)
   {
@@ -153,8 +159,122 @@ bool DealJson(const ulong ticket,string &body)
 
 void Backoff()
   {
-   delay_seconds=MathMin(delay_seconds*2,120);
+   delay_seconds=(int)MathMin(delay_seconds*2,120);
    next_attempt=GetTickCount64()+(ulong)delay_seconds*1000;
+  }
+
+// Parse only numeric fields of the pinned compact response. Negative/missing
+// or non-decimal values fail closed. Do not infer progress from HTTP alone.
+long ReadLong(const string reply,const string name)
+  {
+   string key="\""+name+"\":";
+   int at=StringFind(reply,key);
+   if(at<0) return -1;
+   int begin=at+StringLen(key),end=begin;
+   while(end<StringLen(reply))
+     {
+      ushort c=StringGetCharacter(reply,end);
+      if(c<48||c>57) break;
+      end++;
+     }
+   if(end==begin||end-begin>17) return -1;
+   return StringToInteger(StringSubstr(reply,begin,end-begin));
+  }
+
+void ResetRecovery()
+  {
+   recovery_scan=""; recovery_started=false; recovery_total=0; recovery_offset=0;
+   ArrayResize(recovery_tickets,0);
+  }
+
+bool FreezeHistory(const long start,const long end)
+  {
+   if(end<=start||!SameAccount()||!HistorySelect((datetime)start,(datetime)(end-1))) return false;
+   int count=HistoryDealsTotal();
+   if(count<0||count>100000||ArrayResize(recovery_tickets,count)!=count) return false;
+   for(int i=0;i<count;i++)
+     {
+      ulong ticket=HistoryDealGetTicket(i);
+      if(ticket==0) return false;
+      recovery_tickets[i]=ticket;
+     }
+   if(!SameAccount()) return false;
+   recovery_total=count;
+   return true;
+  }
+
+bool SnapshotStillMatches()
+  {
+   if(!SameAccount()||!HistorySelect((datetime)recovery_start,(datetime)(recovery_end-1))) return false;
+   if(HistoryDealsTotal()!=recovery_total) return false;
+   for(int i=0;i<recovery_total;i++)
+      if(HistoryDealGetTicket(i)!=recovery_tickets[i]) return false;
+   return SameAccount();
+  }
+
+bool Blocked(const int result)
+  {
+   if(result==401||result==403||result==409)
+     { halted=true; token=""; Show("Recovery held — review account or evidence"); return true; }
+   return false;
+  }
+
+void Recover()
+  {
+   string reply="";
+   if(recovery_scan=="")
+     {
+      long now=(long)TimeCurrent();
+      if(now<=0) { Show("Waiting for broker clock"); Backoff(); return; }
+      int code=Post("recover-plan","{"+Identity()+",\"broker_now\":"+IntegerToString(now)+",\"currency\":"+Quote(AccountInfoString(ACCOUNT_CURRENCY))+"}",reply);
+      if(Blocked(code)) return;
+      if(code!=200) { Show("Recovery plan unavailable"); Backoff(); return; }
+      if(StringFind(reply,"\"wait\":true")>=0)
+        { Show(StringFind(reply,"\"clock_regressed\":true")>=0?"Broker clock moved backwards • waiting":"Recent history acknowledged • completeness unverified"); delay_seconds=10; next_attempt=GetTickCount64()+60000; return; }
+      long start=ReadLong(reply,"start"),end=ReadLong(reply,"end");
+      if(start<0||end<=start||end-start>86400||end>now||!FreezeHistory(start,end))
+        { ResetRecovery();Show("Broker history unavailable or oversized");Backoff();return; }
+      recovery_start=start; recovery_end=end;
+      recovery_scan=StringSubstr(terminal_id,0,24)+"_"+IntegerToString(now)+"_"+IntegerToString((long)GetTickCount64())+"_"+IntegerToString(MathRand());
+      recovery_started=false;
+     }
+   if(!recovery_started)
+     {
+      string body="{"+Identity()+",\"scan\":"+Quote(recovery_scan)+",\"start\":"+IntegerToString(recovery_start)+
+        ",\"end\":"+IntegerToString(recovery_end)+",\"total\":"+IntegerToString(recovery_total)+"}";
+      int code=Post("recover-start",body,reply);
+      if(Blocked(code)) return;
+      if(code!=200||StringFind(reply,"\"ok\":true")<0||ReadLong(reply,"next")!=0)
+        { Show("Waiting for recovery window acknowledgement");Backoff();return; }
+      recovery_started=true;
+     }
+   int next=(int)MathMin(recovery_offset+20,recovery_total);
+   // Verify the frozen ticket sequence again before the final page. If broker
+   // history changed, abandon this scan and replay the same uncommitted window.
+   if(next==recovery_total&&!SnapshotStillMatches())
+     {ResetRecovery();Show("History changed • restarting window");Backoff();return;}
+   string batch="[";
+   for(int i=recovery_offset;i<next;i++)
+     {
+      string evidence;
+      if(!DealJson(recovery_tickets[i],evidence))
+        { ResetRecovery();Show("History read failed • replaying window");Backoff();return; }
+      if(i>recovery_offset)batch+=",";
+      batch+=evidence;
+     }
+   batch+="]";
+   if(!SameAccount()) { Show("Account unavailable — recovery held");Backoff();return; }
+   int code=Post("recover-page","{"+Identity()+",\"scan\":"+Quote(recovery_scan)+",\"offset\":"+IntegerToString(recovery_offset)+",\"deals\":"+batch+"}",reply);
+   if(Blocked(code))return;
+   if(code!=200||StringFind(reply,"\"ok\":true")<0||ReadLong(reply,"next")!=next)
+     { Show("Page unacknowledged • retrying without advancing");Backoff();return; }
+   bool complete=StringFind(reply,"\"complete\":true")>=0;
+   if(complete!=(next==recovery_total))
+     { halted=true;Show("Inconsistent recovery receipt");return; }
+   delay_seconds=10;
+   if(complete){ResetRecovery();Show("Window acknowledged • checking next interval");}
+   else {recovery_offset=next;Show("Recovering "+IntegerToString(recovery_offset)+"/"+IntegerToString(recovery_total)+" deals");}
+   next_attempt=GetTickCount64()+10000;
   }
 
 int OnInit()
@@ -162,13 +282,14 @@ int OnInit()
    // M1 is RAM-only. After a reload, revoke the old binding and pair again.
    // Never persist bearer credentials in an unprotected terminal file.
    token=""; approved=false; halted=false; claim_sent=false;
+   ResetRecovery(); MathSrand((int)GetTickCount());
    delay_seconds=10; next_attempt=0;
    bound_login=AccountInfoInteger(ACCOUNT_LOGIN);
    bound_server=AccountInfoString(ACCOUNT_SERVER);
    terminal_id=TerminalFingerprint();
    if(bound_login<=0||bound_server==""||terminal_id==""||
       AccountInfoInteger(ACCOUNT_TRADE_MODE)!=ACCOUNT_TRADE_MODE_DEMO||!IsHex(PairingCode,32))
-      { Print("Observer Direct M1 requires a demo account and fresh pairing code."); return INIT_PARAMETERS_INCORRECT; }
+      { Print("Observer Direct M2 requires a demo account and fresh pairing code."); return INIT_PARAMETERS_INCORRECT; }
    Show("Ready to pair");
    if(!EventSetTimer(1)) return INIT_FAILED;
    return INIT_SUCCEEDED;
@@ -177,10 +298,12 @@ int OnInit()
 void OnTimer()
   {
    if(halted||GetTickCount64()<next_attempt) return;
-   if(AccountInfoInteger(ACCOUNT_LOGIN)!=bound_login||AccountInfoString(ACCOUNT_SERVER)!=bound_server||
-      AccountInfoInteger(ACCOUNT_TRADE_MODE)!=ACCOUNT_TRADE_MODE_DEMO)
+   // MT5 can briefly report empty account metadata when the network drops.
+   // Do not mistake missing identity for a confirmed switch or discard pairing.
+   if(!TerminalInfoInteger(TERMINAL_CONNECTED)||AccountInfoInteger(ACCOUNT_LOGIN)<=0||AccountInfoString(ACCOUNT_SERVER)=="")
+     {Show("Broker offline — waiting");Backoff();return;}
+   if(!SameAccount())
      { halted=true; token=""; Show("Account changed — revoke and re-pair"); return; }
-   if(!SameAccount()) { Show("Broker offline — waiting"); Backoff(); return; }
    next_attempt=GetTickCount64()+10000;
    string response="";
    if(token=="")
@@ -201,34 +324,7 @@ void OnTimer()
       else {Show("Waiting for dashboard confirmation");Backoff();}
       return;
      }
-   // Limited M1 smoke window; does not claim historical or complete coverage.
-   // The broker history selection and replay are authoritative only for these
-   // sampled tickets. Full durable backfill belongs to milestone 2.
-   datetime end=TimeCurrent();
-   if(end<=0||!HistorySelect(end-7*86400,end))
-      {Show("Broker history unavailable");Backoff();return;}
-   int total=HistoryDealsTotal(),start=MathMax(0,total-20);
-   string batch="[";
-   for(int index=start;index<total;index++)
-     {
-      ulong ticket=HistoryDealGetTicket(index);
-      string evidence;
-      if(ticket==0||!DealJson(ticket,evidence)) {Show("Broker evidence unavailable");Backoff();return;}
-      if(index>start) batch+=",";
-      batch+=evidence;
-     }
-   batch+="]";
-   if(!SameAccount()) {Show("Account changed — sync held");halted=true;token="";return;}
-   int result=Post("sync","{"+Identity()+",\"deals\":"+batch+"}",response);
-   if(result==200&&StringFind(response,"\"ok\":true")>=0)
-     {
-      Show("Evidence acknowledged • coverage unverified");
-      delay_seconds=10;
-      next_attempt=GetTickCount64()+20000;
-     }
-   else if(result==401||result==403||result==409)
-     {Show("Sync held — inspect pairing or evidence");halted=true;token="";}
-   else {Show("Sync unavailable — retrying");Backoff();}
+   Recover();
   }
 
 void OnDeinit(const int reason)
