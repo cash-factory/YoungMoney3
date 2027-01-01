@@ -5,7 +5,7 @@
   const PERIOD = 4 * 60 * 60 * 1000;
   const state = {
     configured: null, checking: false, version: '', notes: [], lastCheck: 'idle',
-    installing: false, detail: 'Check for updates to see the newest version.',
+    installing: false, restartPending: false, detail: 'Check for updates to see the newest version.',
     auto: (() => {try { return localStorage.getItem(KEY) !== 'off'; } catch { return true; }})(),
   };
   let deps = null;
@@ -22,7 +22,7 @@
       !model.sessions.some(s => s.status === 'monitoring' || s.status === 'recovering');
   }
   function canInstall() {
-    return !!deps && deps.hasBridge() && !deps.isBusy() && verifiedIdle(deps.getModel());
+    return !!deps && !state.restartPending && deps.hasBridge() && !deps.isBusy() && verifiedIdle(deps.getModel());
   }
   function panel(icon) {
     const release = state.version;
@@ -38,6 +38,7 @@
     return '<section class="native-card native-update-panel" aria-label="Software updates">' +
       '<div class="native-card-head"><h2>' + icon('refresh') + ' Software updates</h2></div>' +
       '<div class="native-pad"><p class="native-update-message" role="status">' + safe(state.detail) + '</p>' +
+      (state.restartPending ? '<p class="native-update-warning">Restart Signal Desk to verify the installed version. Installation is disabled until restart.</p>' : '') +
       (release ? '<strong class="native-update-version">Version ' + safe(release) +
          ' available</strong><ul class="native-update-notes">' + notes + '</ul>' : '') +
       controls +
@@ -48,13 +49,13 @@
       '</div></section>';
   }
   function topbar() {
-    const label=state.checking?'Checking updates…'
+    const label=state.restartPending?'Restart required':state.checking?'Checking updates…'
       :state.version?'Update '+state.version
       :state.lastCheck==='current'?'Up to date ✓'
       :state.lastCheck==='failed'?'Retry update check'
       :state.lastCheck==='unconfigured'?'Updates not configured':'Check updates';
     return '<button type="button" class="native-update-toolbar" data-native-update="check" data-update-state="' +
-      safe(state.checking?'checking':state.lastCheck) + '" ' +
+      safe(state.restartPending?'restart-pending':state.checking?'checking':state.lastCheck) + '" ' +
       (state.checking||state.installing?'disabled aria-busy="true"':'') + '>' +
       (state.checking?'<span class="native-update-spinner" aria-hidden="true"></span>':'') +
       safe(label) + '</button>';
@@ -105,7 +106,7 @@
     }
   }
   async function install() {
-    if (!deps || !state.version || state.installing) return;
+    if (!deps || !state.version || state.installing || state.restartPending) return;
     if (!canInstall()) {
       state.detail = 'Stop monitoring, finish pending uploads and disable copying before installing.';
       deps.refreshView();
@@ -128,6 +129,17 @@
       try { await deps.request('shutdown'); } catch { /* May exit before replying. */ }
       await deps.waitForBridgeStop(15000);
       await invoke('install_connector_update', { expectedVersion: state.version });
+      // If the native installer returns without closing this WebView, it is
+      // not proof a new executable is running. Block repeat installation in
+      // this process; allow a manual check, but don't announce success.
+      state.installing = false;
+      state.restartPending = true;
+      state.version = '';
+      state.notes = [];
+      state.lastCheck = 'restart-pending';
+      state.detail = 'Installer returned. Restart Signal Desk to verify the installed version.';
+      deps.notify?.(state.detail);
+      deps.refreshView();
     } catch {
       state.installing = false;
       state.detail = 'The update could not start. Reopen the app and check again.';
@@ -161,7 +173,7 @@
     }, PERIOD);
   }
   window.YMFXUpdates = {attach, panel, topbar, handleClick, onSnapshot,
-    statusText:()=>state.lastCheck==='idle'?'Update status not checked yet':state.detail,
+    statusText:()=>state.restartPending?'Restart Signal Desk to verify the installed version.':state.lastCheck==='idle'?'Update status not checked yet':state.detail,
     isInstalling: () => state.installing,
     debug: () => ({...state,canInstall:canInstall()})};
 })();

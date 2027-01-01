@@ -82,6 +82,23 @@ await new Promise(resolve=>setTimeout(resolve,20));
 assert.deepEqual(operations,['snapshot','snapshot','shutdown','install_connector_update'],
   'Fresh durable idle proof must precede shutdown and signed installer invocation');
 assert.ok(refreshes>0);
+assert.equal(updates.debug().installing,false);
+assert.equal(updates.debug().restartPending,true);
+assert.match(updates.topbar(),/Restart required/);
+assert.match(notices.at(-1),/verify the installed version/);
+assert.equal(updates.debug().canInstall,false);
+assert.match(updates.panel(x=>x),/Installation is disabled until restart/);
+// Even if the bridge returns and the same update is offered, no duplicate
+// installation can be started from the process that issued the installer.
+bridge=true;
+window.__TAURI__.core.invoke=async()=>({configured:true,available:true,version:'0.3.1'});
+updates.handleClick(evt('check'));
+await new Promise(resolve=>setTimeout(resolve,20));
+updates.onSnapshot();
+updates.handleClick(evt('install'));
+await new Promise(resolve=>setTimeout(resolve,20));
+assert.equal(operations.filter(x=>x==='install_connector_update').length,1);
+assert.equal(updates.debug().canInstall,false);
 
 // Every manual update check must show a durable outcome even if there is no
 // release and even when the user is on another connector screen.
@@ -89,19 +106,19 @@ window.__TAURI__.core.invoke=async()=>({configured:true,available:false});
 updates.handleClick(evt('check'));
 await new Promise(resolve=>setTimeout(resolve,20));
 assert.equal(updates.debug().lastCheck,'current');
-assert.match(updates.topbar(),/Up to date/);
+assert.match(updates.topbar(),/Restart required/);
 assert.match(notices.at(-1),/No update available/);
 assert.match(updates.panel(x=>x),/No update available/);
 window.__TAURI__.core.invoke=async()=>({configured:false,available:false});
 updates.handleClick(evt('check'));
 await new Promise(resolve=>setTimeout(resolve,20));
 assert.equal(updates.debug().lastCheck,'unconfigured');
-assert.match(updates.topbar(),/Updates not configured/);
+assert.match(updates.topbar(),/Restart required/);
 window.__TAURI__.core.invoke=async()=>{throw Error('test channel unavailable')};
 updates.handleClick(evt('check'));
 await new Promise(resolve=>setTimeout(resolve,20));
 assert.equal(updates.debug().lastCheck,'failed');
-assert.match(updates.topbar(),/Retry update check/);
+assert.match(updates.topbar(),/Restart required/);
 assert.match(notices.at(-1),/could not complete/);
 assert.equal(updates.debug().checking,false);
 console.log('Signal Desk signed-updater safety checks passed');

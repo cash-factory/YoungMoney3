@@ -84,9 +84,11 @@ worker/link. This cannot establish complete broker coverage.
 
 Offline checks: 19 observer tests (including nine incremental-intake tests),
 17 bridge tests, six parallel-capture tests (one Windows-only test skipped).
-Static design, native status, and guide checks passed. The unchanged updater
-script test fails at the manual no-update status assertion; browser workflow
-could not launch because this environment's Chromium executable is missing.
+All four static suites passed after fixing an existing updater state bug:
+when the native installer returns without exiting the shell, Signal Desk now
+requires restart and blocks another installation. It does not announce a
+successful update before verification. Browser workflow could not launch
+because this environment's Chromium executable is missing.
 Windows MT5 integration and real reconnect/account-switch acceptance remain
 unverified. Automatic provisioning, hint-triggered reconciliation, signed
 observer version telemetry, installer rollback and verified success
