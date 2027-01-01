@@ -73,9 +73,9 @@ export function AdaptiveTradingDesk({
   return <section className="ym-adaptive-desk" aria-label="Adaptive Trading Desk">
     <div className="ym-adaptive-header">
       <div>
-        <p className="ym-adaptive-kicker"><Compass size={14} /> THE ADAPTIVE DESK / {accountName.toUpperCase()}</p>
-        <h2>What are you here to do?</h2>
-        <p>Choose your intent. Your current dashboard reorganizes around the task—without changing or hiding your underlying records.</p>
+        <p className="ym-adaptive-kicker"><Compass size={14} /> WORKFLOW / {accountName.toUpperCase()}</p>
+        <h2>Focus your session</h2>
+        <p>Choose a focus without changing your underlying records.</p>
       </div>
       <div className="ym-adaptive-recommendation">
         <button type="button" className="ym-adaptive-suggestion"

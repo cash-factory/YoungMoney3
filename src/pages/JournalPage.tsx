@@ -104,7 +104,7 @@ export function JournalPage() {
           <ReplayButton target={targetsByReference.get(review.reference)!}/>
         </li>)}</ul>
       </section>}
-      {source !== 'manual' && <section className="card ym-tone-panel p-4 sm:p-5 mb-5 space-y-3" aria-label="Broker execution context for journaling">
+      {source !== 'manual' && <section className="card ym-tone-panel p-4 sm:p-5 mb-5 space-y-3 ym-precision-lifecycle" data-empty={journalLifecycles.length===0} aria-label="Broker execution context for journaling">
         <div>
           <p className="text-[10px] uppercase font-bold tracking-wider text-muted">CAPTURED EXECUTION CONTEXT</p>
           <h2 className="text-base font-bold mt-1">Broker position lifecycles</h2>

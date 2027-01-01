@@ -209,7 +209,7 @@ test('annotated CraftyLabs page refresh retains functional content and loads ori
     assert.ok(css.includes(token),'Missing style: '+token);
   }
   assert.ok(landing.includes('prefers-reduced-motion')||css.includes('prefers-reduced-motion'),'Motion safety must be preserved');
-  assert.ok(dashboard.includes('ym-dash-topic-mark'),'The overview chapter should have its red editorial accent');
+  assert.ok(dashboard.includes('Trading overview') && dashboard.includes('ym-dash-pulse'),'The overview retains its clear title and front-loaded performance summary');
   assert.ok(select.includes('role="combobox"')&&select.includes('role="listbox"')&&select.includes('aria-activedescendant'),
     'Custom menus must preserve discoverable keyboard semantics');
   assert.ok(select.includes("event.key === 'Escape'")&&select.includes("event.key === 'ArrowDown'"),

@@ -282,8 +282,8 @@ export function DashboardPage({ accountFilter, onAccountChange, onOpenGuide, onC
       <div className="ym-dash-heading ym-dash-heading--illustrated" id="ym-overview">
         <img className="ym-dash-heading-art" src="/assets/page-art/dashboard.svg" alt="" aria-hidden="true" loading="eager" decoding="async" width="960" height="540" />
         <div className="min-w-0 ym-dash-heading-copy">
-          <p className="ym-dash-eyebrow"><span aria-hidden="true" className="ym-dash-eyebrow-mark" /> TRADING OPERATIONS <span aria-hidden="true">/</span> <span className="ym-dash-topic-mark">OVERVIEW</span></p>
-          <h1>Trading <span className="ym-dash-title-mark">Overview</span></h1>
+          <p className="ym-dash-eyebrow">Trading desk</p>
+          <h1>Trading overview</h1>
           <p>Review your results. Plan your next decision.</p>
         </div>
         <div className="ym-dash-heading-actions">
@@ -296,26 +296,7 @@ export function DashboardPage({ accountFilter, onAccountChange, onOpenGuide, onC
         </div>
       </div>
 
-      {source === 'live' && <AdaptiveTradingDesk
-        mode={selectedMode}
-        preferred={preferredDesk}
-        suggested={deskRecommendation.mode}
-        suggestionReason={deskRecommendation.reason}
-        suggestionBasis={deskRecommendation.basis}
-        onSelect={chooseDesk}
-        onStart={startDeskTask}
-        onPin={pinDesk}
-        onCapture={onCapture}
-        onOpenGuide={() => onOpenGuide?.()}
-        onOpenWeekly={openWeekly}
-        onOpenRisk={() => {chooseDesk('prepare');setShowRiskSettings(true);}}
-        onOpenLab={openLaboratory}
-        activeExperiments={improvementStudies.filter(study=>study.status==='active'
-          && (accountFilter==='all'||!study.account_id||study.account_id===accountFilter)).length}
-        pendingReviews={pendingReviewCount}
-        accountName={account?.name || 'All accounts'}
-        tradesRecorded={trades.length}
-      />}
+
 
       <div className="ym-dash-controls card" role="group" aria-label="Performance filters">
         <div className="ym-dash-filter">
@@ -344,7 +325,7 @@ export function DashboardPage({ accountFilter, onAccountChange, onOpenGuide, onC
         </div> : <div className="ym-dash-filter-note">Practice results are separate from recorded account balances.</div>}
       </div>
 
-      {(source !== 'live' || selectedMode === 'analyze') && <section className="ym-dash-pulse" aria-label="Filtered performance at a glance">
+      {<section className="ym-dash-pulse" aria-label="Filtered performance at a glance">
         <button type="button" data-tone={mixedCurrencyView?'neutral':pnlTone(stats.totalPnl)}
           onClick={()=>setSelectedSection('performance')} aria-label="Open net realized performance">
           <span className="ym-pulse-label"><Wallet size={14} /> NET CLOSED RESULT</span>
@@ -372,6 +353,27 @@ export function DashboardPage({ accountFilter, onAccountChange, onOpenGuide, onC
         {trades.some(t=>t.status==='closed' && (!t.exit_time || tradeCurrency(t,accounts)==='Unknown' || t.realized_r == null)) && <details className="ym-dash-quality-notice"><summary><AlertCircle size={16} aria-hidden="true" /><span><strong>Some trade data needs review</strong><small>Daily risk and R figures may be incomplete.</small></span><ChevronDown size={15} aria-hidden="true" /></summary><p>Some closed trades need review for close time, currency or initial risk. Daily risk and R statistics may be incomplete.</p></details>}
         {account?.broker_balance != null && (!account.broker_balance_at || Date.now()-Date.parse(account.broker_balance_at)>120000) && <details className="ym-dash-quality-notice"><summary><Clock size={16} aria-hidden="true" /><span><strong>Broker balance is a last-known snapshot</strong><small>Check the latest sync before making trading decisions.</small></span><ChevronDown size={15} aria-hidden="true" /></summary><p>Broker balance is a last-known snapshot, not a live quote. Check MT5 Connections for its latest sync before making trading decisions.</p></details>}
       </aside>}
+
+      {source === 'live' && <AdaptiveTradingDesk
+        mode={selectedMode}
+        preferred={preferredDesk}
+        suggested={deskRecommendation.mode}
+        suggestionReason={deskRecommendation.reason}
+        suggestionBasis={deskRecommendation.basis}
+        onSelect={chooseDesk}
+        onStart={startDeskTask}
+        onPin={pinDesk}
+        onCapture={onCapture}
+        onOpenGuide={() => onOpenGuide?.()}
+        onOpenWeekly={openWeekly}
+        onOpenRisk={() => {chooseDesk('prepare');setShowRiskSettings(true);}}
+        onOpenLab={openLaboratory}
+        activeExperiments={improvementStudies.filter(study=>study.status==='active'
+          && (accountFilter==='all'||!study.account_id||study.account_id===accountFilter)).length}
+        pendingReviews={pendingReviewCount}
+        accountName={account?.name || 'All accounts'}
+        tradesRecorded={trades.length}
+      />}
 
       <nav className="ym-dash-jump" role="tablist" aria-label="Dashboard sections" onKeyDown={selectAdjacentSection}>
         {sections.map((section, index) => (

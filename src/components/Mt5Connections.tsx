@@ -188,6 +188,7 @@ export function Mt5Connections() {
     {setupHint && <div className="ym-action-feedback" data-kind="info" role="status"><CircleHelp size={17}/><span>{setupHint}</span><button type="button" aria-label="Dismiss" onClick={()=>setSetupHint('')}><X size={16}/></button></div>}
     {error && !feedback && <div className="ym-action-feedback" data-kind="error" role="alert"><AlertTriangle size={16}/>{error}</div>}
     {capturePaused && <div className="ym-action-feedback" data-kind="warning" role="alert"><AlertTriangle size={17}/>Capture paused by your staging administrator.</div>}
+    <ObserverDirectPilot />
     <details className="ym-connection-path">
       <summary><CircleHelp size={16} aria-hidden="true"/> How to confirm a working connection</summary>
       <ol>
@@ -209,7 +210,6 @@ export function Mt5Connections() {
     </section>
     {outdatedCapturePc && <div className="ym-action-feedback" data-kind="warning" role="status"><AlertTriangle size={17}/><span>A newer connector may be available for your linked MT5 account. Check the latest published version and checksum before updating; retain the same Windows user to preserve pairing and pending capture records. Do not unpair or remove the account. <a href="/connector-download.html" rel="noopener noreferrer" className="underline font-semibold">View latest connector</a>.</span></div>}
 
-    <ObserverDirectPilot />
     <section className="card ym-connection-section ym-account-discovery" aria-labelledby="mt5-discovery-title">
       <header className="ym-connection-heading">
         <div><p className="ym-connection-eyebrow">01 / ACCOUNT DISCOVERY</p><h2 id="mt5-discovery-title">Find accounts from Signal Desk</h2>

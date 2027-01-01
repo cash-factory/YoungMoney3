@@ -268,7 +268,7 @@ export function TradesPage() {
 
       {/* Canonical broker lifecycle rows. Preserve raw legacy fills unless the
           same position identity is established by an MT5 projection. */}
-      {origin!=='manual' && <section className="card p-4 sm:p-5 mb-4 space-y-3" aria-label="Broker position lifecycles">
+      {origin!=='manual' && <section className="card p-4 sm:p-5 mb-4 space-y-3 ym-precision-lifecycle" data-empty={richTrades.length===0} aria-label="Broker position lifecycles">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div><h2 className="text-sm font-bold">MT5 position lifecycles</h2>
             <p className="text-xs text-muted mt-1">One row per position lifecycle, including partial closes and scale-ins. Unknown original risk is never estimated.</p>

@@ -129,7 +129,7 @@ export function Layout({ current, onNavigate, onQuickAdd, onOpenGuide, children 
   const initials = displayName.charAt(0).toUpperCase();
 
   return (
-    <div className="ym-workspace min-h-screen bg-primary flex">
+    <div className="ym-workspace ym-precision min-h-screen bg-primary flex" data-current-page={current}>
       <aside
         className={`ym-sidebar fixed lg:sticky top-0 left-0 h-[100dvh] w-[270px] bg-card border-r border-themed z-40 flex flex-col transition-transform duration-300 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
@@ -138,8 +138,8 @@ export function Layout({ current, onNavigate, onQuickAdd, onOpenGuide, children 
         <div className="ym-sidebar-brand relative flex items-center gap-3 px-5 py-5 border-b border-themed">
           <BrandLogo />
           <div>
-            <h1 className="font-bold text-[13px] tracking-[-0.025em]">Young-Money-Fx</h1>
-            <p className="ym-brand-caption">THE TRADING WORKSPACE</p>
+            <h1 className="font-bold text-[13px] tracking-[-0.025em]">YM / FX</h1>
+            <p className="ym-brand-caption">PRECISION WORKSPACE</p>
           </div>
           <button type="button" aria-label="Close navigation" onClick={() => setMobileOpen(false)} className="ml-auto lg:hidden btn-ghost p-1">
             <X size={18} />
@@ -271,7 +271,7 @@ export function Layout({ current, onNavigate, onQuickAdd, onOpenGuide, children 
       <div className="ym-workspace-stage flex-1 min-w-0">
         <header className="ym-workspace-topbar hidden lg:flex items-center justify-between gap-4 px-7 xl:px-10">
           <div className="min-w-0">
-            <p className="ym-topbar-eyebrow">YOUNGMONEY3 / THE DESK</p>
+            <p className="ym-topbar-eyebrow">WORKSPACE / PRECISION</p>
             <div className="flex items-center gap-2 text-[13px]">
               <span className="text-muted">{currentSectionLabel}</span>
               <ChevronRight size={13} className="text-muted" />
@@ -285,6 +285,7 @@ export function Layout({ current, onNavigate, onQuickAdd, onOpenGuide, children 
               <Search size={16} /><span>Find anything</span><kbd>Ctrl K</kbd>
             </button>
             <ColorPaletteControl compact />
+            {!isSample && <button type="button" onClick={onQuickAdd} className="ym-precision-capture" aria-label="Quick capture"><Plus size={16}/><span>Quick capture</span></button>}
           </div>
         </header>
         <div className="ym-mobile-topbar lg:hidden sticky top-0 z-20 flex items-center justify-between px-4 py-3 bg-card/90 backdrop-blur-md border-b border-themed">
@@ -293,7 +294,7 @@ export function Layout({ current, onNavigate, onQuickAdd, onOpenGuide, children 
           </button>
           <div className="flex items-center gap-2">
             <BrandLogo />
-            <span className="font-bold text-sm tracking-tight">YoungMoney3</span>
+            <span className="font-bold text-sm tracking-tight">YM / FX</span>
           </div>
           <div className="ym-guide-mobile-actions">
             <button type="button" onClick={onOpenGuide} className="btn-ghost p-1.5" aria-label="Open platform guide"><Compass size={20} /></button>
@@ -341,14 +342,7 @@ export function Layout({ current, onNavigate, onQuickAdd, onOpenGuide, children 
           {children}
         </main>
 
-        {!isSample && <button
-          onClick={onQuickAdd}
-          className="ym-desktop-quick-add fixed bottom-7 right-7 z-30 w-14 h-14 rounded-xl text-white shadow-lg hidden lg:flex items-center justify-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-          title="Quick Add"
-          aria-label="Quick Add"
-        >
-          <Plus size={26} />
-        </button>}
+
       </div>
       <nav aria-label="Mobile workspace navigation" className="ym-mobile-dock lg:hidden">
         <button type="button" className="ym-dock-item" data-active={current === 'dashboard'} aria-current={current === 'dashboard' ? 'page' : undefined} onClick={() => handleNav('dashboard')}><LayoutDashboard size={20} /><span>Today</span></button>
