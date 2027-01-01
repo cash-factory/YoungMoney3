@@ -189,3 +189,94 @@
  .ym-dash-recent-controls{width:100%;justify-content:flex-start;}
  .ym-dash-recent-controls>span{max-width:unset;}
 }
+
+
+/* Dashboard title only: a matte ledger surface and an engraved tape folded
+   through the right third. The existing candle image reads as paper texture;
+   neither decorative layer conveys live prices. Everything remains selectable. */
+#ym-overview {
+  --overview-ground: var(--bg-card);
+  --overview-halo: color-mix(in srgb, var(--brand) 15%, var(--overview-ground));
+  --overview-line: color-mix(in srgb, var(--brand-text) 70%, var(--text-primary));
+  min-height: clamp(10rem, 12.3vw, 12.5rem);
+  padding: clamp(1.15rem, 2.35vw, 2.25rem);
+  align-items: center;
+  gap: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--brand) 21%, var(--border));
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 79% -12%, var(--overview-halo), transparent 59%),
+    linear-gradient(110deg,var(--overview-ground) 27%,color-mix(in srgb, var(--brand) 7%, var(--overview-ground)) 74%,var(--overview-ground));
+  box-shadow: inset 0 1px 0 color-mix(in srgb,var(--text-primary) 5%, transparent),
+              0 8px 24px hsl(var(--shadow-color) / .055);
+}
+:root.dark #ym-overview {
+  --overview-ground: color-mix(in srgb, var(--bg-card) 88%, #000);
+  --overview-halo: color-mix(in srgb, var(--brand) 28%, var(--overview-ground));
+  --overview-line: color-mix(in srgb, var(--brand) 64%, #fff);
+}
+#ym-overview::before {
+  inset: 0 0 0 auto;
+  z-index: 1;
+  width: min(76%, 63rem);
+  height: 100%;
+  background: linear-gradient(115deg,transparent 1%, var(--overview-line) 49%,var(--brand-text) 87%);
+  mask: url('/assets/desk-art/overview-tape.svg') right center / cover no-repeat;
+  opacity: .48;
+  pointer-events: none;
+}
+:root.dark #ym-overview::before {opacity: .67;}
+#ym-overview::after {
+  inset: auto 0 0 0;
+  width: auto;
+  height: 1px;
+  background: linear-gradient(90deg,transparent,var(--brand) 28%,transparent 74%);
+  pointer-events: none;
+}
+#ym-overview .ym-dash-heading-art {
+  width: 68%; height: 100%; object-fit: cover; object-position: right 58%;
+  opacity: .17; filter: grayscale(1) contrast(1.3);
+  mask-image: linear-gradient(90deg,transparent, #000 58%);
+}
+#ym-overview .ym-dash-heading-copy {flex: 1 1 20rem; max-width: 100%;}
+#ym-overview .ym-dash-eyebrow {
+  font: 700 .625rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .12em;
+  color: color-mix(in srgb, var(--brand-text) 55%, var(--text-primary));
+}
+#ym-overview .ym-dash-topic-mark {
+  display: inline; border: 0; border-radius: 0; background: transparent;
+  padding: 0; box-shadow: none; transform: none; font: inherit;
+  color: var(--text-secondary); letter-spacing: inherit;
+}
+#ym-overview h1 {
+  gap: .07em .19em; margin: .32em 0 .23em;
+  color: var(--text-primary); font-size: clamp(2rem, 3.45vw, 3.4rem);
+  letter-spacing: -.055em; font-weight: 820; line-height: 1.04;
+  text-transform: none;
+}
+#ym-overview .ym-dash-title-mark {
+  padding: 0; border: 0; background: transparent; transform: none;
+  color: var(--overview-line); font: inherit; letter-spacing: inherit;
+}
+#ym-overview .ym-dash-heading-copy > p:last-child {
+  margin: 0; font-size: .875rem; line-height: 1.55; color: var(--text-secondary);
+}
+#ym-overview .ym-dash-heading-actions {
+  flex: 0 1 auto; align-self: flex-end; margin-inline-start: auto;
+}
+#ym-overview .ym-dash-guide-launch { background: var(--bg-card); }
+@media (max-width: 767px) {
+  #ym-overview {min-height: 0; padding: 1.2rem; gap: 1.1rem;}
+  #ym-overview .ym-dash-heading-copy {flex-basis: 100%;}
+  #ym-overview h1 {font-size: clamp(2rem, 7.8vw, 2.7rem);}
+  #ym-overview::before {width: 71%; opacity: .29; mask-size: auto 100%; mask-position: 77% center;}
+  :root.dark #ym-overview::before {opacity: .35;}
+  #ym-overview .ym-dash-heading-art {width: 73%; opacity: .11;}
+  #ym-overview .ym-dash-heading-actions {margin-inline-start: 0;}
+}
+@media (forced-colors: active) {
+  #ym-overview {background: Canvas; border-color: CanvasText;}
+  #ym-overview::before, #ym-overview::after, #ym-overview .ym-dash-heading-art {display:none;}
+  #ym-overview .ym-dash-topic-mark, #ym-overview .ym-dash-title-mark {color: CanvasText;}
+}
