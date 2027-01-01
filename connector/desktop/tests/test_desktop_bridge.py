@@ -88,7 +88,7 @@ class BridgeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             slot=Path(temp)/'terminal64.exe';slot.write_bytes(b'')
             self.bridge._store.items[0]['terminal']=str(slot)
-            self.bridge.worker=types.SimpleNamespace(is_alive=lambda:True)
+            self.bridge.worker=types.SimpleNamespace(is_alive=lambda:True,join=lambda timeout:None)
             self.bridge.worker_mode='capture'
             self.bridge.worker_started=1234
             self.bridge._report({'state':'known-links','links':[{'slot':str(slot),'login':'1234','server':'Example-Demo','link':'verified-link'}]})
@@ -101,6 +101,29 @@ class BridgeTests(unittest.TestCase):
             self.assertEqual(self.bridge.snapshot()['sessions'][0]['status'],'needs-attention')
             self.assertNotIn('password=stolen',json.dumps(self.bridge.snapshot()))
 
+    def test_observer_health_is_advisory_and_bound_to_current_worker(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            slot=Path(temp)/'terminal64.exe';slot.touch()
+            slot=str(slot)
+            self.bridge._store.items[0]['terminal']=slot
+            self.bridge.worker=types.SimpleNamespace(is_alive=lambda:True,join=lambda timeout:None)
+            self.bridge.worker_mode='capture'
+            self.bridge.worker_started=1234
+            self.bridge._report({'state':'known-links','links':[{'slot':slot,'login':'42','server':'Example-Demo','link':'a'}]})
+            self.bridge._report({'state':'pc-online'})
+            self.bridge._report({'state':'observer-health','slot':slot,'link':'a','observer':{'state':'observing','secret':'private'}})
+            self.assertEqual(self.bridge.snapshot()['sessions'][0]['observer_state'],'not-verified')
+            self.bridge._report({'state':'session-synced','slot':slot})
+            wire=io.StringIO(json.dumps({'id':1,'method':'snapshot'})+'\n')
+            output=io.StringIO()
+            serve(self.bridge,wire,output)
+            self.assertIn('observing',output.getvalue())
+            self.assertNotIn('private',output.getvalue())
+            self.bridge._report({'state':'observer-health','slot':slot,'link':'wrong','observer':{'state':'attention'}})
+            self.assertEqual(self.bridge.snapshot()['sessions'][0]['observer_state'],'observing')
+            self.bridge.worker_started=5678
+            self.assertEqual(self.bridge.snapshot()['sessions'][0]['observer_state'],'not-verified')
     def test_two_accounts_never_inherit_false_green_or_stale_capture(self):
         import tempfile
         with tempfile.TemporaryDirectory() as temp:
@@ -111,7 +134,7 @@ class BridgeTests(unittest.TestCase):
             self.bridge._store.items=[
                 {'id':str(i),'name':'Test '+str(i),'terminal':str(slot),'enabled':True}
                 for i,slot in enumerate(paths)]
-            self.bridge.worker=types.SimpleNamespace(is_alive=lambda:True)
+            self.bridge.worker=types.SimpleNamespace(is_alive=lambda:True,join=lambda timeout:None)
             self.bridge.worker_mode='capture'
             self.bridge.worker_started=9080
             self.bridge._report({'state':'known-links','links':[
@@ -240,7 +263,7 @@ class BridgeTests(unittest.TestCase):
             self.bridge._store.items[0]['terminal']=str(slot)
             with self.assertRaisesRegex(ValueError,'Start monitoring'):
                 self.bridge.dispatch('retry_session',{'id':'abc'})
-            self.bridge.worker=types.SimpleNamespace(is_alive=lambda:True)
+            self.bridge.worker=types.SimpleNamespace(is_alive=lambda:True,join=lambda timeout:None)
             self.bridge.worker_mode='capture'
             with self.assertRaisesRegex(ValueError,'verified'):
                 self.bridge.dispatch('retry_session',{'id':'abc'})

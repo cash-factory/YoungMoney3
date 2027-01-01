@@ -11,7 +11,7 @@ mock=mock.replace("window.__TAURI__={shell", '''window.__ops=[];
   window.__testModel.user='Verified Example Trader';
   window.__testModel.capture_active=true;
   window.__testModel.connection_state='connected';
-  window.__testModel.sessions=[{id:'abc',name:'London Terminal',login:'1042',server:'Example-Live',status:'monitoring',last_sync:'2026-11-25T15:12:00Z',verified_link:true,terminal_present:true,enabled:true}];
+  window.__testModel.sessions=[{id:'abc',name:'London Terminal',login:'1042',server:'Example-Demo',observer_state:'observing',status:'monitoring',last_sync:'2026-11-25T15:12:00Z',verified_link:true,terminal_present:true,enabled:true}];
   window.__testModel.events=[{time:'2026-11-25T15:12:00Z',kind:'session-synced',message:'Broker capture cycle completed'}];
   window.__TAURI__={shell''')
 mock=mock.replace("else result={ok:true};", '''else if(req.method==='rename_session'){
@@ -36,6 +36,9 @@ with sync_playwright() as p:
     page.wait_for_function("() => window.YMFXNative.debug().modelKey !== null")
     page.locator('[data-page="accounts"]').first.click()
     assert page.locator('.native-account').count()==1
+    assert page.get_by_text('Receiving advisory heartbeats',exact=True).count()==1
+    page.evaluate("window.__testModel.sessions[0].observer_state='stale'")
+    page.wait_for_function("() => document.body.textContent.includes('Heartbeat overdue')")
     page.locator('[data-native-action="prepare-account-setup"]').first.click()
     page.wait_for_function("() => !!document.querySelector('#native-source-id')")
     assert page.locator('input#native-account-label').count()==1

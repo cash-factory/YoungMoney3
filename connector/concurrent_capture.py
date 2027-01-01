@@ -166,6 +166,20 @@ def capture_account(origin, database_path, slot, link, stop_event, event_queue, 
                                        "message": "Broker verification was rejected by staging."})
                     break
                 failures = 0
+                # The experimental native observer is never an authoritative
+                # fill source. Only the staging capture-only worker may read it;
+                # a separate sidecar database cannot alter the trading ledger.
+                if (not copy_execution_enabled and origin ==
+                        "https://ym-fx-staging.ethical-hacker263.workers.dev"):
+                    try:
+                        from native_observer.intake import intake
+                        observer = intake(slot, link, record[2], record[3],
+                                          Path(database_path).with_name("native-observer.db"),
+                                          connect.mt5)
+                    except (OSError, ValueError, TypeError, AttributeError, RuntimeError, sqlite3.Error, ArithmeticError):
+                        observer = {"state": "attention", "coverage_proven": False}
+                    _put(event_queue, {"state": "observer-health", "slot": slot,
+                                       "link": link, "observer": observer})
                 pending = connect.db.execute(
                     "SELECT COUNT(*) FROM outbox WHERE link=?", (link,)
                 ).fetchone()[0]

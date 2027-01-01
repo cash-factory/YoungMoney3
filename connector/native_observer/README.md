@@ -56,3 +56,38 @@ Official references: [OnTradeTransaction](https://www.mql5.com/en/docs/event_han
 - A full terminal restart followed by a chart-timeframe change produced two new sessions starting at sequence 1. The earlier session had 22 accepted rows and a clean stop; the new session continued writing valid heartbeats with zero rejected rows/sequence gaps. This directly exercises in-process reinitialization.
 - Following the user's manual demo activity, the new session contained 22 transaction notifications, 5 distinct deal hints, 11 observed protection rows, no reported drops and no rejected rows. An isolated official MetaTrader5 Python history reader checked exact terminal data-folder, demo mode and account/server identity before querying the broker. All 5 current-session deal hints matched broker deals. Two additional position-lifecycle deals occurred before the session and were present in the earlier raw logs; thus all 7 broker deals for these four positions were present across the sampled recordings. The earlier raw records still require explicit recovery/reconciliation; they were not retroactively accepted by the auditor. Observations of stop/target levels are not authoritative execution-time evidence.
 - This is a bounded single-account demo result only. Account switch, concurrent terminals, offline backfill and integration with the dashboard remain pending. No trading operation, real-account rollout or journal database mutation was performed by the observer or audit. The current update was a controlled in-place compile and user-performed terminal restart, not an automatic updater. Future provisioning should detect the account/server, bind to an explicitly confirmed dashboard account, stage and verify updates, preserve evidence, roll back failures, and show update success only after a valid new-version heartbeat. No automatic updater or notification has yet been implemented.
+
+## Stage 2 experimental intake checkpoint
+
+Separate branch: `feat/native-mt5-observer-stage2`. The existing Signal Desk
+account-discovery workflow already detects the actual account/login and server
+from the selected portable terminal and requires fresh dashboard approval.
+The new intake runs only after the existing staging capture-only worker
+completes a broker-history cycle, verifies the current demo account and exact
+portable data folder, and finds a locally created `stage2.enabled` marker in
+the observer's YMFX file directory. Do not create that marker in a production
+terminal. No marker, observer install, network call, or restart is automatic
+in this checkpoint.
+
+Intake stores only per-account/session counters and byte checkpoints in
+`native-observer.db` beside the existing token-scoped capture database, never
+writes the authoritative DB or generates fills from observer hints. It resumes
+partial lines, checks a bounded trailing anchor and file identity, quarantines
+gaps/invalid identity or corrupt input, and rechecks broker identity before
+committing. It limits scans to 256 directory entries, 16 files with new data,
+512 rows and 256 KiB per cycle. Archive old logs outside this directory only
+after review; the candidate does not delete them. The trailing anchor is an
+accidental truncation/replacement diagnostic, not a cryptographic proof of
+the entire prefix or origin. The separate Signal Desk inspector shows the
+observer's advisory heartbeat status only for the current verified capture
+worker/link. This cannot establish complete broker coverage.
+
+Offline checks: 19 observer tests (including nine incremental-intake tests),
+17 bridge tests, six parallel-capture tests (one Windows-only test skipped).
+Static design, native status, and guide checks passed. The unchanged updater
+script test fails at the manual no-update status assertion; browser workflow
+could not launch because this environment's Chromium executable is missing.
+Windows MT5 integration and real reconnect/account-switch acceptance remain
+unverified. Automatic provisioning, hint-triggered reconciliation, signed
+observer version telemetry, installer rollback and verified success
+notifications are still pending. Keep the installed connector unchanged.

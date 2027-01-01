@@ -46,6 +46,7 @@ class Bridge:
         self.reports = []
         self.links: dict[str, dict] = {}
         self.session_health: dict[str, dict] = {}
+        self.observer_health: dict[str, dict] = {}
         self.remote_paused_links: set[str] = set()
         self.retry_queue = queue.Queue()
         self.worker_mode = None
@@ -100,6 +101,19 @@ class Bridge:
         if not isinstance(event, dict):
             return
         kind = sanitized(event.get('state'), 36)
+        if kind == 'observer-health':
+            slot=event.get('slot')
+            health=event.get('observer')
+            states={'identity-unverified','not-installed','disabled','waiting','attention',
+                    'observing','stale','starting','disconnected','stop','identity_changed'}
+            with self._lock:
+                if (isinstance(slot,str) and isinstance(health,dict) and
+                    self.links.get(slot,{}).get('link')==event.get('link') and
+                    health.get('state') in states):
+                    self.observer_health[slot]={'state':health['state'],
+                        'clock':time.monotonic(),'capture_started':self.worker_started,
+                        'link':event['link']}
+            return
         descriptions = {
             'running':'Capture supervisor checked in',
             'retrying':'Connector retrying after a service interruption',
@@ -221,6 +235,12 @@ class Bridge:
                     status = 'monitoring' if fresh else 'stale'
                 else:
                     status = 'not-verified'
+                observer = self.observer_health.get(terminal,{})
+                observer_state = 'not-verified'
+                if (capture_active and entry['enabled'] and status == 'monitoring' and
+                        observer.get('capture_started') == self.worker_started and
+                        observer.get('link') == link.get('link') and observer.get('clock') is not None):
+                    observer_state = observer['state'] if now_clock-observer['clock'] <= 45 else 'stale'
                 rows.append({
                     'id':str(entry['id']), 'name':sanitized(entry['name'], 48),
                     'enabled':bool(entry['enabled']), 'terminal_present':present,
@@ -230,6 +250,7 @@ class Bridge:
                     'status':status, 'last_sync':health.get('last_sync'),
                     'last_sync_age_seconds':round(age) if age is not None and age >= 0 else None,
                     'verified_link':bool(link.get('link')),
+                    'observer_state':observer_state,
                     'copy_authorized':None,
                 })
             return {'source':'local-connector', 'demo':False, 'paired':self.paired,
