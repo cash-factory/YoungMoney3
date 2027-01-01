@@ -6,14 +6,48 @@
   function mount() {
     const host = document.querySelector('.concept-living');
     if (!host) return;
+    const stage = host.querySelector('.living-stage');
+    if (!stage) return;
+
+    // The page-wide grid is painted above the section contents. Punch out only
+    // the circular process illustration; preserve the coordinates everywhere else.
+    // Independent of pointer/animation preferences so it works on touch and reduce-motion.
+    const orbit = stage.querySelector('.living-method-panel > .living-process-art');
+    if (orbit) {
+      let orbitFrame = 0;
+      const alignOrbitMask = () => {
+        orbitFrame = 0;
+        if (!stage.isConnected || !orbit.isConnected) return;
+        const origin = stage.getBoundingClientRect();
+        const art = orbit.getBoundingClientRect();
+        if (art.width <= 2 || art.height <= 2) {
+          stage.removeAttribute('data-living-orbit-mask');
+          return;
+        }
+        stage.style.setProperty('--living-orbit-mask-x', (art.left-origin.left).toFixed(2)+'px');
+        stage.style.setProperty('--living-orbit-mask-y', (art.top-origin.top).toFixed(2)+'px');
+        stage.style.setProperty('--living-orbit-mask-w', art.width.toFixed(2)+'px');
+        stage.style.setProperty('--living-orbit-mask-h', art.height.toFixed(2)+'px');
+        stage.setAttribute('data-living-orbit-mask','on');
+      };
+      const scheduleOrbitMask = () => {
+        if (!orbitFrame) orbitFrame=window.requestAnimationFrame(alignOrbitMask);
+      };
+      alignOrbitMask();
+      if ('ResizeObserver' in window) {
+        const observer=new ResizeObserver(scheduleOrbitMask);
+        observer.observe(stage);
+        observer.observe(orbit);
+      }
+      window.addEventListener('resize',scheduleOrbitMask,{passive:true});
+      document.fonts?.ready.then(scheduleOrbitMask);
+    }
     const enabled =
       window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
       !window.matchMedia('(forced-colors: active)').matches;
     if (!enabled) return;
 
-    const stage = host.querySelector('.living-stage');
-    if (!stage) return;
     const sections = [...host.querySelectorAll(selectors)];
     // The static grid is one element covering the full page. Align each
     // localized pointer highlight to that same origin, across section seams.

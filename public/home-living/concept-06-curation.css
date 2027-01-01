@@ -586,3 +586,37 @@
   .concept-living .living-hero .living-hero-footer { margin-top:15px; }
   .concept-living .living-hero-copy .living-headline { margin-block:22px; }
 }
+
+
+/* The process orbit is a quiet frosted inset, not a second pattern competing
+   with the circular timing lines. Keep the continuous page grid outside it. */
+.concept-living .living-stage[data-living-orbit-mask="on"]::before {
+  -webkit-mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);
+  mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-size:100% 100%,var(--living-orbit-mask-w) var(--living-orbit-mask-h);
+  mask-size:100% 100%,var(--living-orbit-mask-w) var(--living-orbit-mask-h);
+  -webkit-mask-position:0 0,var(--living-orbit-mask-x) var(--living-orbit-mask-y);
+  mask-position:0 0,var(--living-orbit-mask-x) var(--living-orbit-mask-y);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+}
+.concept-living .living-method-panel > .living-process-art {
+  background:
+    radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--accent) 3%,var(--chart-bg)) 0%,transparent 70%),
+    color-mix(in srgb,var(--panel) 88%,var(--chart-bg));
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+}
+.concept-living .living-method-panel > .living-process-art .living-art-grid {
+  filter:blur(6px);
+  opacity:.025;
+}
+@media (forced-colors:active) {
+  .concept-living .living-method-panel > .living-process-art {
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+  .concept-living .living-method-panel > .living-process-art .living-art-grid {display:none}
+}
