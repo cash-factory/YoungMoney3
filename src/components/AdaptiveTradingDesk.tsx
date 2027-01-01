@@ -103,6 +103,8 @@ export function AdaptiveTradingDesk({
         </button>;
       })}
     </div>
+    <details className="ym-precision-focus-details">
+      <summary><span>Session focus</span><strong>{modeInfo[mode].headline}</strong><span aria-hidden="true">＋</span></summary>
     <div className="ym-adaptive-focus" data-mode={mode}>
       <div className="ym-adaptive-focus-copy">
         <span className="ym-adaptive-focus-eyebrow"><Flame size={14}/> YOUR CURRENT FOCUS</span>
@@ -138,6 +140,7 @@ export function AdaptiveTradingDesk({
         <button type="button" onClick={onOpenGuide}><Compass size={15}/> Explore the platform</button>
       </div>
     </div>
+    </details>
     <p className="ym-adaptive-storage"><LockKeyhole size={12}/> Opening-focus preference is saved on this device only. You can switch modes at any time.</p>
   </section>;
 }

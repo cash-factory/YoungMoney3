@@ -201,3 +201,29 @@
  .ym-precision .ym-stat-card{padding:12px!important}
 }
 @media(prefers-reduced-motion:reduce){.ym-precision *, .ym-precision *::before,.ym-precision *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+/* Precision's data and mode summary fit the first working viewport. */
+.ym-precision .ym-precision-sample{padding:9px 12px!important;gap:8px!important;margin-bottom:18px!important;border-radius:7px!important}
+.ym-precision .ym-precision-sample>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ym-precision .ym-precision-sample strong{font-size:11px!important;white-space:nowrap}
+.ym-precision .ym-precision-sample p{font-size:11px!important;line-height:1.4;margin:0!important;max-width:63ch}
+.ym-precision .ym-precision-sample .btn-secondary{min-height:30px!important;font-size:11px!important;padding:5px 10px!important}
+.ym-precision .ym-dash-pulse:has(.ym-precision-balance-pulse){grid-template-columns:1.38fr 1.18fr repeat(3,minmax(0, .78fr))!important}
+.ym-precision .ym-precision-balance-pulse{border-left:2px solid var(--brand)!important}
+.ym-precision .ym-precision-focus-details{border:1px solid var(--border);border-radius:8px;background:var(--bg-secondary)}
+.ym-precision .ym-precision-focus-details>summary{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 12px;min-height:42px;cursor:pointer;list-style:none;color:var(--text-secondary);font-size:12px}
+.ym-precision .ym-precision-focus-details>summary::-webkit-details-marker{display:none}
+.ym-precision .ym-precision-focus-details>summary strong{color:var(--text-primary);font-size:13px;flex:1;font-weight:600}
+.ym-precision .ym-precision-focus-details[open]>summary>span:last-child{transform:rotate(45deg)}
+.ym-precision .ym-precision-focus-details .ym-adaptive-focus{border:0!important;border-top:1px solid var(--border)!important;border-radius:0!important}
+.ym-precision .ym-adaptive-storage{font-size:11px!important;margin-top:8px!important}
+.ym-precision .ym-adaptive-header{margin-bottom:10px!important}
+@media(max-width:640px){
+ .ym-precision .ym-dash-pulse:has(.ym-precision-balance-pulse){grid-template-columns:1fr 1fr!important}
+ .ym-precision .ym-precision-balance-pulse{grid-column:1/-1}
+ .ym-precision .ym-precision-sample p{font-size:11px!important}
+ .ym-precision .ym-precision-sample>div{display:block}
+ .ym-precision .ym-precision-sample{display:flex}
+ .ym-precision .ym-dash-pulse>button{min-height:80px!important}
+ .ym-precision .ym-precision-focus-details>summary{min-height:44px}
+}

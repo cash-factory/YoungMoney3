@@ -326,6 +326,12 @@ export function DashboardPage({ accountFilter, onAccountChange, onOpenGuide, onC
       </div>
 
       {<section className="ym-dash-pulse" aria-label="Filtered performance at a glance">
+        {source==='live' && <button type="button" className="ym-precision-balance-pulse" data-tone="neutral" onClick={()=>setSelectedSection('overview')} aria-label="Open calculated journal balance">
+          <span className="ym-pulse-label"><Wallet size={14}/> JOURNAL BALANCE</span>
+          <strong className="ym-pulse-number">{account ? formatAccountMoney(currentBalance??0,account.base_currency) : balancesByCurrency.size===1 ? formatAccountMoney([...balancesByCurrency.values()][0],[...balancesByCurrency.keys()][0]) : balancesByCurrency.size>1?'By currency':'No accounts'}</strong>
+          <span className="ym-pulse-foot">Calculated ledger · not live equity</span>
+        </button>}
+
         <button type="button" data-tone={mixedCurrencyView?'neutral':pnlTone(stats.totalPnl)}
           onClick={()=>setSelectedSection('performance')} aria-label="Open net realized performance">
           <span className="ym-pulse-label"><Wallet size={14} /> NET CLOSED RESULT</span>

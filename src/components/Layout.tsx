@@ -321,7 +321,7 @@ export function Layout({ current, onNavigate, onQuickAdd, onOpenGuide, children 
 
         <main tabIndex={-1} id="workspace-content" className="ym-main-content p-4 sm:p-6 lg:p-8 xl:px-10 max-w-[1480px] mx-auto animate-fade-in pb-32 lg:pb-12">
           {isSample && <section role="status" aria-label="Fictional demo account"
-            className="mb-5 rounded-xl border border-themed bg-secondary p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+            className="ym-precision-sample mb-5 rounded-xl border border-themed bg-secondary p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
               <strong className="text-sm tracking-wide">SAMPLE WORKSPACE · READ ONLY</strong>
               <p className="text-xs text-secondary max-w-2xl">
